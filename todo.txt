@@ -1,3 +1,4 @@
+[ ] add the new patches from techno v2
 [ ] add flstudio Linux to the test set
 [ ] show loaded session/patch + fileformatversion and all that in the aboutbox
 [ ] the repo is big af, do something
