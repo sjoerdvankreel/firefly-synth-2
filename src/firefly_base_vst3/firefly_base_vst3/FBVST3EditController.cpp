@@ -124,8 +124,12 @@ FBVST3Plugin::createView(FIDString name)
     if (ConstString(name) != ViewType::kEditor)
       return static_cast<IPlugView*>(nullptr);
     if (_guiEditor == nullptr)
+    {
       _guiEditor = new FBVST3GUIEditor(this);
-    return static_cast<IPlugView*>(_guiEditor);
+      return static_cast<IPlugView*>(_guiEditor);
+    }
+    // Don't allow 2 guis on the same plug instance.
+    return static_cast<IPlugView*>(nullptr);
   });
 }
 

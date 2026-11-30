@@ -162,8 +162,9 @@ FBCLAPPlugin::guiGetResizeHints(clap_gui_resize_hints_t* hints) noexcept
 }
 
 bool
-FBCLAPPlugin::guiIsApiSupported(const char* api, bool /*isFloating*/) noexcept
+FBCLAPPlugin::guiIsApiSupported(const char* api, bool isFloating) noexcept
 {
+  if (isFloating) return false;
   if (std::string(api) == CLAP_WINDOW_API_X11) return true;
   if (std::string(api) == CLAP_WINDOW_API_WIN32) return true;
   if (std::string(api) == CLAP_WINDOW_API_COCOA) return true;
