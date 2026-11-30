@@ -166,6 +166,8 @@ FBVST3Plugin::setBusArrangements(
     if (numIns > 0 && inputs[0] != SpeakerArr::kStereo)
       return kResultFalse;
   } 
+  if (numOuts != 1 || outputs[0] != SpeakerArr::kStereo)
+    return kResultFalse;
   return SingleComponentEffect::setBusArrangements(inputs, numIns, outputs, numOuts);
 }
 
