@@ -182,7 +182,7 @@ FBCLAPPlugin::AudioParamContextMenuClicked(int paramIndex, int juceTag)
   {
     std::vector<FBHostContextMenuItem> items;
     auto target = MakeAudioParamContextMenu(paramIndex, items);
-    if (target)
+    if (target && juceTag > 0 && juceTag <= items.size())
       _host.contextMenuPerform(target.get(), items[juceTag - 1].hostTag);
   });
 }
