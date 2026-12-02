@@ -35,7 +35,8 @@ FBUndoStateContainer::Clear()
 void 
 FBUndoStateContainer::Undo()
 {
-  FB_ASSERT(CanUndo());
+  if (!CanUndo())
+    return;
   SwapContextForItem(_hostContext, _items[_position - 1]);
   _hostContext->NotifyHostOfBulkUpdateAndParamNameChanges();
   _position--;
@@ -44,7 +45,8 @@ FBUndoStateContainer::Undo()
 void 
 FBUndoStateContainer::Redo()
 {
-  FB_ASSERT(CanRedo());
+  if (!CanRedo())
+    return;
   SwapContextForItem(_hostContext, _items[_position]);
   _hostContext->NotifyHostOfBulkUpdateAndParamNameChanges();
   _position++;
