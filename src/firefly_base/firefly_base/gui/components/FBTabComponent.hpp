@@ -33,6 +33,7 @@ protected:
   void ShowModulePopupMenuFor(int index, juce::Component* clicked);
 
 public:
+  virtual ~FBModuleSelector() {}
   juce::PopupMenu extendedMenu = {};
   std::function<void(FBPlugGUI* plugGUI, FBTopoIndices const&, int)> extendedMenuHandler = {};
 };

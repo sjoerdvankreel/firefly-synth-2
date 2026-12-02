@@ -53,21 +53,27 @@ FBModuleSelector::ShowModulePopupMenuFor(int index, Component* clicked)
   options = options.withParentComponent(_plugGUI);
   options = options.withStandardItemHeight(lnf->GetStandardPopupMenuItemHeight());
   options = options.withTargetComponent(clicked);
-  menu.showMenuAsync(options, [this, moduleIndices, slotCount = staticModule.slotCount](int id) {
-    std::string name = _plugGUI->HostContext()->Topo()->ModuleAtTopo(moduleIndices)->name;
+  juce::Component::SafePointer<juce::Component> safeThis(dynamic_cast<juce::Component*>(this));
+  menu.showMenuAsync(options, [safeThis, moduleIndices, slotCount = staticModule.slotCount](int id) {
+    if (safeThis == nullptr)
+    {
+      return;
+    }
+    auto self = dynamic_cast<FBModuleSelector*>(safeThis.getComponent());
+    std::string name = self->_plugGUI->HostContext()->Topo()->ModuleAtTopo(moduleIndices)->name;
     if (id == 1)
     {
-      _plugGUI->HostContext()->UndoState().Snapshot("Clear " + name);
-      _plugGUI->HostContext()->ClearModuleAudioParams(moduleIndices);
+      self->_plugGUI->HostContext()->UndoState().Snapshot("Clear " + name);
+      self->_plugGUI->HostContext()->ClearModuleAudioParams(moduleIndices);
     }
     else if (2 <= id && id < slotCount + 2)
     {
-      _plugGUI->HostContext()->UndoState().Snapshot("Copy " + name);
-      _plugGUI->HostContext()->CopyModuleAudioParams(moduleIndices, id - 2);
+      self->_plugGUI->HostContext()->UndoState().Snapshot("Copy " + name);
+      self->_plugGUI->HostContext()->CopyModuleAudioParams(moduleIndices, id - 2);
     }
-    else if (extendedMenuHandler)
+    else if (self->extendedMenuHandler)
     {
-      extendedMenuHandler(_plugGUI, moduleIndices, id);
+      self->extendedMenuHandler(self->_plugGUI, moduleIndices, id);
     }
   });
 }
