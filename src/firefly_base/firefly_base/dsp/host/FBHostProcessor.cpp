@@ -187,17 +187,11 @@ FBHostProcessor::ProcessHost(
         fixedIn->noteMatrixRaw.entries[nme].Set(s, _noteMatrix.entries[nme]);
     }
 
-    // release old voices
-    std::array<bool, FBMaxVoices> seenVoiceOff = {};
-    std::array<bool, FBMaxVoices> voiceOffPositions = {};
-    for (int n2 = 0; n2 < _plugIn.noteEvents->size(); n2++)
-      if (!(*_plugIn.noteEvents)[n2].on)
-        for(int v: _plugIn.voiceManager->ActiveAndReturnedVoices())
-          if ((*_plugIn.noteEvents)[n2].note.Matches(_plugIn.voiceManager->Voices()[v].event.note))
-          {
-            seenVoiceOff[v] = true;
-            voiceOffPositions[v] = (*_plugIn.noteEvents)[n2].pos;
-          }
+    // Remember which voices existed before leasing, so we can tell
+    // which ones were started in this block.
+    std::array<std::uint64_t, FBMaxVoices> voiceNumsBeforeLease = {};
+    for (int v = 0; v < FBMaxVoices; v++)
+      voiceNumsBeforeLease[v] = _voiceManager->Voices()[v].num;
 
     // Aquire new voices, set voice offsetInBlock to possibly nonzero.
     // LeaseVoices MUST be done before processing the pre-voice section
@@ -210,12 +204,41 @@ FBHostProcessor::ProcessHost(
     // Also it's a good thing we updated the global note matrix already,
     // since portamento needs the very last last-key (1 sample before voice start).
     _plug->LeaseVoices(_plugIn);
+
+    // Release voices, including ones started in this block. For those, only
+    // note-offs that come after the voice's own note-on count, so a note-off
+    // for the previous note on the same key does not kill the new voice.
+    std::array<int, FBMaxVoices> voiceOffPositions = {};
+    voiceOffPositions.fill(-1);
+    auto const& noteEvents = *_plugIn.noteEvents;
+    for (int v : _voiceManager->ActiveAndReturnedVoices())
+    {
+      auto const& voice = _voiceManager->Voices()[v];
+      int firstCandidate = 0;
+      if (voice.num != voiceNumsBeforeLease[v])
+      {
+        firstCandidate = (int)noteEvents.size();
+        for (int n = 0; n < noteEvents.size(); n++)
+          if (noteEvents[n].on && noteEvents[n].pos == voice.event.pos && noteEvents[n].note == voice.event.note)
+          {
+            firstCandidate = n + 1;
+            break;
+          }
+      }
+      for (int n = firstCandidate; n < noteEvents.size(); n++)
+        if (!noteEvents[n].on && noteEvents[n].note.Matches(voice.event.note))
+        {
+          voiceOffPositions[v] = noteEvents[n].pos;
+          break;
+        }
+    }
+
     _smoothing->ProcessSmoothing(*fixedIn, _plugOut, processSettings.smoothingSamples);
     _plug->ProcessPreVoice(_plugIn);
 
     // process active voices including newly acquired AND newly released
     for (int v: _plugIn.voiceManager->ActiveAndReturnedVoices())
-      _plug->ProcessVoice(_plugIn, v, seenVoiceOff[v] ? voiceOffPositions[v] : -1);
+      _plug->ProcessVoice(_plugIn, v, voiceOffPositions[v]);
 
     // Voice offsetInBlock is 0 for the rest of the voice lifetime.
     for (int v: _voiceManager->ActiveAndReturnedVoices())
