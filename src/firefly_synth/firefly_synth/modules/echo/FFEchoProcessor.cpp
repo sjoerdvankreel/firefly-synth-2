@@ -129,20 +129,29 @@ FFEchoProcessor<Global>::AllocOnDemandBuffers(
   bool reverbOn = moduleTopo.NormalizedToBoolFast(FFEchoParam::ReverbOn, reverbOnNorm);
   if (graph || reverbOn)
   {
+    bool changed = false;
     for (int i = 0; i < FFEchoReverbCombCount; i++)
     {
-      float combSamplesL = ReverbCombLength[i] * sampleRate;
-      float combSamplesR = (ReverbCombLength[i] + ReverbSpread) * sampleRate;
-      _reverbState.combState[0][i].resize((int)std::ceil(combSamplesL));
-      _reverbState.combState[1][i].resize((int)std::ceil(combSamplesR));
+      int combSamplesL = (int)std::ceil(ReverbCombLength[i] * sampleRate);
+      int combSamplesR = (int)std::ceil((ReverbCombLength[i] + ReverbSpread) * sampleRate);
+      changed |= (int)_reverbState.combState[0][i].size() != combSamplesL;
+      changed |= (int)_reverbState.combState[1][i].size() != combSamplesR;
+      _reverbState.combState[0][i].resize(combSamplesL);
+      _reverbState.combState[1][i].resize(combSamplesR);
     }
     for (int i = 0; i < FFEchoReverbAllPassCount; i++)
     {
-      float allPassSamplesL = ReverbAllpassLength[i] * sampleRate;
-      float allPassSamplesR = (ReverbAllpassLength[i] + ReverbSpread) * sampleRate;
-      _reverbState.allPassState[0][i].resize((int)std::ceil(allPassSamplesL));
-      _reverbState.allPassState[1][i].resize((int)std::ceil(allPassSamplesR));
+      int allPassSamplesL = (int)std::ceil(ReverbAllpassLength[i] * sampleRate);
+      int allPassSamplesR = (int)std::ceil((ReverbAllpassLength[i] + ReverbSpread) * sampleRate);
+      changed |= (int)_reverbState.allPassState[0][i].size() != allPassSamplesL;
+      changed |= (int)_reverbState.allPassState[1][i].size() != allPassSamplesR;
+      _reverbState.allPassState[0][i].resize(allPassSamplesL);
+      _reverbState.allPassState[1][i].resize(allPassSamplesR);
     }
+
+    // Read/write positions may be out of bounds after a resize.
+    if (changed)
+      _reverbState.Reset();
   }
 }
 
