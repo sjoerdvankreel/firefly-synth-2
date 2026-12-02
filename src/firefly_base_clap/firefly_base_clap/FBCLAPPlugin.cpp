@@ -312,7 +312,8 @@ FBCLAPPlugin::process(
       if ((process->transport->flags & CLAP_TRANSPORT_HAS_SECONDS_TIMELINE) != 0)
       {
         double positionSeconds = (double)process->transport->song_pos_seconds / (double)CLAP_SECTIME_FACTOR;
-        _input.projectTimeSamples = (std::int64_t)std::round(positionSeconds * _sampleRate);
+        // Clamp pre-roll (negative positions) to 0.
+        _input.projectTimeSamples = (std::uint64_t)std::max((std::int64_t)0, (std::int64_t)std::round(positionSeconds * _sampleRate));
       }
     }
 
