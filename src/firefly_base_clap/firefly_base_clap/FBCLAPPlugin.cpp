@@ -68,7 +68,8 @@ MakeMIDINoteEvent(
   result.note.key = event->data[1];
   result.note.channel = event->data[0] & 0x0F;
   result.velo = event->data[2] / 127.0f;
-  result.on = message == MIDIMessageNoteOn;
+  // MIDI convention: note-on with velocity 0 is a note-off.
+  result.on = message == MIDIMessageNoteOn && event->data[2] != 0;
   return result;
 }
 
