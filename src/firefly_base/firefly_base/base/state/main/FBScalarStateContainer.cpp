@@ -18,6 +18,10 @@ _freeRawState(rhs._freeRawState)
 FBScalarStateContainer&
 FBScalarStateContainer::operator=(FBScalarStateContainer&& rhs) noexcept
 {
+  if (this == &rhs)
+    return *this;
+  if (_rawState != nullptr)
+    _freeRawState(_rawState);
   _params = std::move(rhs._params);
   _rawState = rhs._rawState;
   _freeRawState = rhs._freeRawState;
