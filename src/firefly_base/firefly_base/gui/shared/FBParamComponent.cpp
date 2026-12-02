@@ -65,10 +65,15 @@ FBParamControl::StartFlashDisabling()
   if (_isFlashDisabling)
     return;
   _isFlashDisabling = true;
-  dynamic_cast<juce::Component*>(this)->repaint();
-  juce::Timer::callAfterDelay(1000, [this]() {
+  auto component = dynamic_cast<juce::Component*>(this);
+  component->repaint();
+  // Control may be destroyed before this runs.
+  juce::Component::SafePointer<juce::Component> safeComponent(component);
+  juce::Timer::callAfterDelay(1000, [this, safeComponent]() {
+    if (safeComponent == nullptr)
+      return;
     _isFlashDisabling = false;
-    dynamic_cast<juce::Component*>(this)->repaint(); });
+    safeComponent->repaint(); });
 }
 
 bool 
