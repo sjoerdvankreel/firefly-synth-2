@@ -29,10 +29,10 @@ jobs:
             os: ubuntu-24.04-arm
             build_type: RELEASE
           - name: "MacOS 15 Debug"
-            os: macos-14
+            os: macos-15
             build_type: DEBUG
           - name: "MacOS 15 Release"
-            os: macos-14
+            os: macos-15
             build_type: RELEASE
     steps:
       - name: Checkout
