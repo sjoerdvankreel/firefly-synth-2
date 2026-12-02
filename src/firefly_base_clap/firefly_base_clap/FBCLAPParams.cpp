@@ -89,7 +89,7 @@ FBCLAPPlugin::paramsFlush(
       if (index == -1)
         continue;
       double normalized = FBCLAPToNormalized(Topo()->audio.params[index].static_, event->value);
-      if (isProcessing())
+      if (isActive())
       {
         ProcState()->InitProcessing(index, static_cast<float>(normalized));
         _audioToMainEvents.enqueue(FBMakeSyncToMainEvent(index, normalized));
