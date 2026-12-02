@@ -12,6 +12,8 @@ public IFBParamListener
   FBPlugGUI* const _plugGUI;
   std::vector<FBMSEGEditor*> const _msegEditors;
 
+  JUCE_DECLARE_WEAK_REFERENCEABLE(FFEnvParamListener) // not-msvc dont want ; here
+
 public:
   ~FFEnvParamListener();
   FFEnvParamListener(FBPlugGUI* plugGUI, std::vector<FBMSEGEditor*> const& msegEditors);

@@ -50,9 +50,13 @@ FFEnvParamListener::AudioParamChanged(
 
   // Dont do it right away, if MSEG is being dragged, 
   // we're in the same call stack and stuff gets overwritten.
-  MessageManager::callAsync([this, indices]() {
-    UpdateMSEGModel(_plugGUI, indices.module.slot, _msegEditors[indices.module.slot]->Model());
-    _msegEditors[indices.module.slot]->UpdateModel();
+  // Editor may be closed before this runs.
+  WeakReference<FFEnvParamListener> self(this);
+  MessageManager::callAsync([self, indices]() {
+    if (self == nullptr)
+      return;
+    UpdateMSEGModel(self->_plugGUI, indices.module.slot, self->_msegEditors[indices.module.slot]->Model());
+    self->_msegEditors[indices.module.slot]->UpdateModel();
     });
 }
 
