@@ -52,14 +52,28 @@ _smoothing(std::make_unique<FBSmoothingProcessor>(_voiceManager.get(), static_ca
 void
 FBHostProcessor::UpdateNoteMatrix(FBNoteEvent const& event)
 {
+  int key = event.note.key;
+  bool validKey = 0 <= key && key <= 127;
+  if (!validKey && event.on)
+    return;
+
   _anyNoteIsOn = false;
-  _noteVelo[event.note.key] = 0.0f;
-  _noteOn[event.note.key] = event.on;
+  if (!validKey)
+  {
+    // CLAP wildcard note-off (key -1) releases all keys.
+    _noteOn.fill(false);
+    _noteVelo.fill(0.0f);
+  }
+  else
+  {
+    _noteVelo[key] = 0.0f;
+    _noteOn[key] = event.on;
+  }
   if (event.on)
   {
-    _noteVelo[event.note.key] = event.velo;
+    _noteVelo[key] = event.velo;
     _noteMatrix.entries[(int)FBNoteMatrixEntry::LastVelo] = event.velo;
-    _noteMatrix.entries[(int)FBNoteMatrixEntry::LastKey] = (float)event.note.key / 127.0f;
+    _noteMatrix.entries[(int)FBNoteMatrixEntry::LastKey] = (float)key / 127.0f;
   }
   _noteMatrix.entries[(int)FBNoteMatrixEntry::LowVeloVelo] = 1.0f;
   _noteMatrix.entries[(int)FBNoteMatrixEntry::HighVeloVelo] = 0.0f;
