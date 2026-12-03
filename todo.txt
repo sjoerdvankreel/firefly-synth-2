@@ -1,4 +1,7 @@
-[ ] add the new patches from techno v2
+[x] add the new patches from techno v2
+[ ] compressor not take R into account (rms)
+[ ] compressor not take oversampling into account (rms)
+
 [ ] add flstudio Linux to the test set
 [ ] show loaded session/patch + fileformatversion and all that in the aboutbox
 [ ] the repo is big af, do something

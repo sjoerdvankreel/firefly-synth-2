@@ -101,6 +101,7 @@ FFEffectProcessor::AllocOnDemandBuffers(
     [procState, moduleSlot]() { return &procState->param.voice.vEffect[moduleSlot]; });
   auto const& kindNorm = params.block.kind;
   float onNorm = FFSelectDualProcBlockParamNormalizedGlobal<Global>(params.block.on[0]);
+  float oversampleNorm = FFSelectDualProcBlockParamNormalizedGlobal<Global>(params.block.oversample[0]);
   auto const& moduleTopo = topo->static_->modules[(int)(Global ? FFModuleType::GEffect : FFModuleType::VEffect)];
 
   if (!graph && !moduleTopo.NormalizedToBoolFast(FFEffectParam::On, onNorm))
@@ -117,9 +118,11 @@ FFEffectProcessor::AllocOnDemandBuffers(
     {
       float rmsWindowSize = moduleTopo.NormalizedToLinearFast(FFEffectParam::CompRMSSize,
         FFSelectDualProcBlockParamNormalizedGlobal<Global>(params.block.compRMSSize[i]));
-      int samples = (int)std::ceil(rmsWindowSize * sampleRate);
+      int oversampleTimes = !graph && moduleTopo.NormalizedToBoolFast(FFEffectParam::Oversample, oversampleNorm) ? FFEffectOversampleTimes : 1;
+      int samples = (int)std::ceil(rmsWindowSize * sampleRate * oversampleTimes);
       if ((int)_compRMSWindows[i].size() != samples)
       {
+        _compRMSTotal[i] = 0.0f;
         _compRMSWindowsPos[i] = 0;
         _compRMSWindows[i] = std::vector<float>(samples, 0.0f);
       }
@@ -1103,7 +1106,7 @@ FFEffectProcessor::ProcessCompress(
 
   for (int s = 0; s < totalSamples; s++)
   {
-    float measure = std::max(std::abs(detector[0].Get(s)), detector[1].Get(s));
+    float measure = std::max(std::abs(detector[0].Get(s)), std::abs(detector[1].Get(s)));
     if (!_graph && _compMode[block] == FFEffectCompMode::RMS)
     {
       _compRMSTotal[block] -= _compRMSWindows[block][_compRMSWindowsPos[block]];
@@ -1111,7 +1114,9 @@ FFEffectProcessor::ProcessCompress(
       _compRMSWindows[block][_compRMSWindowsPos[block]] = measure * measure;
       _compRMSWindowsPos[block]++;
       _compRMSWindowsPos[block] %= (int)_compRMSWindows[block].size();
-      measure = std::sqrt(_compRMSTotal[block] / (float)_compRMSWindows[block].size());
+      if (_compRMSWindowsPos[block] == 0)
+        _compRMSTotal[block] = std::accumulate(_compRMSWindows[block].begin(), _compRMSWindows[block].end(), 0.0f);
+      measure = std::sqrt(std::max(0.0f, _compRMSTotal[block]) / (float)_compRMSWindows[block].size());
     }
 
     float measureDb = 20.0f * std::log10(measure);
