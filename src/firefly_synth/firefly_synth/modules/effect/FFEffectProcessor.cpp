@@ -1121,8 +1121,8 @@ FFEffectProcessor::ProcessCompress(
 
     float measureDb = 20.0f * std::log10(measure);
     float overDb = measureDb - _compThresholdDb[block];
-    float ratio = 1.0f / (1.0f - _compRatio[block] * 0.5f);
-    float slope = ratio - 1.0f;
+    float ratio = 1.0f / (1.0f - _compRatio[block]);
+    float slope = 1.0f - 1.0f / ratio;
     float kneeHalf = _compKneeDb[block] * 0.5f;
     if (overDb <= -kneeHalf)
       overDb = 0.0f;
@@ -1135,7 +1135,7 @@ FFEffectProcessor::ProcessCompress(
     else
       _compEnvStateDb[block] = overDb + _compEnvCoeffRelease[block] * (_compEnvStateDb[block] - overDb);
     overDb = _compEnvStateDb[block];    
-    float gainReductionDb = overDb * (ratio - 1.0f);	
+    float gainReductionDb = overDb;	
     float gainReduction = std::pow(10.0f, -gainReductionDb / 20.0f);
     oversampled[0].Set(s, oversampled[0].Get(s) * gainReduction);
     oversampled[1].Set(s, oversampled[1].Get(s) * gainReduction);
