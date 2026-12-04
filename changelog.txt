@@ -1,3 +1,31 @@
+December 4, 2026 - V2.1.8.
+
+- Bugfix: 
+- Reject multiport layouts or non-stereo layouts.
+- Reject vst3 double gui creation and clap floating windows.
+- Race on closing the mseg window could crash.
+- Used wrong clap queue when flushing without processing.
+- Race on closing the main window could crash.
+- Race on module context menu opening could crash.
+- Dont crash on clap host multiple init/deinit.
+- Race on combobox closed async callback could crash.
+- Race on clap host context menu could crash.
+- Reverb may read OOB on sample rate change.
+- Race on context menu could crash.
+- OOB write on clap note event with key -1.
+- Multiple events within 16 sample block tossed out all but the first.
+- Stuck notes on note on/off within the same 16-sample block.
+- MIDI note on with velocity 0 is now interpreted as note off.
+- Negative project time is now clamped to 0 (matters for "snap" LFOs).
+- Fixed a GUI memory leak.
+- Bugfix + breaking change: RMS compressor was ignoring right channel.
+- Bugfix + breaking change: RMS compressor was not taking oversampling into account.
+- Bugfix + breaking change: both peak and RMS compressor was compressing twice.
+- Bugfix + breaking change: noise/string osci draw from it's random source with no regard for sample rate, causing massive timbre changes when oversampling or host sample rate changes.
+
+- Presets:
+- Incorporated all presets from techno v2 tune, except the sample ones.
+
 November 6, 2026 - v2.1.7.
 - GUI:
 - Reverted default theme back to blue & orange - it was prettier vs red & green.
