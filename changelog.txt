@@ -1,7 +1,6 @@
-December 4, 2026 - V2.1.8.
-
-- Bugfix: 
-- Reject multiport layouts or non-stereo layouts.
+December 4, 2026 - v2.1.8.
+- Bugfix:
+- VST3: reject multiport layouts or non-stereo output layouts.
 - Reject vst3 double gui creation and clap floating windows.
 - Race on closing the mseg window could crash.
 - Used wrong clap queue when flushing without processing.
@@ -11,20 +10,25 @@ December 4, 2026 - V2.1.8.
 - Race on combobox closed async callback could crash.
 - Race on clap host context menu could crash.
 - Reverb may read OOB on sample rate change.
-- Race on context menu could crash.
-- OOB write on clap note event with key -1.
-- Multiple events within 16 sample block tossed out all but the first.
+- Undo/redo with empty history could crash.
+- OOB write on clap note event with key -1. Such a note-off (wildcard) now releases all keys.
+- Multiple events (MIDI, automation, CLAP modulation, notes) within a 16-sample block: only events at the first event's position were applied, the rest were dropped.
 - Stuck notes on note on/off within the same 16-sample block.
-- MIDI note on with velocity 0 is now interpreted as note off.
+- CLAP: MIDI note on with velocity 0 is now interpreted as note off.
 - Negative project time is now clamped to 0 (matters for "snap" LFOs).
 - Fixed a GUI memory leak.
-- Bugfix + breaking change: RMS compressor was ignoring right channel.
+- RMS compressor: running total could drift over time, and was not reset on window size change.
+- Bugfix + breaking change: peak and RMS compressor were ignoring the negative half of the right channel.
 - Bugfix + breaking change: RMS compressor was not taking oversampling into account.
-- Bugfix + breaking change: both peak and RMS compressor was compressing twice.
-- Bugfix + breaking change: noise/string osci draw from it's random source with no regard for sample rate, causing massive timbre changes when oversampling or host sample rate changes.
+- Bugfix + breaking change: both peak and RMS compressor were compressing twice. The ratio parameter now maps to 1:1 (0%) up to 100:1 (99%), f.e. the default of 75% is now 4:1. Old patches using the compressor will sound different.
+- Bugfix + breaking change: string osci drew from its random source with no regard for sample rate, and string damping also depended on sample rate. This caused massive timbre changes when oversampling or host sample rate changes. Both are now sample rate independent (tuned at 48 kHz).
 
 - Presets:
-- Incorporated all presets from techno v2 tune, except the sample ones.
+- Incorporated all presets from techno v2 tune, except the sample ones (Bass08-10, Kick10, Pad05, Clap02, ClosedHat07-08, OpenHat03, Shake02, Synth11-13).
+- Updated Kick08 and OpenHat01 to match the compressor changes.
+
+- Demos:
+- Updated compressor and full/short demos to match the compressor changes.
 
 November 6, 2026 - v2.1.7.
 - GUI:
