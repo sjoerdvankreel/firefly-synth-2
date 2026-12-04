@@ -122,20 +122,30 @@ FBSmoothingProcessor::ProcessSmoothing(
   auto const& myMIDI = _midiBySampleThenMessageThenCC;
   auto const& myAccAuto = _accAutoBySampleThenParam;
   auto const& myAccMod = _accModBySampleThenParamThenNote;
+
+  // All event lists are ordered by position, so walk them once over the block.
+  // Use <= rather than == so out-of-order events are applied late, not dropped.
+  int midiIndex = 0;
+  int noteIndex = 0;
+  int accAutoIndex = 0;
+  int accModIndex = 0;
   for (int s = 0; s < FBFixedBlockSamples; s++)
   {
-    for (int eventIndex = 0;
-      eventIndex < myMIDI.size() && myMIDI[eventIndex].pos == s;
-      eventIndex++)
+    for (;
+      midiIndex < myMIDI.size() && myMIDI[midiIndex].pos <= s;
+      midiIndex++)
     {
-      auto const& event = myMIDI[eventIndex];
+      auto const& event = myMIDI[midiIndex];
       midiParams[event.EventId()].Value(event.value);
       _midi.Begin(event.EventId(), smoothingSamples);
     }
 
-    for (int eventIndex = 0;
-      eventIndex < input.noteEvents.size() && input.noteEvents[eventIndex].pos == s;
-      eventIndex++)
+    bool anyNoteEvent = false;
+    for (;
+      noteIndex < input.noteEvents.size() && input.noteEvents[noteIndex].pos <= s;
+      noteIndex++)
+      anyNoteEvent = true;
+    if (anyNoteEvent)
     {
       // took a shortcut here, every note event invalidates the filter state of the entire matrix
       for (int i = 0; i < (int)FBNoteMatrixEntry::Count; i++)
@@ -145,11 +155,11 @@ FBSmoothingProcessor::ProcessSmoothing(
       }
     }
 
-    for (int eventIndex = 0;
-      eventIndex < myAccAuto.size() && myAccAuto[eventIndex].pos == s;
-      eventIndex++)
+    for (;
+      accAutoIndex < myAccAuto.size() && myAccAuto[accAutoIndex].pos <= s;
+      accAutoIndex++)
     {
-      auto const& event = myAccAuto[eventIndex];
+      auto const& event = myAccAuto[accAutoIndex];
       if (!params[event.param].IsVoice())
       {
         params[event.param].GlobalAcc().Value(event.value);
@@ -163,11 +173,11 @@ FBSmoothingProcessor::ProcessSmoothing(
       }
     }
 
-    for (int eventIndex = 0;
-      eventIndex < myAccMod.size() && myAccMod[eventIndex].pos == s;
-      eventIndex++)
+    for (;
+      accModIndex < myAccMod.size() && myAccMod[accModIndex].pos <= s;
+      accModIndex++)
     {
-      auto const& event = myAccMod[eventIndex];
+      auto const& event = myAccMod[accModIndex];
       if (!params[event.param].IsVoice())
       {
         params[event.param].GlobalAcc().ModulateByHost(event.value);

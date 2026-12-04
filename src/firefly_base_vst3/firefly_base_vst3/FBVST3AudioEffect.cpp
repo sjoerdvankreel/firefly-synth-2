@@ -166,6 +166,8 @@ FBVST3Plugin::setBusArrangements(
     if (numIns > 0 && inputs[0] != SpeakerArr::kStereo)
       return kResultFalse;
   } 
+  if (numOuts != 1 || outputs[0] != SpeakerArr::kStereo)
+    return kResultFalse;
   return SingleComponentEffect::setBusArrangements(inputs, numIns, outputs, numOuts);
 }
 
@@ -199,7 +201,8 @@ FBVST3Plugin::process(ProcessData& data)
     {
       if ((data.processContext->state & ProcessContext::kTempoValid) != 0)
         _input.bpm = static_cast<float>(data.processContext->tempo);
-      _input.projectTimeSamples = static_cast<float>(data.processContext->projectTimeSamples);
+      // Clamp pre-roll (negative positions) to 0.
+      _input.projectTimeSamples = (std::uint64_t)std::max((std::int64_t)0, (std::int64_t)data.processContext->projectTimeSamples);
     }
 
     Event inEvent;

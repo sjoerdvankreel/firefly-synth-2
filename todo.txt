@@ -1,9 +1,13 @@
-[ ] add the new patches from techno v2
+[x] add the new patches from techno v2
+[x] compressor not take R into account (rms)
+[x] compressor not take oversampling into account (rms)
+[x] fix the comp and the rms comp
+
 [ ] add flstudio Linux to the test set
 [ ] show loaded session/patch + fileformatversion and all that in the aboutbox
 [ ] the repo is big af, do something
 [ ] do more easy access controls in particular glfo (and maybe more mod sources)
-[ ] fix the comp and the rms comp
+
 [ ] fix the 1sec delay on plot visuals
 [ ] add loop count param
 [ ] one phase LFO type
@@ -12,7 +16,6 @@
 [ ] finish up the new demo tune with some vocals and include the patches
 [ ] the repo is too big again
 
-fix the string oversample bug already
 allow full fx module inside the feedback delay
 dedicated distortion with routing like the echo
 do display disabled/impossible items different in the mod matrix

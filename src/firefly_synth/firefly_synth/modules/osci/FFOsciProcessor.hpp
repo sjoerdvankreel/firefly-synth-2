@@ -40,6 +40,7 @@ struct FFOsciStringUniVoiceState final
   float lastDraw = 0.0f;
   float prevDelayVal = 0.f;
   float phaseTowardsX = 0.0f;
+  float refRatePhase = 0.0f;
   int colorFilterPosition = 0;
 
   FFParkMillerPRNG xPrng = {};

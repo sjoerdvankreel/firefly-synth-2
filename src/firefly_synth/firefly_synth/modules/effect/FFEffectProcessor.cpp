@@ -101,6 +101,7 @@ FFEffectProcessor::AllocOnDemandBuffers(
     [procState, moduleSlot]() { return &procState->param.voice.vEffect[moduleSlot]; });
   auto const& kindNorm = params.block.kind;
   float onNorm = FFSelectDualProcBlockParamNormalizedGlobal<Global>(params.block.on[0]);
+  float oversampleNorm = FFSelectDualProcBlockParamNormalizedGlobal<Global>(params.block.oversample[0]);
   auto const& moduleTopo = topo->static_->modules[(int)(Global ? FFModuleType::GEffect : FFModuleType::VEffect)];
 
   if (!graph && !moduleTopo.NormalizedToBoolFast(FFEffectParam::On, onNorm))
@@ -117,9 +118,11 @@ FFEffectProcessor::AllocOnDemandBuffers(
     {
       float rmsWindowSize = moduleTopo.NormalizedToLinearFast(FFEffectParam::CompRMSSize,
         FFSelectDualProcBlockParamNormalizedGlobal<Global>(params.block.compRMSSize[i]));
-      int samples = (int)std::ceil(rmsWindowSize * sampleRate);
+      int oversampleTimes = !graph && moduleTopo.NormalizedToBoolFast(FFEffectParam::Oversample, oversampleNorm) ? FFEffectOversampleTimes : 1;
+      int samples = (int)std::ceil(rmsWindowSize * sampleRate * oversampleTimes);
       if ((int)_compRMSWindows[i].size() != samples)
       {
+        _compRMSTotal[i] = 0.0f;
         _compRMSWindowsPos[i] = 0;
         _compRMSWindows[i] = std::vector<float>(samples, 0.0f);
       }
@@ -1103,7 +1106,7 @@ FFEffectProcessor::ProcessCompress(
 
   for (int s = 0; s < totalSamples; s++)
   {
-    float measure = std::max(std::abs(detector[0].Get(s)), detector[1].Get(s));
+    float measure = std::max(std::abs(detector[0].Get(s)), std::abs(detector[1].Get(s)));
     if (!_graph && _compMode[block] == FFEffectCompMode::RMS)
     {
       _compRMSTotal[block] -= _compRMSWindows[block][_compRMSWindowsPos[block]];
@@ -1111,13 +1114,15 @@ FFEffectProcessor::ProcessCompress(
       _compRMSWindows[block][_compRMSWindowsPos[block]] = measure * measure;
       _compRMSWindowsPos[block]++;
       _compRMSWindowsPos[block] %= (int)_compRMSWindows[block].size();
-      measure = std::sqrt(_compRMSTotal[block] / (float)_compRMSWindows[block].size());
+      if (_compRMSWindowsPos[block] == 0)
+        _compRMSTotal[block] = std::accumulate(_compRMSWindows[block].begin(), _compRMSWindows[block].end(), 0.0f);
+      measure = std::sqrt(std::max(0.0f, _compRMSTotal[block]) / (float)_compRMSWindows[block].size());
     }
 
     float measureDb = 20.0f * std::log10(measure);
     float overDb = measureDb - _compThresholdDb[block];
-    float ratio = 1.0f / (1.0f - _compRatio[block] * 0.5f);
-    float slope = ratio - 1.0f;
+    float ratio = 1.0f / (1.0f - _compRatio[block]);
+    float slope = 1.0f - 1.0f / ratio;
     float kneeHalf = _compKneeDb[block] * 0.5f;
     if (overDb <= -kneeHalf)
       overDb = 0.0f;
@@ -1130,7 +1135,7 @@ FFEffectProcessor::ProcessCompress(
     else
       _compEnvStateDb[block] = overDb + _compEnvCoeffRelease[block] * (_compEnvStateDb[block] - overDb);
     overDb = _compEnvStateDb[block];    
-    float gainReductionDb = overDb * (ratio - 1.0f);	
+    float gainReductionDb = overDb;	
     float gainReduction = std::pow(10.0f, -gainReductionDb / 20.0f);
     oversampled[0].Set(s, oversampled[0].Get(s) * gainReduction);
     oversampled[1].Set(s, oversampled[1].Get(s) * gainReduction);

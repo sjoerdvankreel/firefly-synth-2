@@ -14,6 +14,8 @@
 #include <algorithm>
 
 static inline float const StringDCBlockFreq = 20.0f;
+// damping and noise draw rate were tuned at this rate, scale to stay sample rate independent
+static inline float const StringRefSampleRate = 48000.0f;
 
 float
 FFOsciProcessor::StringDraw(
@@ -41,10 +43,12 @@ FFOsciProcessor::StringNext(
   scale *= (1.0f + empirical2 * (1.0f - excite));
 
   _stringUniState[uniVoice].phaseTowardsX += uniFreq / sampleRate;
-  if (_stringUniState[uniVoice].phaseTowardsX < 1.0f - x)
+  _stringUniState[uniVoice].refRatePhase += StringRefSampleRate / sampleRate;
+  if (_stringUniState[uniVoice].phaseTowardsX < 1.0f - x || _stringUniState[uniVoice].refRatePhase < 1.0f)
     return _stringUniState[uniVoice].lastDraw * scale;
 
   _stringUniState[uniVoice].phaseTowardsX = 0.0f;
+  _stringUniState[uniVoice].refRatePhase = std::min(_stringUniState[uniVoice].refRatePhase - 1.0f, 1.0f);
   if (_stringUniState[uniVoice].xPrng.NextScalar() > y)
     return _stringUniState[uniVoice].lastDraw * scale;
 
@@ -91,6 +95,7 @@ FFOsciProcessor::BeginVoiceString(FBModuleProcState& state, bool graph)
     _stringUniState[u].lastDraw = 0.0f;
     _stringUniState[u].prevDelayVal = 0.0f;
     _stringUniState[u].phaseTowardsX = 0.0f;
+    _stringUniState[u].refRatePhase = 1.0f;
     _stringUniState[u].colorFilterPosition = 0;
     _stringUniState[u].dcFilter.SetCoeffs(StringDCBlockFreq, oversampledRate);
     _stringUniState[u].xPrng = FFParkMillerPRNG(_stringSeed / (FFOsciStringMaxSeed + 1.0f));
@@ -274,6 +279,7 @@ FFOsciProcessor::ProcessString(
     feedback = std::clamp(feedback + 0.5f * feedbackKTrk * pitchDiffNorm, 0.0f, 1.0f);
 
     float realFeedback = 0.9f + 0.1f * feedback;
+    float dampCoeff = std::pow(0.5f * damp, StringRefSampleRate / oversampledRate);
     lastDampNorm = damp;
     lastFdbkNorm = feedback;
 
@@ -316,7 +322,7 @@ FFOsciProcessor::ProcessString(
         float thisVal = _stringUniState[u].delayLine.GetLinearInterpolate(0);
         _stringUniState[u].delayLine.Pop();
         float prevVal = _stringUniState[u].prevDelayVal;
-        float newVal = (1.0f - damp) * thisVal + damp * (prevVal + thisVal) * 0.5f;
+        float newVal = (1.0f - dampCoeff) * thisVal + dampCoeff * prevVal;
         float outVal = _stringUniState[u].dcFilter.Next(newVal);
         newVal *= realFeedback;
         _stringUniState[u].prevDelayVal = newVal;

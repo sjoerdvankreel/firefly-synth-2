@@ -231,7 +231,14 @@ void
 FBParamComboBox::OnPopupMenuClosing(int itemResultId)
 {
   if (valueChangedByUserAction != nullptr)
-    MessageManager::callAsync([this, itemResultId]() { valueChangedByUserAction(itemResultId); });
+  {
+    juce::Component::SafePointer<FBParamComboBox> safeThis(this);
+    MessageManager::callAsync([safeThis, itemResultId]() 
+    { 
+      if(safeThis)
+        safeThis->valueChangedByUserAction(itemResultId);
+    });
+  }
 
   if (_param->static_.type != FBParamType::List)
     return;
@@ -250,6 +257,13 @@ FBParamComboBox::OnPopupMenuClosing(int itemResultId)
     int runtimeTargetPlain = targetParam.List().NormalizedToPlainFast((float)runtimeTargetNormalized);
     bool targetIsAllowed = targetParam.List().linkedTargetEnabledSelector(itemResultId - 1, runtimeTargetPlain);
     if (!targetIsAllowed)
-      MessageManager::callAsync([this, runtimeTargetIndex] { _plugGUI->HostContext()->PerformImmediateAudioParamEdit(runtimeTargetIndex, 0.0); });
+    {
+      juce::Component::SafePointer<FBParamComboBox> safeThis(this);
+      MessageManager::callAsync([safeThis, runtimeTargetIndex] 
+      { 
+        if(safeThis)
+          safeThis->_plugGUI->HostContext()->PerformImmediateAudioParamEdit(runtimeTargetIndex, 0.0); 
+      });
+    }
   }
 }

@@ -15,6 +15,7 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 #include <clap/clap.h>
 
+#include <mutex>
 #include <cstring>
 
 #ifdef FF_IS_FX
@@ -45,9 +46,16 @@ public:
   FBCLAPPlugin(std::move(topo), desc, host, FBTuningGetMTSClient(), std::make_unique<FBExchangeStateQueue<FBQueuedExchangeState<FFExchangeState>>>()) {}
 };
 
+// CLAP 1.2: init/deinit may be called multiple times, only act on the first/last one.
+static int InitCount = 0;
+static std::mutex InitMutex = {};
+
 static void CLAP_ABI 
 Deinit()
 {
+  std::lock_guard<std::mutex> lock(InitMutex);
+  if (InitCount == 0 || --InitCount != 0)
+    return;
   FBTuningTerminate();
   FBGUITerminate();
   FBUtilityTerminate();
@@ -57,6 +65,9 @@ Deinit()
 static bool CLAP_ABI 
 Init(char const*) 
 { 
+  std::lock_guard<std::mutex> lock(InitMutex);
+  if (InitCount++ != 0)
+    return true;
   auto meta = FFPlugMeta(FBPlugFormat::CLAP, FF_IS_FX != 0);
   FBLogInit(meta);
   FBUtilityInit(meta);
