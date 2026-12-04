@@ -73,8 +73,6 @@ For me, it is:
 * Windows: C:\Users\USERNAME\AppData\Roaming\Sjoerd van Kreel\Firefly Synth 2
 
 # Known Issues
-* String oscillator responds to sample rate, but it shouldn't.<br/>
-Pitch is good, timbre is not. Long-standing issue, might prove difficult.
 * Looks like FLStudio and FF2 disagree on what the default value for MIDI modwheel/pitchbend should be.
 This causes clicking which you can get rid of by disabling MIDI modwheel/pitchbend sources in the global mod matrix (PB is on by default).
 If you actually do need and use it, let me know how it fares.
