@@ -1,8 +1,4 @@
-[x] add the new patches from techno v2
-[x] compressor not take R into account (rms)
-[x] compressor not take oversampling into account (rms)
-[x] fix the comp and the rms comp
-
+[ ] want 6 fx sections
 [ ] add flstudio Linux to the test set
 [ ] show loaded session/patch + fileformatversion and all that in the aboutbox
 [ ] the repo is big af, do something
