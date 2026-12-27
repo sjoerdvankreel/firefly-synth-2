@@ -827,7 +827,7 @@ FBLookAndFeel::drawRotarySlider(
   g.fillEllipse(bounds.getCentreX() - radius2, bounds.getCentreY() - radius2, 2.0f * radius2, 2.0f * radius2);
   g.setColour(scheme.paramSecondary.darker()); 
   g.strokePath(backgroundArc, PathStrokeType(lineW, PathStrokeType::curved, PathStrokeType::butt));
-  g.setColour(scheme.paramSecondary);
+  g.setColour(scheme.paramSecondary.brighter());
   g.fillEllipse(bounds.getCentreX() - radius3, bounds.getCentreY() - radius3, 2.0f * radius3, 2.0f * radius3);
 
   Path valueArc;
