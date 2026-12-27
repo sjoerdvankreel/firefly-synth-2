@@ -1,6 +1,6 @@
 {
   "name": "Blue Orange",
-  "fontSize": 13,
+  "fontSize": 14,
   "fontFileName": "Satoshi-Bold.ttf",
   "aboutBoxImageFileName": "about.png",
   "defaultColorScheme_comment": "Fallback scheme, any other scheme can override individual settings.",

@@ -6,6 +6,7 @@ settings screen to topbar
 bigger font
 not center all checkbox
 hunt all unused scheme colors
+fix all the popup menus etc
 
 [ ] want 6 fx sections
 [ ] add flstudio Linux to the test set

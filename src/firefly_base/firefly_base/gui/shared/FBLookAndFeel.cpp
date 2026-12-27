@@ -552,7 +552,7 @@ FBLookAndFeel::drawToggleButton(
     g.fillRoundedRectangle(bounds, 3.0f);
   }
 
-  Path arc;
+  Path arc; 
   arc.addCentredArc(
     bounds.getCentreX(), bounds.getCentreY(), radius, radius,
     0.0f, 0.15f * FBPi, 1.85f * FBPi, true);
