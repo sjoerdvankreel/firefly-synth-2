@@ -520,7 +520,7 @@ FBLookAndFeel::drawToggleButton(
 {
   auto const& scheme = FindColorSchemeFor(button);
   float boxSize = FBPrimaryHeight - 4.0f;
-  float radius = (FBPrimaryHeight - 14.0f) * 0.5f;
+  float radius = (FBPrimaryHeight - 10.0f) * 0.5f;
   float x = (button.getWidth() - boxSize) * 0.5f;
   float y = (button.getHeight() - boxSize) * 0.5f;
   auto bounds = Rectangle<float>(x, y, boxSize, boxSize);
@@ -531,8 +531,6 @@ FBLookAndFeel::drawToggleButton(
     g.setColour(scheme.primary.withAlpha(0.33f));
     g.fillRoundedRectangle(bounds, 3.0f);
   }
-  g.setColour(scheme.paramSecondary);
-  g.drawRoundedRectangle(bounds, 3.0f, 1.0f);
 
   Path arc;
   arc.addCentredArc(
