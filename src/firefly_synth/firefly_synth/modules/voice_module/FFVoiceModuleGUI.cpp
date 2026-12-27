@@ -89,7 +89,8 @@ MakeVoiceModuleSectionPitch(FBPlugGUI* plugGUI)
   grid->Add(1, 2, plugGUI->StoreComponent<FBParamLabel>(plugGUI, lfo5ToFine));
   grid->Add(1, 3, plugGUI->StoreComponent<FBParamSlider>(plugGUI, lfo5ToFine, Slider::SliderStyle::RotaryVerticalDrag));
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, true, false, true, card);
+  auto header = plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "Pitch", card);
+  return plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, true, false, true, header);
 }
 
 static Component*
