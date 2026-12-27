@@ -599,7 +599,7 @@ FBLookAndFeel::drawComboBox(Graphics& g,
   }
   if (paramCombo && paramCombo->IsFlashDisabling())
   {
-    g.setColour(Colours::white.withAlpha(0.5f));
+    g.setColour(Colours::white.withAlpha(0.25f));
     g.fillRoundedRectangle(boxBounds, cornerSize);
   }
 }
