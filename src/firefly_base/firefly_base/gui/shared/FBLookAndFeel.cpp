@@ -579,12 +579,10 @@ FBLookAndFeel::drawComboBox(Graphics& g,
     g.setColour(scheme.paramHighlight.withMultipliedAlpha(0.2f));
     g.fillRoundedRectangle(boxBounds.toFloat(), cornerSize);
   }
-  g.setColour(scheme.paramSecondary);
-  g.drawRoundedRectangle(boxBounds.toFloat().reduced(0.5f, 0.5f), cornerSize, 1.0f);
   if (paramCombo && paramCombo->IsFlashDisabling())
   {
     g.setColour(Colours::white.withAlpha(0.5f));
-    g.fillRoundedRectangle(boxBounds.toFloat().reduced(0.5f, 0.5f), cornerSize);
+    g.fillRoundedRectangle(boxBounds.toFloat(), cornerSize);
   }
 }
 
