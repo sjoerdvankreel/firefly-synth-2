@@ -59,13 +59,13 @@ FBAutoSizeComboBox::ThemeChanged()
 int 
 FBAutoSizeComboBox::FixedHeight() const
 {
-  return FBPrimaryHeight;
+  return FBPrimaryHeight + 2;
 }
 
 int
 FBAutoSizeComboBox::FixedWidth(int /*height*/) const
 {
-  return _maxTextWidth + 14;
+  return _maxTextWidth + 16;
 }
 
 void

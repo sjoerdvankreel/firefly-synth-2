@@ -588,6 +588,8 @@ FBLookAndFeel::drawComboBox(Graphics& g,
 
   Rectangle<float> boxBounds(2.0f, y, width - 4.0f, height);
   auto* paramCombo = dynamic_cast<FBParamComboBox*>(&box);
+  g.setColour(scheme.background);
+  g.fillRoundedRectangle(boxBounds.expanded(1.0f, 1.0f), cornerSize);
   g.setColour(scheme.paramBackground);
   g.fillRoundedRectangle(boxBounds, cornerSize);
   if (paramCombo && paramCombo->IsHighlightTweaked())
