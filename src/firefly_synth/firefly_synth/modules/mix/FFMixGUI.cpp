@@ -22,7 +22,7 @@ FFMakeMixGUI(FBPlugGUI* plugGUI)
   auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "MIX", std::vector<int> { 1, 1 }, std::vector<int> { 1 }, [plugGUI]() {
     return plugGUI->HostContext()->Topo()->static_->meta.isFx ? 1 : 0;
   });
-  select->AddSelector(0, 0, { (int)FFModuleType::VMix, 0 }, "Voice", FFMakeVMixGUITab(plugGUI));
-  select->AddSelector(1, 0, { (int)FFModuleType::GMix, 0 }, "Global", FFMakeGMixGUITab(plugGUI));
+  select->AddSelector(0, 0, { (int)FFModuleType::VMix, 0 }, "VOICE", FFMakeVMixGUITab(plugGUI));
+  select->AddSelector(1, 0, { (int)FFModuleType::GMix, 0 }, "GLOBAL", FFMakeGMixGUITab(plugGUI));
   return plugGUI->StoreComponent<FBThemedComponent>(plugGUI, (int)FFThemedComponentId::MixSelector, select);
 }
