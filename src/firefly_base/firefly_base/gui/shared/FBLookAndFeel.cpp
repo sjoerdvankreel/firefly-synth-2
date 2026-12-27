@@ -573,6 +573,12 @@ FBLookAndFeel::drawComboBox(Graphics& g,
   float height = (float)h - 4.0f;
   auto const& scheme = FindColorSchemeFor(box);
 
+  if (height > FBPrimaryHeight)
+  {
+    y += (height - FBPrimaryHeight) * 0.5f;
+    height = FBPrimaryHeight;
+  }
+
   Rectangle<float> boxBounds(2.0f, y, width - 4.0f, height);
   auto* paramCombo = dynamic_cast<FBParamComboBox*>(&box);
   g.setColour(scheme.paramBackground);
