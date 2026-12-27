@@ -817,11 +817,11 @@ FBLookAndFeel::drawRotarySlider(
   auto radius3 = radius1 - 3.0f;
   auto toAngle = rotaryStartAngle + sliderPos * (rotaryEndAngle - rotaryStartAngle);
   auto lineW = 1.0f;
-  auto arcRadius = radius1 - lineW * 0.5f;
+  auto arcRadius1 = radius1 - lineW * 0.5f;
     
   Path backgroundArc;
   backgroundArc.addCentredArc(
-    bounds.getCentreX(), bounds.getCentreY(), arcRadius, arcRadius,
+    bounds.getCentreX(), bounds.getCentreY(), arcRadius1, arcRadius1,
     0.0f, rotaryStartAngle, rotaryEndAngle, true);
   g.setColour(scheme.paramBackground);
   g.fillEllipse(bounds.getCentreX() - radius2, bounds.getCentreY() - radius2, 2.0f * radius2, 2.0f * radius2);
@@ -850,7 +850,7 @@ FBLookAndFeel::drawRotarySlider(
   }
 
   valueArc.addCentredArc(
-    bounds.getCentreX(), bounds.getCentreY(), arcRadius, arcRadius,
+    bounds.getCentreX(), bounds.getCentreY(), arcRadius1, arcRadius1,
     0.0f, trackStartAngle, trackEndAngle, true);
   g.setColour(scheme.primary);
   g.strokePath(valueArc, PathStrokeType(lineW, PathStrokeType::curved, PathStrokeType::butt));
@@ -863,7 +863,7 @@ FBLookAndFeel::drawRotarySlider(
     auto minAngle = rotaryStartAngle + minNorm * (rotaryEndAngle - rotaryStartAngle);
     auto maxAngle = rotaryStartAngle + maxNorm * (rotaryEndAngle - rotaryStartAngle);
     modArc.addCentredArc(
-      bounds.getCentreX(), bounds.getCentreY(), arcRadius, arcRadius,
+      bounds.getCentreX(), bounds.getCentreY(), arcRadius1, arcRadius1,
       0.0f, (float)minAngle, (float)maxAngle, true);
     g.setColour(scheme.primary.brighter()); 
     g.strokePath(modArc, PathStrokeType(lineW, PathStrokeType::curved, PathStrokeType::butt));
@@ -882,13 +882,13 @@ FBLookAndFeel::drawRotarySlider(
     }
   }
 
-  Point<float> thumbPoint1(bounds.getCentreX() + arcRadius * std::cos(toAngle - MathConstants<float>::halfPi),
-    bounds.getCentreY() + arcRadius * std::sin(toAngle - MathConstants<float>::halfPi));
-  Point<float> thumbPoint2(bounds.getCentreX() + arcRadius * 0.5f * std::cos(toAngle - MathConstants<float>::halfPi),
-    bounds.getCentreY() + arcRadius * 0.5f * std::sin(toAngle - MathConstants<float>::halfPi));
+  Point<float> thumbPoint1(bounds.getCentreX() + radius3 * std::cos(toAngle - MathConstants<float>::halfPi),
+    bounds.getCentreY() + radius3 * std::sin(toAngle - MathConstants<float>::halfPi));
+  Point<float> thumbPoint2(bounds.getCentreX() + radius3 * 0.5f * std::cos(toAngle - MathConstants<float>::halfPi),
+    bounds.getCentreY() + radius3 * 0.5f * std::sin(toAngle - MathConstants<float>::halfPi));
 
-  g.setColour(scheme.paramSecondary.brighter());
-  g.drawLine(thumbPoint1.getX(), thumbPoint1.getY(), thumbPoint2.getX(), thumbPoint2.getY(), 2.0f);
+  g.setColour(Colours::white);
+  g.drawLine(thumbPoint1.getX(), thumbPoint1.getY(), thumbPoint2.getX(), thumbPoint2.getY(), 1.0f);
 
   if (paramSlider != nullptr && paramSlider->IsFlashDisabling())
   {
