@@ -640,7 +640,7 @@ FBLookAndFeel::drawLinearSlider(
   Point<float> endPointFull((float)(width + x), startPointFull.y);
   backgroundTrackFull.startNewSubPath(startPointFull);
   backgroundTrackFull.lineTo(endPointFull);
-  g.setColour(scheme.paramBackground);
+  g.setColour(scheme.background);
   g.strokePath(backgroundTrackFull, { trackWidth, PathStrokeType::curved, PathStrokeType::rounded });
 
   Path valueTrack;
@@ -682,7 +682,7 @@ FBLookAndFeel::drawLinearSlider(
     g.strokePath(backgroundTrackMod, { trackWidth, PathStrokeType::curved, PathStrokeType::rounded });
   }
 
-  float thumbW = 4.0f;
+  float thumbW = 3.0f;
   float thumbH = (float)height * 0.6f;
   float thumbY = (float)y + (float)height * 0.2f;
   if (paramSlider != nullptr)
@@ -703,7 +703,7 @@ FBLookAndFeel::drawLinearSlider(
   g.fillRoundedRectangle(kx, thumbY, thumbW, thumbH, 2.0f);
   if (paramSlider != nullptr && paramSlider->IsFlashDisabling())
   {
-    g.setColour(Colours::white.withAlpha(0.5f));
+    g.setColour(Colours::white.withAlpha(FlashDisableAlpha));
     g.fillRoundedRectangle((float)x, thumbY, (float)width, thumbH, 2.0f);
   }
 }
