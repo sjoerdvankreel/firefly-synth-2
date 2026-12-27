@@ -1,3 +1,5 @@
+paramsecondary ?
+
 [ ] want 6 fx sections
 [ ] add flstudio Linux to the test set
 [ ] show loaded session/patch + fileformatversion and all that in the aboutbox

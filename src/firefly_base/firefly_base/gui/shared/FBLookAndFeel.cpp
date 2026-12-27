@@ -258,8 +258,15 @@ FBLookAndFeel::positionComboBoxText(
   ComboBox& b, Label& l)
 {
   l.setFont(getComboBoxFont(b));
-  l.setBorderSize(getLabelBorderSize(l));
-  l.setBounds(3, 1, b.getWidth() - 6, b.getHeight() - 2);
+  l.setBorderSize(getLabelBorderSize(l));  
+  auto autoSizeBox = dynamic_cast<FBAutoSizeComboBox*>(&b);
+  if (autoSizeBox && autoSizeBox->CenterText())
+  {
+    l.setJustificationType(Justification::centred);
+    l.setBounds(0, 1, b.getWidth(), b.getHeight() - 2);
+  }
+  else
+    l.setBounds(3, 1, b.getWidth() - 6, b.getHeight() - 2);
 }
 
 void

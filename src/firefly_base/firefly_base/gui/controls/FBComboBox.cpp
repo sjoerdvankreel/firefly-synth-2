@@ -65,7 +65,7 @@ FBAutoSizeComboBox::FixedHeight() const
 int
 FBAutoSizeComboBox::FixedWidth(int /*height*/) const
 {
-  return _maxTextWidth + (_centerText? 18: 14);
+  return _maxTextWidth + 14;
 }
 
 void
