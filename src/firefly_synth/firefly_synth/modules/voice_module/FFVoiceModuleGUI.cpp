@@ -129,8 +129,8 @@ MakeVoiceModuleSectionPorta(FBPlugGUI* plugGUI)
 Component*
 FFMakeVoiceModuleGUI(FBPlugGUI* plugGUI)
 {
-  auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 1 }, std::vector<int> { 0, 1 });
-  grid->Add(0, 1, MakeVoiceModuleSectionPitch(plugGUI));
-  grid->Add(0, 0, MakeVoiceModuleSectionPorta(plugGUI));
+  auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 1 }, std::vector<int> { 1, 0 });
+  grid->Add(0, 0, MakeVoiceModuleSectionPitch(plugGUI));
+  grid->Add(0, 1, MakeVoiceModuleSectionPorta(plugGUI));
   return grid;
 }
