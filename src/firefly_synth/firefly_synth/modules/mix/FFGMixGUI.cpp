@@ -84,7 +84,8 @@ MakeGMixSectionGFXToOut(FBPlugGUI* plugGUI)
     auto gfxToOut = topo->audio.ParamAtTopo({ { (int)FFModuleType::GMix, 0 }, { (int)FFGMixParam::GFXToOut, e } });
     grid->Add(r, c * 2 + 1, plugGUI->StoreComponent<FBParamSlider>(plugGUI, gfxToOut, Slider::SliderStyle::LinearHorizontal));
   }
-  return plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
+  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "OUT", card);
 }
 
 static Component*
@@ -99,7 +100,8 @@ MakeGMixGUISectionVoiceAndSidechainToOut(FBPlugGUI* plugGUI)
   grid->Add(1, 0, plugGUI->StoreComponent<FBParamLabel>(plugGUI, sidechainToOut));
   grid->Add(1, 1, plugGUI->StoreComponent<FBParamSlider>(plugGUI, sidechainToOut, Slider::SliderStyle::LinearHorizontal));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
-  return plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
+  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "ROUTE", card);
 }
 
 static Component*
@@ -120,7 +122,8 @@ MakeGMixGUISectionAmpBal(FBPlugGUI* plugGUI)
   grid->Add(1, 2, plugGUI->StoreComponent<FBParamLabel>(plugGUI, lfo6ToBal));
   grid->Add(1, 3, plugGUI->StoreComponent<FBParamSlider>(plugGUI, lfo6ToBal, Slider::SliderStyle::RotaryVerticalDrag));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
-  return plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
+  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "AMP", card);
 }
 
 static Component*
