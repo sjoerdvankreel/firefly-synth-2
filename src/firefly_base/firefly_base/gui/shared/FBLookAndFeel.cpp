@@ -813,9 +813,10 @@ FBLookAndFeel::drawRotarySlider(
   auto const& scheme = FindColorSchemeFor(slider);
   auto bounds = Rectangle<int>(x, y, width, height).toFloat().reduced(8);
   auto radius1 = jmin(bounds.getWidth(), bounds.getHeight()) / 2.0f;
-  auto radius2 = radius1 - 2.0f;
+  auto radius2 = radius1 - 1.0f;
+  auto radius3 = radius1 - 3.0f;
   auto toAngle = rotaryStartAngle + sliderPos * (rotaryEndAngle - rotaryStartAngle);
-  auto lineW = 2.0f;
+  auto lineW = 1.0f;
   auto arcRadius = radius1 - lineW * 0.5f;
     
   Path backgroundArc;
@@ -823,9 +824,11 @@ FBLookAndFeel::drawRotarySlider(
     bounds.getCentreX(), bounds.getCentreY(), arcRadius, arcRadius,
     0.0f, rotaryStartAngle, rotaryEndAngle, true);
   g.setColour(scheme.paramBackground);
+  g.fillEllipse(bounds.getCentreX() - radius2, bounds.getCentreY() - radius2, 2.0f * radius2, 2.0f * radius2);
+  g.setColour(scheme.paramSecondary.darker()); 
   g.strokePath(backgroundArc, PathStrokeType(lineW, PathStrokeType::curved, PathStrokeType::butt));
   g.setColour(scheme.paramSecondary);
-  g.fillEllipse(bounds.getCentreX() - radius2, bounds.getCentreY() - radius2, 2.0f * radius2, 2.0f * radius2);
+  g.fillEllipse(bounds.getCentreX() - radius3, bounds.getCentreY() - radius3, 2.0f * radius3, 2.0f * radius3);
 
   Path valueArc;
   float trackEndAngle = toAngle;
