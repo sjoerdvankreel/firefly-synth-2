@@ -268,7 +268,7 @@ Component*
 FFMakeEffectGUI(FBPlugGUI* plugGUI)
 {
   FB_LOG_ENTRY_EXIT();
-  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, std::vector<int> { 1, 1 }, std::vector<int> { 1, 0, 0, 0, 0 }, [plugGUI]() {
+  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "FX", std::vector<int> { 1, 1 }, std::vector<int> { 1, 0, 0, 0, 0 }, [plugGUI]() {
     for (int i = 0; i < FFEffectCount; i++)
       if (plugGUI->HostContext()->GetAudioParamBool({ { (int)FFModuleType::VEffect, i }, { (int)FFEffectParam::On, 0 } }))
         return i;
@@ -277,10 +277,10 @@ FFMakeEffectGUI(FBPlugGUI* plugGUI)
         return FFEffectCount + i;
     return 0;
   });
-  select->AddLabel(0, 0, "VFX");
+  select->AddLabel(0, 0, "Voice");
   for (int i = 0; i < FFEffectCount; i++)
     select->AddSelector(0, i + 1, { (int)FFModuleType::VEffect, i }, std::to_string(i + 1), MakeEffectTab(plugGUI, FFModuleType::VEffect, i));
-  select->AddLabel(1, 0, "GFX");
+  select->AddLabel(1, 0, "Global");
   for (int i = 0; i < FFEffectCount; i++)
     select->AddSelector(1, i + 1, { (int)FFModuleType::GEffect, i }, std::to_string(i + 1), MakeEffectTab(plugGUI, FFModuleType::GEffect, i));
   return plugGUI->StoreComponent<FBThemedComponent>(plugGUI, (int)FFThemedComponentId::EffectSelector, select);

@@ -290,7 +290,7 @@ FFMakeEnvGUI(FBPlugGUI* plugGUI, std::vector<FBMSEGEditor*>& msegEditors)
   FB_LOG_ENTRY_EXIT();
   msegEditors.clear();
   FBMSEGEditor* msegEditor = nullptr;
-  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, std::vector<int> { 1 }, std::vector<int> { 1, 0, 0, 0, 0, 0, 0, 0 }, [plugGUI]() {
+  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "ENV", std::vector<int> { 1 }, std::vector<int> { 1, 0, 0, 0, 0, 0, 0, 0 }, [plugGUI]() {
     for (int i = 0; i < FFEnvCount; i++)
       if (plugGUI->HostContext()->GetAudioParamList<FFEnvType>({ { (int)FFModuleType::Env, i }, { (int)FFEnvParam::Type, 0 } }) != FFEnvType::Off)
         return i;

@@ -119,6 +119,7 @@ public IFBGUIResetListener
   int const _cols;
   std::function<int()> _resetToIndex;
   std::unique_ptr<FBCardComponent> _card = {};
+  std::unique_ptr<FBHeaderCardComponent> _header = {};
   std::unique_ptr<FBMarginComponent> _marginSelect = {};
   std::unique_ptr<FBMarginComponent> _marginContent = {};
   std::unique_ptr<FBGridComponent> _mainGrid = {};
@@ -134,6 +135,7 @@ public:
   ~FBSelectComponent();
   FBSelectComponent(
     FBPlugGUI* plugGUI,
+    std::string const& header,
     std::vector<int> const& rows,
     std::vector<int> const& cols,
     std::function<int()> resetToIndex);

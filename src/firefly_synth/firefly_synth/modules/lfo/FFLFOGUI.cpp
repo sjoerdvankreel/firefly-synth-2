@@ -158,7 +158,7 @@ Component*
 FFMakeLFOGUI(FBPlugGUI* plugGUI)
 {
   FB_LOG_ENTRY_EXIT();
-  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, std::vector<int> { 1, 1 }, std::vector<int> { 1, 0, 0, 0, 0, 0, 0 }, [plugGUI]() {
+  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "LFO", std::vector<int> { 1, 1 }, std::vector<int> { 1, 0, 0, 0, 0, 0, 0 }, [plugGUI]() {
     for (int i = 0; i < FFLFOCount; i++)
       if (plugGUI->HostContext()->GetAudioParamList<FFLFOType>({ { (int)FFModuleType::VLFO, i }, { (int)FFLFOParam::Type, 0 } }) != FFLFOType::Off)
         return i;
@@ -167,10 +167,10 @@ FFMakeLFOGUI(FBPlugGUI* plugGUI)
         return FFLFOCount + i;
     return 0;
   });
-  select->AddLabel(0, 0, "VLFO");
+  select->AddLabel(0, 0, "Voice");
   for (int i = 0; i < FFLFOCount; i++)
     select->AddSelector(0, i + 1, { (int)FFModuleType::VLFO, i }, std::to_string(i + 1), MakeLFOTab(plugGUI, FFModuleType::VLFO, i));
-  select->AddLabel(1, 0, "GLFO");
+  select->AddLabel(1, 0, "Global");
   for (int i = 0; i < FFLFOCount; i++)
     select->AddSelector(1, i + 1, { (int)FFModuleType::GLFO, i }, std::to_string(i + 1), MakeLFOTab(plugGUI, FFModuleType::GLFO, i));
   return plugGUI->StoreComponent<FBThemedComponent>(plugGUI, (int)FFThemedComponentId::LFOSelector, select);
