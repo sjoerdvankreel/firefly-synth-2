@@ -91,8 +91,8 @@ public juce::Timer
 
   FBUndoStateContainer _undoState;
   // copy of patch/session state on daw load/patch load
-  // we use it to be able to highlight params tweaked from patch/session
   // used to be able to revert back to it, but since introduction of sampler, no longer possible
+  // however we can still set individual params back to it.
   FBScalarStateContainer _patchState;
   FBScalarStateContainer _sessionState;
   std::unique_ptr<FBGUIStateContainer> _guiState;

@@ -128,7 +128,6 @@ public:
   virtual void AudioParamNormalizedChangedFromHost(int index, double normalized);
 
   virtual bool HighlightModulationBounds() const = 0;
-  virtual FBHighlightTweakMode HighlightTweakedMode() const = 0;
   virtual FBGUIRenderType GetRenderType(bool graphOrKnob) const = 0;
   virtual FBParamModulationBoundsSource GetParamModulationBounds(int index, double& minNorm, double& maxNorm) const = 0;
 

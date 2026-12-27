@@ -464,8 +464,6 @@ CLAP should be good everywhere.
 ## GUI settings
 * Show modulation bounds:<br/>
 Highlights the minimum and maximum values currently applied to a parameter by the mod matrix, global unison, and direct modulators.
-* Show tweaked from:<br/>
-Highlights the parameters that differ from either default values, last loaded DAW session state, or last loaded patch state.
 * Knob visuals from engine:<br/>
 Highlights a parameters current audio engine state.<br/>
 For per-voice parameters, takes into account the minimum and maximum values across all voices.

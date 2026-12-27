@@ -14,7 +14,6 @@ class FFGUISettingsGUIState final
 
   std::array<double, 1> userScale = {};
   std::array<double, 1> hilightMod = {};
-  std::array<double, 1> hilightTweakMode = {};
   std::array<double, 1> knobVisualsMode = {};
   std::array<double, 1> graphVisualsMode = {};
 public:

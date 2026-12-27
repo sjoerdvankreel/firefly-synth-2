@@ -104,9 +104,6 @@ FFPlugGUI::AfterPatchChanged(bool wasPreview)
   FBParamTopoIndices indices = { { (int)FFModuleType::Other, 0 }, { (int)FFOtherParam::FlushAudioToggle, 0 } };
   HostContext()->SetAudioParamBool(indices, _prevFlushAudioToggle);
   FlushAudio();
-
-  // Update show tweaked from session/patch/default.
-  repaint();
 }
 
 void
@@ -295,10 +292,7 @@ FFPlugGUI::GUIParamNormalizedChanged(int index, double normalized)
   auto tweakedIndices = HostContext()->Topo()->gui.params[index].topoIndices.module;
   RequestMainGraphsRerender(tweakedIndices.index, tweakedIndices.slot);
 
-  FBParamTopoIndices indices = { { (int)FFModuleType::GUISettings, 0}, {(int)FFGUISettingsGUIParam::HilightTweakMode, 0 } };
-  if (index == HostContext()->Topo()->gui.ParamAtTopo(indices)->runtimeParamIndex)
-    repaint();
-  indices = { { (int)FFModuleType::GUISettings, 0}, {(int)FFGUISettingsGUIParam::HilightMod, 0 } };
+  FBParamTopoIndices indices = { { (int)FFModuleType::GUISettings, 0}, {(int)FFGUISettingsGUIParam::HilightMod, 0 } };
   if (index == HostContext()->Topo()->gui.ParamAtTopo(indices)->runtimeParamIndex)
     repaint();
 }
@@ -367,13 +361,6 @@ FFPlugGUI::HighlightModulationBounds() const
 {
   FBParamTopoIndices indices = { { (int)FFModuleType::GUISettings, 0 }, { (int)FFGUISettingsGUIParam::HilightMod, 0 } };
   return HostContext()->GetGUIParamBool(indices);
-}
-
-FBHighlightTweakMode
-FFPlugGUI::HighlightTweakedMode() const
-{
-  FBParamTopoIndices indices = { { (int)FFModuleType::GUISettings, 0 }, { (int)FFGUISettingsGUIParam::HilightTweakMode, 0 } };
-  return HostContext()->GetGUIParamList<FBHighlightTweakMode>(indices);
 }
 
 FBGUIRenderType 

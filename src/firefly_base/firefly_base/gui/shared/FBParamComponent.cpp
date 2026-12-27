@@ -75,22 +75,3 @@ FBParamControl::StartFlashDisabling()
     _isFlashDisabling = false;
     safeComponent->repaint(); });
 }
-
-bool 
-FBParamControl::IsHighlightTweaked() const
-{
-  double const epsilon = 1.0e-4;
-  auto mode = _plugGUI->HighlightTweakedMode();
-  if (mode == FBHighlightTweakMode::Off)
-    return false;
-  double compare = 0.0;
-  double norm = _plugGUI->HostContext()->GetAudioParamNormalized(_param->runtimeParamIndex);
-  switch (mode)
-  {
-  case FBHighlightTweakMode::Default: compare = _param->DefaultNormalizedByText(); break;
-  case FBHighlightTweakMode::Patch: compare = *_plugGUI->HostContext()->PatchState().Params()[_param->runtimeParamIndex]; break;
-  case FBHighlightTweakMode::Session: compare = *_plugGUI->HostContext()->SessionState().Params()[_param->runtimeParamIndex]; break;
-  default: FB_ASSERT(false); break;
-  }
-  return std::abs(compare - norm) >= epsilon;
-}

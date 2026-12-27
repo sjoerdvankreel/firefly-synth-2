@@ -10,9 +10,7 @@ inline int constexpr FBPrimaryHeight = 20;
 
 class FBPlugGUI;
 class FBLookAndFeel;
-
 enum class FBGUIRenderType { Basic, Full };
-enum class FBHighlightTweakMode { Off, Patch, Session, Default };
 
 void FBGUIInit();
 void FBGUITerminate();

@@ -89,7 +89,6 @@ public FBPlugGUI
 
   void SetupGUI();
   bool HighlightModulationBounds() const override;
-  FBHighlightTweakMode HighlightTweakedMode() const override;
   FBGUIRenderType GetRenderType(bool graphOrKnob) const override;
   FBParamModulationBoundsSource GetParamModulationBounds(int index, double& minNorm, double& maxNorm) const override;
 

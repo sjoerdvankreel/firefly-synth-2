@@ -17,6 +17,10 @@ using namespace juce;
 
 static const int TabSizeSmall = 40;
 static const int TabSizeLarge = 60;
+static const float HighlightAlpha = 0.4;
+static const float FlashDisableAlpha = 0.75f;
+static const float ToggleCheckedAlpha = 0.9f;
+static const float ToggleUncheckedAlpha = 0.75f;
 
 // Juce delegates combo tooltip to label tooltip, but we never set that one.
 // We just generate tooltips on the fly. So instead, have the label ask the combo for the tip.
@@ -438,7 +442,6 @@ FBLookAndFeel::drawLabel(
     return;
 
   bool isCombo = false;
-  bool isHighlightTweaked = false;
   ComboBox* cb = nullptr;
   bool hasBackground = false;
   bool hasBackground2 = false;
@@ -447,9 +450,6 @@ FBLookAndFeel::drawLabel(
   {
     isCombo = true;
     scheme = &FindColorSchemeFor(*cb);
-    FBParamComboBox* pb = nullptr;
-    if ((pb = dynamic_cast<FBParamComboBox*>(cb)) && pb->IsHighlightTweaked())
-      isHighlightTweaked = true;
   }
 
   bool isSelect = false;
@@ -521,9 +521,9 @@ FBLookAndFeel::drawLabel(
       textArea.getHeight() - 4);
   }
   g.drawText(label.getText(), textArea, label.getJustificationType(), false);
-  if (isHighlightTweaked)
+  if (isCombo)
   {
-    g.setColour(Colours::white.withAlpha(0.4f));
+    g.setColour(Colours::white.withAlpha(HighlightAlpha));
     g.drawText(label.getText(), textArea, label.getJustificationType(), false);
   }
 }
@@ -542,11 +542,13 @@ FBLookAndFeel::drawToggleButton(
   auto bounds = Rectangle<float>(x, y, boxSize, boxSize);
   g.setColour(scheme.background);
   g.fillRoundedRectangle(bounds.expanded(1.0f), 3.0f);
-  g.setColour(scheme.paramBackground);
+  g.setColour(scheme.primary.withAlpha(button.getToggleState()? ToggleCheckedAlpha : ToggleUncheckedAlpha));
   g.fillRoundedRectangle(bounds, 3.0f);
-  if (button.getToggleState())
+
+  auto* paramToggle = dynamic_cast<FBParamToggleButton*>(&button);
+  if (paramToggle != nullptr && paramToggle->IsFlashDisabling())
   {
-    g.setColour(scheme.primary.withAlpha(0.33f));
+    g.setColour(Colours::white.withAlpha(FlashDisableAlpha));
     g.fillRoundedRectangle(bounds, 3.0f);
   }
 
@@ -555,27 +557,11 @@ FBLookAndFeel::drawToggleButton(
     bounds.getCentreX(), bounds.getCentreY(), radius, radius,
     0.0f, 0.15f * FBPi, 1.85f * FBPi, true);
   if (button.getToggleState())
-    g.setColour(scheme.primary);
+    g.setColour(Colours::white);
   else
-    g.setColour(scheme.paramSecondary.brighter());
+    g.setColour(scheme.background);
   g.strokePath(arc, PathStrokeType(1.0f, PathStrokeType::curved, PathStrokeType::butt));
   g.drawLine(bounds.getCentreX(), bounds.getCentreY(), bounds.getCentreX(), y + 2.0f, 1.0f);
-
-  auto* paramToggle = dynamic_cast<FBParamToggleButton*>(&button);
-  if (paramToggle != nullptr)
-  {
-    if (paramToggle->IsHighlightTweaked())
-    {
-      g.setColour(scheme.paramHighlight);
-      g.strokePath(arc, PathStrokeType(1.0f, PathStrokeType::curved, PathStrokeType::butt));
-      g.drawLine(bounds.getCentreX(), bounds.getCentreY(), bounds.getCentreX(), y + 2.0f, 1.0f);
-    }
-    if (paramToggle->IsFlashDisabling())
-    {
-      g.setColour(Colours::white.withAlpha(0.5f));
-      g.fillRoundedRectangle(bounds, 2.0f);
-    }
-  }
 }
 
 void
@@ -603,7 +589,7 @@ FBLookAndFeel::drawComboBox(Graphics& g,
   g.fillRoundedRectangle(boxBounds, cornerSize);
   if (paramCombo && paramCombo->IsFlashDisabling())
   {
-    g.setColour(Colours::white.withAlpha(0.4f));
+    g.setColour(scheme.primary.withAlpha(FlashDisableAlpha));
     g.fillRoundedRectangle(boxBounds, cornerSize);
   }
 }
@@ -625,18 +611,10 @@ FBLookAndFeel::drawTickBox(
   g.setColour(scheme.paramSecondary);
   g.drawRoundedRectangle(tickBounds, 2.0f, 1.0f);
   auto* paramToggle = dynamic_cast<FBParamToggleButton*>(&component);
-  if (paramToggle != nullptr)
+  if (paramToggle != nullptr && paramToggle->IsFlashDisabling())
   {
-    if (paramToggle->IsHighlightTweaked())
-    {
-      g.setColour(scheme.paramHighlight);
-      g.drawRoundedRectangle(tickBounds, 2.0f, 1.0f);
-    }
-    if (paramToggle->IsFlashDisabling())
-    {
-      g.setColour(Colours::white.withAlpha(0.5f));
-      g.fillRoundedRectangle(tickBounds, 2.0f);
-    }
+    g.setColour(Colours::white.withAlpha(0.5f));
+    g.fillRoundedRectangle(tickBounds, 2.0f);
   }
 
   if (ticked)
@@ -723,19 +701,10 @@ FBLookAndFeel::drawLinearSlider(
   g.setColour(scheme.primary);
   g.fillRoundedRectangle(kx - thumbW, thumbY, thumbW, thumbH, 2.0f);
   g.fillRoundedRectangle(kx, thumbY, thumbW, thumbH, 2.0f);
-  if (paramSlider != nullptr)
+  if (paramSlider != nullptr && paramSlider->IsFlashDisabling())
   {
-    if (paramSlider->IsHighlightTweaked())
-    {
-      g.setColour(scheme.paramHighlight);
-      g.fillRoundedRectangle(kx - thumbW, thumbY, thumbW, thumbH, 2.0f);
-      g.fillRoundedRectangle(kx, thumbY, thumbW, thumbH, 2.0f);
-    }
-    if (paramSlider->IsFlashDisabling())
-    {
-      g.setColour(Colours::white.withAlpha(0.5f));
-      g.fillRoundedRectangle((float)x, thumbY, (float)width, thumbH, 2.0f);
-    }
+    g.setColour(Colours::white.withAlpha(0.5f));
+    g.fillRoundedRectangle((float)x, thumbY, (float)width, thumbH, 2.0f);
   }
 }
 
@@ -915,10 +884,7 @@ FBLookAndFeel::drawRotarySlider(
   Point<float> thumbPoint2(bounds.getCentreX() + arcRadius * 0.5f * std::cos(toAngle - MathConstants<float>::halfPi),
     bounds.getCentreY() + arcRadius * 0.5f * std::sin(toAngle - MathConstants<float>::halfPi));
 
-  if(paramSlider && paramSlider->IsHighlightTweaked())
-    g.setColour(scheme.primary);
-  else
-    g.setColour(scheme.paramSecondary.brighter());
+  g.setColour(scheme.paramSecondary.brighter());
   g.drawLine(thumbPoint1.getX(), thumbPoint1.getY(), thumbPoint2.getX(), thumbPoint2.getY(), 2.0f);
 
   if (paramSlider != nullptr && paramSlider->IsFlashDisabling())

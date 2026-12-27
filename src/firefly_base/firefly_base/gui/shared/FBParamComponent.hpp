@@ -52,7 +52,6 @@ public:
   FBParamControl(FBPlugGUI* plugGUI, FBRuntimeParam const* param, bool isThemed);
   
   void StartFlashDisabling();
-  bool IsHighlightTweaked() const;
   bool IsFlashDisabling() const { return _isFlashDisabling; }
   virtual void SetValueNormalizedFromHost(double normalized) = 0;
 };
