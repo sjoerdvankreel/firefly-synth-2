@@ -20,16 +20,19 @@ public IFBThemeListener
   FBPlugGUI* const _plugGUIPrivate;
 
   std::string const _minWidthText;
+  bool const _centerText;
   int _maxTextWidth = 0;
   void CalculateMaxWidth();
 
 public:
   ~FBAutoSizeComboBox();
-  FBAutoSizeComboBox(FBPlugGUI* plugGUI, juce::PopupMenu const& rootMenu, std::string minWidthText = {});
+  FBAutoSizeComboBox(FBPlugGUI* plugGUI, juce::PopupMenu const& rootMenu, std::string minWidthText = {}, bool centerText = false);
 
   void ThemeChanged() override;
   int FixedHeight() const override;
   int FixedWidth(int height) const override;
+
+  bool CenterText() const { return _centerText; }
   virtual void OnPopupMenuClosing(int /*itemResultId*/) {}
 };
 
@@ -44,7 +47,7 @@ public:
   void mouseUp(juce::MouseEvent const& event) override;
 
   void SetValueNormalized(double normalized) override;
-  FBGUIParamComboBox(FBPlugGUI* plugGUI, FBRuntimeGUIParam const* param, std::string minimumWidthText = {}, bool isThemed = true);
+  FBGUIParamComboBox(FBPlugGUI* plugGUI, FBRuntimeGUIParam const* param, std::string minimumWidthText = {}, bool isThemed = true, bool centerText = false);
 };
 
 class FBParamComboBox final:
@@ -67,5 +70,5 @@ public:
 
   void OnPopupMenuClosing(int itemResultId) override;
   void SetValueNormalizedFromHost(double normalized) override;
-  FBParamComboBox(FBPlugGUI* plugGUI, FBRuntimeParam const* param, std::string minimumWidthText = {}, bool isThemed = true);
+  FBParamComboBox(FBPlugGUI* plugGUI, FBRuntimeParam const* param, std::string minimumWidthText = {}, bool isThemed = true, bool centerText = false);
 };

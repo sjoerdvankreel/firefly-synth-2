@@ -34,10 +34,11 @@ FBAutoSizeComboBox::
 }
 
 FBAutoSizeComboBox::
-FBAutoSizeComboBox(FBPlugGUI* plugGUI, PopupMenu const& rootMenu, std::string minWidthText):
+FBAutoSizeComboBox(FBPlugGUI* plugGUI, PopupMenu const& rootMenu, std::string minWidthText, bool centerText):
 ComboBox(),
 _plugGUIPrivate(plugGUI),
-_minWidthText(minWidthText)
+_minWidthText(minWidthText),
+_centerText(centerText)
 {
   *getRootMenu() = rootMenu;
   _plugGUIPrivate->AddThemeListener(this);
@@ -64,7 +65,7 @@ FBAutoSizeComboBox::FixedHeight() const
 int
 FBAutoSizeComboBox::FixedWidth(int /*height*/) const
 {
-  return _maxTextWidth + 14;
+  return _maxTextWidth + (_centerText? 18: 14);
 }
 
 void
@@ -79,8 +80,8 @@ FBAutoSizeComboBox::CalculateMaxWidth()
 }
 
 FBGUIParamComboBox::
-FBGUIParamComboBox(FBPlugGUI* plugGUI, FBRuntimeGUIParam const* param, std::string minimumWidthText, bool isThemed):
-FBAutoSizeComboBox(plugGUI, param->static_.ItemsNonRealTime().MakePopupMenu(param->topoIndices.module.index), minimumWidthText),
+FBGUIParamComboBox(FBPlugGUI* plugGUI, FBRuntimeGUIParam const* param, std::string minimumWidthText, bool isThemed, bool centerText):
+FBAutoSizeComboBox(plugGUI, param->static_.ItemsNonRealTime().MakePopupMenu(param->topoIndices.module.index), minimumWidthText, centerText),
 FBGUIParamControl(plugGUI, param, isThemed)
 {
   SetValueNormalized(plugGUI->HostContext()->GetGUIParamNormalized(param->runtimeParamIndex));
@@ -123,8 +124,8 @@ FBGUIParamComboBox::valueChanged(Value& /*value*/)
 }
 
 FBParamComboBox::
-FBParamComboBox(FBPlugGUI* plugGUI, FBRuntimeParam const* param, std::string minimumWidthText, bool isThemed) :
-FBAutoSizeComboBox(plugGUI, param->static_.ItemsNonRealTime().MakePopupMenu(param->topoIndices.module.index), minimumWidthText),
+FBParamComboBox(FBPlugGUI* plugGUI, FBRuntimeParam const* param, std::string minimumWidthText, bool isThemed, bool centerText) :
+FBAutoSizeComboBox(plugGUI, param->static_.ItemsNonRealTime().MakePopupMenu(param->topoIndices.module.index), minimumWidthText, centerText),
 FBParamControl(plugGUI, param, isThemed)
 {
   SetValueNormalizedFromHost(plugGUI->HostContext()->GetAudioParamNormalized(param->runtimeParamIndex));
