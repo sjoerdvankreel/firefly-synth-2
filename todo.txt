@@ -1,6 +1,9 @@
 paramsecondary ?
 paramHighlight ?
 hl tweak, flash disab
+get rid of hl tweak, too much visual clutter?
+settings screen to topbar
+
 
 [ ] want 6 fx sections
 [ ] add flstudio Linux to the test set

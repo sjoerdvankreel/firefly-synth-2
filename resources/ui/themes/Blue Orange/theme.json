@@ -31,12 +31,12 @@
   "colorSchemes": {
     "Blue": {
       "comment": "Can override other stuff as well.",
-      "primary": "FF20A0FF",
+      "primary": "FF76C1F9",
       "buttonBackground": "FF105080",
       "activeTabBackground": "FF105080"
     },
     "Orange": {
-      "primary": "FFFF8020",
+      "primary": "FFF8AD75",
       "buttonBackground": "FF984C09",
       "activeTabBackground": "FF984C09"
     }

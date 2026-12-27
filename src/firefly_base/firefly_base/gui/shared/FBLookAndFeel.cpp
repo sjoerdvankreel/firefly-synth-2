@@ -593,7 +593,7 @@ FBLookAndFeel::drawComboBox(Graphics& g,
   {
     y += (height - FBPrimaryHeight) * 0.5f;
     height = FBPrimaryHeight;
-  }
+  } 
 
   Rectangle<float> boxBounds(2.0f, y, width - 4.0f, height);
   auto* paramCombo = dynamic_cast<FBParamComboBox*>(&box);
