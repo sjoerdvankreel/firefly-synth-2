@@ -46,19 +46,18 @@ MakeMasterSectionAux(FBPlugGUI* plugGUI)
 {
   auto topo = plugGUI->HostContext()->Topo();
   std::vector<int> columnSizes = {};
+  columnSizes.push_back(0);
   for (int i = 0; i < FFMasterAuxCount / 2; i++)
-  {
     columnSizes.push_back(0);
-    columnSizes.push_back(0);
-  }
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 1, 1 }, columnSizes);
+  grid->Add(0, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, "1-4"));
+  grid->Add(1, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, "5-8"));
   for (int i = 0; i < FFMasterAuxCount; i++)
   {
     int row = i / (FFMasterAuxCount / 2);
     int col = i % (FFMasterAuxCount / 2);
     auto aux = topo->audio.ParamAtTopo({ { (int)FFModuleType::Master, 0 }, { (int)FFMasterParam::Aux, i } });
-    grid->Add(row, col * 2 + 0, plugGUI->StoreComponent<FBParamLabel>(plugGUI, aux));
-    grid->Add(row, col * 2 + 1, plugGUI->StoreComponent<FBParamSlider>(plugGUI, aux, Slider::SliderStyle::RotaryVerticalDrag));
+    grid->Add(row, col + 1, plugGUI->StoreComponent<FBParamSlider>(plugGUI, aux, Slider::SliderStyle::RotaryVerticalDrag));
   }
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
   auto header = plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "AUX", card);
