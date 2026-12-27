@@ -524,6 +524,8 @@ FBLookAndFeel::drawToggleButton(
   float x = (button.getWidth() - boxSize) * 0.5f;
   float y = (button.getHeight() - boxSize) * 0.5f;
   auto bounds = Rectangle<float>(x, y, boxSize, boxSize);
+  g.setColour(scheme.background);
+  g.fillRoundedRectangle(bounds.expanded(1.0f), 3.0f);
   g.setColour(scheme.paramBackground);
   g.fillRoundedRectangle(bounds, 3.0f);
   if (button.getToggleState())
