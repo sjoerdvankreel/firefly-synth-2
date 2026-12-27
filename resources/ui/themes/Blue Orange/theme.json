@@ -116,7 +116,7 @@
     {
       "comment": "Mix Selector",
       "componentId": "B1B4E0FB-5A5F-4359-AE9A-D9EF5F83500A",
-      "colorScheme": "Blue"
+      "colorScheme": "Orange"
     }
   ],
   "moduleColors_comment": "Override the default scheme per module. Slot can be -1 to apply to all module slots or gte 0 to apply to individual slots.",
