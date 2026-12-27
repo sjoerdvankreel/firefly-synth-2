@@ -35,14 +35,16 @@ int
 FBCardComponent::FixedHeight() const
 {
   auto sizingChild = dynamic_cast<IFBVerticalAutoSize const*>(_content);
-  return sizingChild ? sizingChild->FixedHeight() : 0;
+  int margin = _margin ? Margin : 0;
+  return sizingChild ? sizingChild->FixedHeight() + 2 * margin : 0;
 }
 
 int 
 FBCardComponent::FixedWidth(int height) const
 {
   auto sizingChild = dynamic_cast<IFBHorizontalAutoSize const*>(_content);
-  return sizingChild ? sizingChild->FixedWidth(height) : 0;
+  int margin = _margin ? Margin : 0;
+  return sizingChild ? sizingChild->FixedWidth(height - 2 * margin) + 2 * margin : 0;
 }
 
 FBHeaderCardComponent::
@@ -84,5 +86,5 @@ FBHeaderCardComponent::FixedHeight() const
 int
 FBHeaderCardComponent::FixedWidth(int height) const
 {
-  return _content->FixedWidth(height);
+  return _content->FixedWidth(height - HeaderHeight);
 }
