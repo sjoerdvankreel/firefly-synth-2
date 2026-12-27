@@ -8,13 +8,13 @@ using namespace juce;
 int 
 FBAutoSizeToggleButton::FixedHeight() const
 {
-  return FBPrimaryHeight - 6;
+  return FBPrimaryHeight - 4;
 }
 
 int 
 FBAutoSizeToggleButton::FixedWidth(int /*height*/) const
 {
-  return FBPrimaryHeight - 6;
+  return FBPrimaryHeight - 4;
 }
 
 FBGUIParamToggleButton::

@@ -519,7 +519,7 @@ FBLookAndFeel::drawToggleButton(
   bool /*shouldDrawButtonAsDown*/)
 {
   auto const& scheme = FindColorSchemeFor(button);
-  float boxSize = FBPrimaryHeight - 6.0f;
+  float boxSize = FBPrimaryHeight - 4.0f;
   float radius = (FBPrimaryHeight - 14.0f) * 0.5f;
   float x = 1.0f;
   float y = (button.getHeight() - boxSize) * 0.5f;
