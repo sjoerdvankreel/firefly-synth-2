@@ -438,6 +438,7 @@ FBLookAndFeel::drawLabel(
     return;
 
   bool isCombo = false;
+  bool isHighlightTweaked = false;
   ComboBox* cb = nullptr;
   bool hasBackground = false;
   bool hasBackground2 = false;
@@ -446,6 +447,9 @@ FBLookAndFeel::drawLabel(
   {
     isCombo = true;
     scheme = &FindColorSchemeFor(*cb);
+    FBParamComboBox* pb = nullptr;
+    if ((pb = dynamic_cast<FBParamComboBox*>(cb)) && pb->IsHighlightTweaked())
+      isHighlightTweaked = true;
   }
 
   bool isSelect = false;
@@ -494,7 +498,7 @@ FBLookAndFeel::drawLabel(
     }
   }
    
-  if (isCombo || isSelect)
+  if (isSelect || isCombo)
     colorText = scheme->primary;
   else if (label.findParentComponentOfClass<FBFileBrowserComponent>())
     colorText = scheme->text;
@@ -517,6 +521,11 @@ FBLookAndFeel::drawLabel(
       textArea.getHeight() - 4);
   }
   g.drawText(label.getText(), textArea, label.getJustificationType(), false);
+  if (isHighlightTweaked)
+  {
+    g.setColour(Colours::white.withAlpha(0.4f));
+    g.drawText(label.getText(), textArea, label.getJustificationType(), false);
+  }
 }
 
 void
@@ -592,14 +601,9 @@ FBLookAndFeel::drawComboBox(Graphics& g,
   g.fillRoundedRectangle(boxBounds.expanded(1.0f, 1.0f), cornerSize);
   g.setColour(scheme.paramBackground);
   g.fillRoundedRectangle(boxBounds, cornerSize);
-  if (paramCombo && paramCombo->IsHighlightTweaked())
-  {
-    g.setColour(scheme.paramHighlight.withMultipliedAlpha(0.2f));
-    g.fillRoundedRectangle(boxBounds, cornerSize);
-  }
   if (paramCombo && paramCombo->IsFlashDisabling())
   {
-    g.setColour(Colours::white.withAlpha(0.25f));
+    g.setColour(Colours::white.withAlpha(0.4f));
     g.fillRoundedRectangle(boxBounds, cornerSize);
   }
 }

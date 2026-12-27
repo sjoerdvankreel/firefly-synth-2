@@ -1,4 +1,6 @@
 paramsecondary ?
+paramHighlight ?
+hl tweak, flash disab
 
 [ ] want 6 fx sections
 [ ] add flstudio Linux to the test set
