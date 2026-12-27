@@ -741,6 +741,8 @@ FBLookAndFeel::drawButtonBackground(
   Path p;
   auto cornerSize = isSelect? 3.0f: 5.0f;
   auto bounds = button.getLocalBounds().toFloat().reduced(isSelect? 0.0f: 1.0f, isSelect? 0.0f: 3.0f);
+  if (bounds.getHeight() > FBPrimaryHeight)
+    bounds = Rectangle<float>(bounds.getX(), bounds.getY() + (bounds.getHeight() - FBPrimaryHeight) * 0.5f, bounds.getWidth(), FBPrimaryHeight);
   p.addRoundedRectangle(
     bounds.getX(), bounds.getY(), 
     bounds.getWidth() + (isRight? 0.0f: 1.0f), 

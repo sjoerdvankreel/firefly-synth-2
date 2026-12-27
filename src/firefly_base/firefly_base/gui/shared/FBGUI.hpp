@@ -6,7 +6,7 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 
 inline int constexpr FBGUIFPS = 30;
-inline int constexpr FBPrimaryHeight = 24;
+inline int constexpr FBPrimaryHeight = 20;
 
 class FBPlugGUI;
 class FBLookAndFeel;
