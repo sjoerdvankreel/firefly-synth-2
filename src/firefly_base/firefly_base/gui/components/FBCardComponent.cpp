@@ -3,9 +3,9 @@
 #include <firefly_base/gui/shared/FBLookAndFeel.hpp>
 #include <firefly_base/gui/components/FBCardComponent.hpp>
 
-static int const CornerSize = 3;
-
 using namespace juce;
+
+static int const Margin = 1;
 
 FBCardComponent::
 FBCardComponent(FBPlugGUI* plugGUI, juce::Component* content, bool margin):
@@ -17,7 +17,7 @@ _plugGUI(plugGUI), _content(content), _margin(margin)
 void 
 FBCardComponent::resized()
 {
-  _content->setBounds(getLocalBounds().reduced(_margin? CornerSize: 0));
+  _content->setBounds(getLocalBounds().reduced(_margin? Margin: 0));
   _content->resized();
 }
 
@@ -27,21 +27,19 @@ FBCardComponent::paint(Graphics& g)
   auto lnf = FBGetLookAndFeelFor(_plugGUI);
   auto const& scheme = lnf->FindColorSchemeFor(*this);
   g.setColour(scheme.sectionBackground);
-  g.fillRoundedRectangle(getLocalBounds().toFloat(), (float)CornerSize);
-  g.setGradientFill(ColourGradient(scheme.primary.withAlpha(0.15f), 0.0f, 0.0f, scheme.primary.withAlpha(0.0f), 0.0f, (float)getHeight(), false));
-  g.fillRoundedRectangle(getLocalBounds().toFloat(), (float)CornerSize);
+  g.fillRect(getLocalBounds().toFloat());
 }
 
 int 
 FBCardComponent::FixedHeight() const
 {
   auto sizingChild = dynamic_cast<IFBVerticalAutoSize const*>(_content);
-  return sizingChild ? (sizingChild->FixedHeight() + 2 * CornerSize) : 0;
+  return sizingChild ? sizingChild->FixedHeight() : 0;
 }
 
 int 
 FBCardComponent::FixedWidth(int height) const
 {
   auto sizingChild = dynamic_cast<IFBHorizontalAutoSize const*>(_content);
-  return sizingChild ? (sizingChild->FixedWidth(height) + 2 * CornerSize) : 0;
+  return sizingChild ? sizingChild->FixedWidth(height) : 0;
 }
