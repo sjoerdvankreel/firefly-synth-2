@@ -79,6 +79,7 @@ FBHeaderCardComponent::paint(Graphics& g)
     3.0f, 3.0f, true, true, false, false);
   g.fillPath(headerPath);
   g.setColour(Colours::white);
+  g.setFont(g.getCurrentFont().boldened());
   g.drawText(_header, headerBounds.withTrimmedLeft(2.0f), Justification::centredLeft, false);
 }
 
