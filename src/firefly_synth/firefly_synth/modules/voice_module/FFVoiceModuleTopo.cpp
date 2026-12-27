@@ -87,7 +87,7 @@ FFMakeVoiceModuleTopo()
   auto& portaType = result->params[(int)FFVoiceModuleParam::PortaType];
   portaType.mode = FBParamMode::Block;
   portaType.name = "Porta Type";
-  portaType.display = "Porta";
+  portaType.display = "Type";
   portaType.slotCount = 1;
   portaType.id = "{7F787457-02DE-4D98-ABB1-9E776A2DCBCD}";
   portaType.description = "Portamento Time/Pitch Mode";

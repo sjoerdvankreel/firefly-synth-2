@@ -69,10 +69,10 @@ FBHeaderCardComponent::paint(Graphics& g)
     (float)getLocalBounds().getY(),
     (float)getLocalBounds().getWidth(),
     (float)HeaderHeight);
-  g.setColour(scheme.primary);
+  g.setColour(scheme.primary.darker(0.25f));
   g.fillRect(headerBounds);
   g.setColour(Colours::white);
-  g.drawText(_header, headerBounds, Justification::centredLeft, false);
+  g.drawText(_header, headerBounds.withTrimmedLeft(2.0f), Justification::centredLeft, false);
 }
 
 int
