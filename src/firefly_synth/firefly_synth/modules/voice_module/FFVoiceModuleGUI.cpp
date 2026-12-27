@@ -89,7 +89,7 @@ MakeVoiceModuleSectionPitch(FBPlugGUI* plugGUI)
   grid->Add(1, 2, plugGUI->StoreComponent<FBParamLabel>(plugGUI, lfo5ToFine));
   grid->Add(1, 3, plugGUI->StoreComponent<FBParamSlider>(plugGUI, lfo5ToFine, Slider::SliderStyle::RotaryVerticalDrag));
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  auto header = plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "Pitch", card);
+  auto header = plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "PITCH", card);
   return plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, true, false, true, header);
 }
 
@@ -122,7 +122,7 @@ MakeVoiceModuleSectionPorta(FBPlugGUI* plugGUI)
   grid->Add(1, 5, plugGUI->StoreComponent<FBParamSlider>(plugGUI, ampRelease, Slider::SliderStyle::RotaryVerticalDrag));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  auto header = plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "Portamento", card);
+  auto header = plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "PORTAMENTO", card);
   return plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, false, false, true, header);
 }
 

@@ -64,12 +64,15 @@ FBHeaderCardComponent::paint(Graphics& g)
 {
   auto lnf = FBGetLookAndFeelFor(_plugGUI);
   auto const& scheme = lnf->FindColorSchemeFor(*this);
-  g.setColour(scheme.primary);
-  g.fillRect(Rectangle<float>(
+  auto headerBounds = Rectangle<float>(
     (float)getLocalBounds().getX(),
     (float)getLocalBounds().getY(),
     (float)getLocalBounds().getWidth(),
-    (float)HeaderHeight));
+    (float)HeaderHeight);
+  g.setColour(scheme.primary);
+  g.fillRect(headerBounds);
+  g.setColour(Colours::white);
+  g.drawText(_header, headerBounds, Justification::centredLeft, false);
 }
 
 int
