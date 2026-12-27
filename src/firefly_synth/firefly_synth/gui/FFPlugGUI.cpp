@@ -433,9 +433,9 @@ FFPlugGUI::SetupGUI()
     _vEffectDetails[i] = FFMakeEffectDetailGUI(this, false, i);
   }
 
-  _voiceMaster = StoreComponent<FBGridComponent>(this, false, -1, -1, std::vector<int> { 1 }, std::vector<int> { { 1, 0 } });
-  _voiceMaster->Add(0, 0, FFMakeVoiceModuleGUI(this));
-  _voiceMaster->Add(0, 1, FFMakeMasterGUI(this));
+  _voiceMaster = StoreComponent<FBGridComponent>(this, false, -1, -1, std::vector<int> { 1 }, std::vector<int> { { 0, 1 } });
+  _voiceMaster->Add(0, 0, FFMakeMasterGUI(this));
+  _voiceMaster->Add(0, 1, FFMakeVoiceModuleGUI(this));
   _main = StoreComponent<FBGridComponent>(this, false, -1, -1, std::vector<int> { 21, 16, 16, 16, 16, 16, 8 }, std::vector<int> { { 21, 10 } });
   _main->Add(0, 0, _voiceMaster);
   _main->Add(1, 0, FFMakeMixGUI(this));

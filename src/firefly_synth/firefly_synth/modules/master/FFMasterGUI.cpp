@@ -61,7 +61,7 @@ MakeMasterSectionAux(FBPlugGUI* plugGUI)
   }
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
   auto header = plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "AUX", card);
-  return plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, false, false, true, header);
+  return plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, true, false, true, header);
 }
 
 Component*
