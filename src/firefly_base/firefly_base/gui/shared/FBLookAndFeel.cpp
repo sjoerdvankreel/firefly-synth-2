@@ -564,25 +564,28 @@ FBLookAndFeel::drawToggleButton(
 
 void
 FBLookAndFeel::drawComboBox(Graphics& g,
-  int	width, int height, bool	/*isButtonDown*/,
+  int	w, int h, bool	/*isButtonDown*/,
   int	/*buttonX*/, int /*buttonY*/, int	/*buttonW*/, int /*buttonH*/, ComboBox& box)
 {
   auto cornerSize = 3.0f;
+  float y = 2.0f;
+  float width = (float)w;
+  float height = (float)h - 4.0f;
   auto const& scheme = FindColorSchemeFor(box);
-  Rectangle<int> boxBounds(2, 2, width - 4, height - 4);
 
+  Rectangle<float> boxBounds(2.0f, y, width - 4.0f, height);
   auto* paramCombo = dynamic_cast<FBParamComboBox*>(&box);
   g.setColour(scheme.paramBackground);
-  g.fillRoundedRectangle(boxBounds.toFloat(), cornerSize);
+  g.fillRoundedRectangle(boxBounds, cornerSize);
   if (paramCombo && paramCombo->IsHighlightTweaked())
   {
     g.setColour(scheme.paramHighlight.withMultipliedAlpha(0.2f));
-    g.fillRoundedRectangle(boxBounds.toFloat(), cornerSize);
+    g.fillRoundedRectangle(boxBounds, cornerSize);
   }
   if (paramCombo && paramCombo->IsFlashDisabling())
   {
     g.setColour(Colours::white.withAlpha(0.5f));
-    g.fillRoundedRectangle(boxBounds.toFloat(), cornerSize);
+    g.fillRoundedRectangle(boxBounds, cornerSize);
   }
 }
 
