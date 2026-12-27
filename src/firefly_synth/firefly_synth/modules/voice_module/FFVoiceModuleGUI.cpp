@@ -121,7 +121,8 @@ MakeVoiceModuleSectionPorta(FBPlugGUI* plugGUI)
   grid->Add(1, 5, plugGUI->StoreComponent<FBParamSlider>(plugGUI, ampRelease, Slider::SliderStyle::RotaryVerticalDrag));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, false, false, true, card);
+  auto header = plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "Portamento", card);
+  return plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, false, false, true, header);
 }
 
 Component*

@@ -23,3 +23,21 @@ public:
   int FixedHeight() const override;
   int FixedWidth(int height) const override;
 };
+
+class FBHeaderCardComponent :
+public juce::Component,
+public IFBHorizontalAutoSize,
+public IFBVerticalAutoSize
+{
+  FBPlugGUI* const _plugGUI;
+  std::string const _header;
+  FBCardComponent* const _content;
+
+public: 
+  FBHeaderCardComponent(FBPlugGUI* plugGUI, std::string const& header, FBCardComponent* content);
+  
+  void resized() override;
+  void paint(juce::Graphics& g) override;
+  int FixedHeight() const override;
+  int FixedWidth(int height) const override;
+};

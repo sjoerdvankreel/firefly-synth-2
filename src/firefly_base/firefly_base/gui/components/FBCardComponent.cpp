@@ -6,6 +6,7 @@
 using namespace juce;
 
 static int const Margin = 1;
+static int const HeaderHeight = 20;
 
 FBCardComponent::
 FBCardComponent(FBPlugGUI* plugGUI, juce::Component* content, bool margin):
@@ -42,4 +43,39 @@ FBCardComponent::FixedWidth(int height) const
 {
   auto sizingChild = dynamic_cast<IFBHorizontalAutoSize const*>(_content);
   return sizingChild ? sizingChild->FixedWidth(height) : 0;
+}
+
+FBHeaderCardComponent::
+FBHeaderCardComponent(FBPlugGUI* plugGUI, std::string const& header, FBCardComponent* content) :
+_plugGUI(plugGUI), _header(header), _content(content)
+{
+  addAndMakeVisible(content);
+}
+
+void
+FBHeaderCardComponent::resized()
+{
+  _content->setBounds(getLocalBounds().withY(HeaderHeight).withHeight(getLocalBounds().getHeight() - HeaderHeight));
+  _content->resized();
+}
+
+void
+FBHeaderCardComponent::paint(Graphics& g)
+{
+  auto lnf = FBGetLookAndFeelFor(_plugGUI);
+  auto const& scheme = lnf->FindColorSchemeFor(*this);
+  g.setColour(scheme.primary);
+  g.fillRect(getLocalBounds().toFloat());
+}
+
+int
+FBHeaderCardComponent::FixedHeight() const
+{
+  return _content->FixedHeight() + HeaderHeight;
+}
+
+int
+FBHeaderCardComponent::FixedWidth(int height) const
+{
+  return _content->FixedWidth(height);
 }
