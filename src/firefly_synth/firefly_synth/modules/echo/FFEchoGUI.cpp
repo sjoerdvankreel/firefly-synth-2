@@ -371,7 +371,7 @@ Component*
 FFMakeEchoGUI(FBPlugGUI* plugGUI)
 {
   FB_LOG_ENTRY_EXIT();
-  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "ECHO", std::vector<int> { 1, 1 }, std::vector<int> { 1 }, [plugGUI]() {
+  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "ECHO", 0, 1, std::vector<int> { 1, 1 }, std::vector<int> { 1 }, [plugGUI]() {
     FBParamTopoIndices indices = { { (int)FFModuleType::VEcho, 0 }, { (int)FFEchoParam::VTargetOrGTarget, 0 } };
     return plugGUI->HostContext()->GetAudioParamList<FFVEchoTarget>(indices) != FFVEchoTarget::Off ? 0 : 1;
   });

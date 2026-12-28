@@ -136,6 +136,8 @@ public:
   FBSelectComponent(
     FBPlugGUI* plugGUI,
     std::string const& header,
+    int headerWidthRelative,
+    int contentWidthRelative,
     std::vector<int> const& rows,
     std::vector<int> const& cols,
     std::function<int()> resetToIndex);

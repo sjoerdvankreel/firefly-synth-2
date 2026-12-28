@@ -174,6 +174,8 @@ FBSelectComponent::
 FBSelectComponent(
   FBPlugGUI* plugGUI, 
   std::string const& header,
+  int headerWidthRelative,
+  int contentWidthRelative,
   std::vector<int> const& rows, 
   std::vector<int> const& cols,
   std::function<int()> resetToIndex):
@@ -183,7 +185,7 @@ _cols((int)cols.size()),
 _resetToIndex(resetToIndex)
 {
   _content = std::make_unique<FBContentComponent>();
-  _mainGrid = std::make_unique<FBGridComponent>(plugGUI, true, -1, -1, std::vector<int> { 1 }, std::vector<int> { 0, 1 });
+  _mainGrid = std::make_unique<FBGridComponent>(plugGUI, true, -1, -1, std::vector<int> { 1 }, std::vector<int> { headerWidthRelative, contentWidthRelative });
   _selectGrid = std::make_unique<FBGridComponent>(plugGUI, false, rows, cols);
   _card = std::make_unique<FBCardComponent>(plugGUI, _selectGrid.get(), false);
   _header = std::make_unique<FBHeaderCardComponent>(plugGUI, header, _card.get());

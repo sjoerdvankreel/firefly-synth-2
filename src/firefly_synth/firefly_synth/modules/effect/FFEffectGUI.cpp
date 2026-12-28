@@ -270,7 +270,7 @@ Component*
 FFMakeEffectGUI(FBPlugGUI* plugGUI)
 {
   FB_LOG_ENTRY_EXIT();
-  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "FX", std::vector<int> { 1, 1 }, std::vector<int> { 1, 0, 0, 0, 0 }, [plugGUI]() {
+  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "FX", 0, 1, std::vector<int> { 1, 1 }, std::vector<int> { 1, 0, 0, 0, 0 }, [plugGUI]() {
     for (int i = 0; i < FFEffectCount; i++)
       if (plugGUI->HostContext()->GetAudioParamBool({ { (int)FFModuleType::VEffect, i }, { (int)FFEffectParam::On, 0 } }))
         return i;
