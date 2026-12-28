@@ -6,7 +6,7 @@
 using namespace juce;
 
 static int const Margin = 1;
-static int const HeaderHeight = 20;
+static int const HeaderHeight = 16;
 
 FBCardComponent::
 FBCardComponent(FBPlugGUI* plugGUI, juce::Component* content, bool margin):
@@ -79,7 +79,7 @@ FBHeaderCardComponent::paint(Graphics& g)
     3.0f, 3.0f, true, true, false, false);
   g.fillPath(headerPath);
   g.setColour(Colours::white);
-  g.setFont(g.getCurrentFont().boldened());
+  g.setFont(g.getCurrentFont().boldened().withHeight(g.getCurrentFont().getHeight() - 2.0f));
   g.drawText(_header, headerBounds.withTrimmedLeft(2.0f), Justification::centredLeft, false);
 }
 
