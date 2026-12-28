@@ -28,11 +28,12 @@ FFMakeOsciModGUISectionMain(FBPlugGUI* plugGUI)
   auto expoFM = topo->audio.ParamAtTopo({ { (int)FFModuleType::OsciMod, 0 }, { (int)FFOsciModParam::ExpoFM, 0 } });
   grid->Add(1, 0, plugGUI->StoreComponent<FBParamLabel>(plugGUI, expoFM));
   grid->Add(1, 1, plugGUI->StoreComponent<FBParamToggleButton>(plugGUI, expoFM));
-  return plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
+  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", card);
 }
 
 static Component*
-FFMakeOsciModGUISectionMod(FBPlugGUI* plugGUI, int block, int slotStart)
+FFMakeOsciModGUISectionMod(FBPlugGUI* plugGUI, int block, int slotStart, std::string header)
 {
   std::vector<int> columnSizes = {};
   for (int i = 0; i <= block; i++)
@@ -60,7 +61,8 @@ FFMakeOsciModGUISectionMod(FBPlugGUI* plugGUI, int block, int slotStart)
     grid->Add(1, i * 4 + 3, plugGUI->StoreComponent<FBParamSlider>(plugGUI, fmIndex, Slider::SliderStyle::RotaryVerticalDrag));
     grid->MarkSection({ { 0, i * 4 }, { 2, 1 } }, FBGridSectionMark::DefaultBackground);
   }
-  return plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
+  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, header, card);
 }
 
 Component*
@@ -69,8 +71,8 @@ FFMakeOsciModTab(FBPlugGUI* plugGUI)
   FB_LOG_ENTRY_EXIT();
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 1 }, std::vector<int> { 1, 0, 0, 0 });
   grid->Add(0, 0, FFMakeOsciModGUISectionMain(plugGUI));
-  grid->Add(0, 1, FFMakeOsciModGUISectionMod(plugGUI, 0, 0));
-  grid->Add(0, 2, FFMakeOsciModGUISectionMod(plugGUI, 1, 1));
-  grid->Add(0, 3, FFMakeOsciModGUISectionMod(plugGUI, 2, 3));
+  grid->Add(0, 1, FFMakeOsciModGUISectionMod(plugGUI, 0, 0, "\U000021922"));
+  grid->Add(0, 2, FFMakeOsciModGUISectionMod(plugGUI, 1, 1, "\U000021923"));
+  grid->Add(0, 3, FFMakeOsciModGUISectionMod(plugGUI, 2, 3, "\U000021924"));
   return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::OsciMod, 0, grid);
 }
