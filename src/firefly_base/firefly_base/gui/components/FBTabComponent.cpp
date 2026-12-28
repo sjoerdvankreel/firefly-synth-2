@@ -133,14 +133,15 @@ FBAutoSizeTabComponent::AddTab(
 }
 
 FBSelectButton::
-FBSelectButton(FBPlugGUI* plugGUI, std::string const& text, bool isTop, bool isBottom, bool isLeft, bool isRight):
+FBSelectButton(FBPlugGUI* plugGUI, std::string const& text, std::string const& autoSizeText, bool isTop, bool isBottom, bool isLeft, bool isRight):
 FBAutoSizeButton(plugGUI, text),
-_isTop(isTop), _isBottom(isBottom), _isLeft(isLeft), _isRight(isRight) {}
+_isTop(isTop), _isBottom(isBottom), _isLeft(isLeft), _isRight(isRight),
+_autoSizeText(autoSizeText) {}
 
 int
 FBSelectButton::FixedWidth(int /*height*/) const
 {
-  return FBGetLookAndFeelFor(_plugGUI)->GetStringWidthCached(_text) + 11;
+  return FBGetLookAndFeelFor(_plugGUI)->GetStringWidthCached(_autoSizeText.size()? _autoSizeText: _text) + 11;
 }
 
 FBSelectLabel::
@@ -242,10 +243,10 @@ FBSelectComponent::AddLabel(int row, int col, std::string const& text)
 }
 
 void
-FBSelectComponent::AddSelector(int row, int col, FBTopoIndices const& moduleIndices, std::string const& text, juce::Component* component)
+FBSelectComponent::AddSelector(int row, int col, FBTopoIndices const& moduleIndices, std::string const& text, juce::Component* component, std::string autoSizeText)
 {
   int index = (int)_buttons.size();
-  auto button = std::make_unique<FBSelectButton>(_plugGUI, text, row == 0, row == _rows - 1, col == 0, col == _cols - 1);
+  auto button = std::make_unique<FBSelectButton>(_plugGUI, text, autoSizeText, row == 0, row == _rows - 1, col == 0, col == _cols - 1);
   button->setToggleable(true);
   button->onClick = [this, index] { Select(index); };
   button->addMouseListener(this, false);
