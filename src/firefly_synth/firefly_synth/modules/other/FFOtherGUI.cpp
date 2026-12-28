@@ -51,5 +51,5 @@ FFMakeOtherGUI(FFPlugGUI* plugGUI)
   grid->Add(0, 3, panicButton);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
   auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, true, false, false, card);
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::Other, 0, margin);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::Other, 0, margin);
 }

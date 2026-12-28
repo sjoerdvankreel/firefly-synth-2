@@ -108,7 +108,7 @@ MakeLFOTab(FBPlugGUI* plugGUI, FFModuleType moduleType, int moduleSlot)
   grid->Add(0, 0, MakeLFOSectionMain(plugGUI, moduleType, moduleSlot));
   for (int i = 0; i < FFLFOBlockCount; i++)
     grid->Add(0, 1 + i, MakeLFOSectionBlock(plugGUI, moduleType, moduleSlot, i));
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)moduleType, moduleSlot, grid);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)moduleType, moduleSlot, grid);
 }
 
 static Component*
@@ -200,5 +200,5 @@ FFMakeLFODetailGUI(FBPlugGUI* plugGUI, bool global, int moduleSlot)
   grid->MarkSection({ { 0, 0 }, { 1, 2 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
   auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, card);
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)moduleType, 0, margin);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)moduleType, 0, margin);
 }

@@ -5,7 +5,6 @@
 #include <firefly_base/gui/components/FBThemingComponent.hpp>
 
 class FBPlugGUI;
-struct FBTheme;
 struct FBColorScheme;
 struct FBRuntimeParam;
 struct FBRuntimeGUIParam;
@@ -22,7 +21,7 @@ protected:
 public:
   FB_NOCOPY_NOMOVE_NODEFCTOR(FBParamComponent);
   FBRuntimeParam const* Param() const { return _param; }
-  FBColorScheme const* GetScheme(FBTheme const& theme) const override;
+  FBColorScheme const* GetScheme() const override;
   FBParamComponent(FBPlugGUI* plugGUI, FBRuntimeParam const* param, bool isThemed);
 };
 
@@ -38,7 +37,7 @@ protected:
 public:
   FB_NOCOPY_NOMOVE_NODEFCTOR(FBGUIParamComponent);
   FBRuntimeGUIParam const* Param() const { return _param; }
-  FBColorScheme const* GetScheme(FBTheme const& theme) const override;
+  FBColorScheme const* GetScheme() const override;
   FBGUIParamComponent(FBPlugGUI* plugGUI, FBRuntimeGUIParam const* param, bool isThemed);
 };
 

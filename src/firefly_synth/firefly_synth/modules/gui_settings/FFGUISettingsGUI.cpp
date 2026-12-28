@@ -51,5 +51,5 @@ FFMakeGUISettingsGUI(FBPlugGUI* plugGUI)
   grid->Add(2, 3, plugGUI->StoreComponent<FBGUIParamComboBox>(plugGUI, graphVisualsMode));
 
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::GUISettings, 0, card);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::GUISettings, 0, card);
 }

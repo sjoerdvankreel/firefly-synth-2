@@ -170,7 +170,7 @@ FFMakeGMixGUITab(FBPlugGUI* plugGUI)
   grid->Add(0, 0, MakeGMixGUISectionAmpBal(plugGUI));
   grid->Add(0, 1, MakeGMixGUISectionVoiceAndSidechainToOut(plugGUI));
   grid->Add(0, 2, MakeGMixSectionGFXToOut(plugGUI));
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::GMix, 0, grid);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::GMix, 0, grid);
 }
 
 Component*
@@ -188,5 +188,5 @@ FFMakeGMixDetailGUI(FBPlugGUI* plugGUI)
   grid->MarkSection({ { 0, 0 }, { 1, 2 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
   auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, card);
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::GMix, 0, margin);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::GMix, 0, margin);
 }

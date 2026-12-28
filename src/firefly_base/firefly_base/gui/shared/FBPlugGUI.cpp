@@ -998,7 +998,7 @@ FBPlugGUI::SetupOverlayGUI()
   _overlayGrid->MarkSection({ { 0, 0 }, { 1, 2 } }, FBGridSectionMark::DefaultBackground);
 
   _overlayCard = StoreComponent<FBCardComponent>(this, _overlayGrid);
-  _overlayModule = StoreComponent<FBModuleComponent>(HostContext()->Topo());
+  _overlayModule = StoreComponent<FBModuleComponent>(this);
   _overlayOuterMargin = StoreComponent<FBMarginComponent>(this, true, true, true, true, _overlayModule, true);
 }
 

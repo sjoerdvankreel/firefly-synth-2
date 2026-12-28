@@ -596,7 +596,7 @@ MakeOsciTab(FBPlugGUI* plugGUI, int moduleSlot)
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 1 }, std::vector<int> { 1, 0 });
   grid->Add(0, 0, MakeOsciSectionMain(plugGUI, moduleSlot));
   grid->Add(0, 1, MakeOsciSectionUni(plugGUI, moduleSlot));
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::Osci, moduleSlot, grid);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::Osci, moduleSlot, grid);
 }
 
 static Component*
@@ -645,5 +645,5 @@ FFMakeOsciDetailGUI(FFPlugGUI* plugGUI, int moduleSlot)
   grid->MarkSection({ { 0, 0 }, { 1, 2 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
   auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, card);
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::Osci, moduleSlot, margin);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::Osci, moduleSlot, margin);
 }

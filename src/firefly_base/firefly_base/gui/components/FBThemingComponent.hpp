@@ -5,15 +5,13 @@
 #include <functional>
 
 class FBPlugGUI;
-struct FBTheme;
 struct FBColorScheme;
-struct FBRuntimeTopo;
 
 class IFBThemingComponent
 {
 public:
   virtual ~IFBThemingComponent() {}
-  virtual FBColorScheme const* GetScheme(FBTheme const& theme) const = 0;
+  virtual FBColorScheme const* GetScheme() const = 0;
 };
 
 // Tags another component with an id to track it in the theming.
@@ -32,7 +30,7 @@ public:
 
   int FixedHeight() const override;
   int FixedWidth(int height) const override;
-  FBColorScheme const* GetScheme(FBTheme const& theme) const override;
+  FBColorScheme const* GetScheme() const override;
 
   int ComponentId() const { return _componentId; }
   FBThemedComponent(FBPlugGUI* plugGUI, int componentId, juce::Component* content);
@@ -49,18 +47,18 @@ public IFBThemingComponent
   int _moduleSlot = -1;
   int _moduleIndex = -1;
   juce::Component* _content = nullptr;
-  FBRuntimeTopo const* const _topo;
+  FBPlugGUI* const _plugGUI;
 
 public:
   int ModuleSlot() const { return _moduleSlot; }
   int ModuleIndex() const { return _moduleIndex; }
-  FBColorScheme const* GetScheme(FBTheme const& theme) const override;
+  FBColorScheme const* GetScheme() const override;
 
   void resized() override;
   int FixedHeight() const override;
   int FixedWidth(int height) const override;
 
-  FBModuleComponent(FBRuntimeTopo const* topo);
-  FBModuleComponent(FBRuntimeTopo const* topo, int moduleIndex, int moduleSlot, juce::Component* content);
+  FBModuleComponent(FBPlugGUI* plugGUI);
+  FBModuleComponent(FBPlugGUI* plugGUI, int moduleIndex, int moduleSlot, juce::Component* content);
   void SetModuleContent(int moduleIndex, int moduleSlot, juce::Component* content);
 };

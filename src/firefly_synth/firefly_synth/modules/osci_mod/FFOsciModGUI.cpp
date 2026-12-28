@@ -74,5 +74,5 @@ FFMakeOsciModGUI(FBPlugGUI* plugGUI)
   grid->Add(0, 1, FFMakeOsciModGUISectionMod(plugGUI, 0, 0, "\U000021922"));
   grid->Add(0, 2, FFMakeOsciModGUISectionMod(plugGUI, 1, 1, "\U000021923"));
   grid->Add(0, 3, FFMakeOsciModGUISectionMod(plugGUI, 2, 3, "\U000021924"));
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::OsciMod, 0, grid);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::OsciMod, 0, grid);
 }

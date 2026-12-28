@@ -273,7 +273,7 @@ MakeEchoTab(FBPlugGUI* plugGUI, bool global)
   grid->Add(0, 2, MakeEchoSectionFeedback(plugGUI, global));
   grid->Add(0, 3, MakeEchoSectionReverb(plugGUI, global));
   auto moduleType = global ? FFModuleType::GEcho : FFModuleType::VEcho;
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)moduleType, 0, grid);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)moduleType, 0, grid);
 }
 
 static Component*
@@ -401,5 +401,5 @@ FFMakeEchoDetailGUI(FBPlugGUI* plugGUI, bool global)
   grid->MarkSection({ { 0, 0 }, { 1, 2 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
   auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, card);
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)moduleType, 0, margin);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)moduleType, 0, margin);
 }

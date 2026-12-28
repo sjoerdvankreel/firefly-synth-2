@@ -23,10 +23,13 @@ FBThemedComponent::paint(Graphics& g)
 }
 
 FBColorScheme const*
-FBThemedComponent::GetScheme(FBTheme const& theme) const
+FBThemedComponent::GetScheme() const
 {
   auto topo = _plugGUI->HostContext()->Topo();
-  return topo->FindSchemeForComponent(theme, ComponentId());
+  auto componentIter = topo->static_->themedComponents.find(ComponentId());
+  if (componentIter == topo->static_->themedComponents.end())
+    return nullptr;
+  return FBGetLookAndFeelFor(_plugGUI)->FindSchemeForComponent(componentIter->second.id);
 }
 
 void
@@ -52,20 +55,20 @@ FBThemedComponent::FixedWidth(int height) const
 
 FBModuleComponent::
 FBModuleComponent(
-  FBRuntimeTopo const* topo) :
+  FBPlugGUI* plugGUI) :
 Component(),
-_topo(topo) {}
+_plugGUI(plugGUI) {}
 
 FBModuleComponent::
 FBModuleComponent(
-  FBRuntimeTopo const* topo, 
+  FBPlugGUI* plugGUI, 
   int moduleIndex, int moduleSlot, 
   Component* content):
 Component(),
 _moduleSlot(moduleSlot),
 _moduleIndex(moduleIndex),
 _content(content),
-_topo(topo)
+_plugGUI(plugGUI)
 {
   addAndMakeVisible(content);
 }
@@ -97,10 +100,11 @@ FBModuleComponent::SetModuleContent(int moduleIndex, int moduleSlot, Component* 
 }
 
 FBColorScheme const*
-FBModuleComponent::GetScheme(FBTheme const& theme) const
+FBModuleComponent::GetScheme() const
 {
-  int rtModuleIndex = _topo->moduleTopoToRuntime.at({ ModuleIndex(), ModuleSlot() });
-  return _topo->FindSchemeForModule(theme, rtModuleIndex);
+  auto topo = _plugGUI->HostContext()->Topo();
+  int rtModuleIndex = topo->moduleTopoToRuntime.at({ ModuleIndex(), ModuleSlot() });
+  return FBGetLookAndFeelFor(_plugGUI)->FindSchemeForModule(rtModuleIndex);
 }
 
 int

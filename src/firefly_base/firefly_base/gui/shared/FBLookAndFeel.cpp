@@ -109,17 +109,63 @@ FBLookAndFeel::FindColorSchemeFor(
   while (current != nullptr)
   {
     if (auto pc = dynamic_cast<FBParamControl const*>(current))
-      if (auto s = pc->GetScheme(Theme()))
+      if (auto s = pc->GetScheme())
         return *s;
     if (auto gpc = dynamic_cast<FBGUIParamControl const*>(current))
-      if (auto s = gpc->GetScheme(Theme()))
+      if (auto s = gpc->GetScheme())
         return *s;
     if (auto tc = dynamic_cast<IFBThemingComponent const*>(current))
-      if (auto s = tc->GetScheme(_theme))
+      if (auto s = tc->GetScheme())
         return *s;
     current = current->getParentComponent();
   }
   return Theme().global.defaultColorScheme;
+}
+
+FBColorScheme const*
+FBLookAndFeel::FindSchemeForComponent(std::string const& componentId) const
+{
+  auto schemeIter = _theme.global.componentColors.find(FBCleanTopoId(componentId));
+  if (schemeIter != _theme.global.componentColors.end())
+    return &_theme.global.colorSchemes.at(schemeIter->second.colorScheme);
+  return nullptr;
+}
+
+FBColorScheme const*
+FBLookAndFeel::FindSchemeForModule(int runtimeModuleIndex) const
+{
+  auto moduleIter = _theme.moduleColors.find(runtimeModuleIndex);
+  if (moduleIter != _theme.moduleColors.end())
+    return &_theme.global.colorSchemes.at(moduleIter->second.colorScheme);
+  return nullptr;
+}
+
+FBColorScheme const*
+FBLookAndFeel::FindSchemeForGUI(int runtimeModuleIndex, int runtimeParamIndex) const
+{
+  auto moduleIter = _theme.moduleColors.find(runtimeModuleIndex);
+  if (moduleIter != _theme.moduleColors.end())
+  {
+    auto paramIter = moduleIter->second.guiParamColorSchemes.find(runtimeParamIndex);
+    if (paramIter == moduleIter->second.guiParamColorSchemes.end())
+      return &_theme.global.colorSchemes.at(moduleIter->second.colorScheme);
+    return &_theme.global.colorSchemes.at(paramIter->second);
+  }
+  return nullptr;
+}
+
+FBColorScheme const*
+FBLookAndFeel::FindSchemeForAudio(int runtimeModuleIndex, int runtimeParamIndex) const
+{
+  auto moduleIter = _theme.moduleColors.find(runtimeModuleIndex);
+  if (moduleIter != _theme.moduleColors.end())
+  {
+    auto paramIter = moduleIter->second.audioParamColorSchemes.find(runtimeParamIndex);
+    if (paramIter == moduleIter->second.audioParamColorSchemes.end())
+      return &_theme.global.colorSchemes.at(moduleIter->second.colorScheme);
+    return &_theme.global.colorSchemes.at(paramIter->second);
+  }
+  return nullptr;
 }
 
 void 

@@ -245,7 +245,7 @@ MakeEnvTab(FBPlugGUI* plugGUI, int moduleSlot, FBMSEGEditor** msegEditor)
 {
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 1 }, std::vector<int> { 1 });
   grid->Add(0, 0, MakeEnvSectionMain(plugGUI, moduleSlot, msegEditor));
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::Env, moduleSlot, grid);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::Env, moduleSlot, grid);
 }
 
 static Component*
@@ -360,5 +360,5 @@ FFMakeEnvDetailGUI(FBPlugGUI* plugGUI, int moduleSlot)
   grid->MarkSection({ { 0, 0 }, { 1, 2 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
   auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, card);
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::Env, moduleSlot, margin);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::Env, moduleSlot, margin);
 }

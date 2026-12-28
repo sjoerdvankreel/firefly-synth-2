@@ -36,5 +36,5 @@ FFMakeOutputGUI(FBPlugGUI* plugGUI)
   grid->Add(0, 7, plugGUI->StoreComponent<FBParamToggleButton>(plugGUI, mtsEspOn));
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
   auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, true, false, false, card);
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::Output, 0, margin);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::Output, 0, margin);
 }

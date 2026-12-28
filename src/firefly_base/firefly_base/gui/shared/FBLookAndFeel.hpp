@@ -38,6 +38,11 @@ public:
   FBColorScheme const& FindColorSchemeFor(
     juce::Component const& c) const;
 
+  FBColorScheme const* FindSchemeForModule(int runtimeModuleIndex) const;
+  FBColorScheme const* FindSchemeForComponent(std::string const& componentId) const;
+  FBColorScheme const* FindSchemeForGUI(int runtimeModuleIndex, int runtimeParamIndex) const;
+  FBColorScheme const* FindSchemeForAudio(int runtimeModuleIndex, int runtimeParamIndex) const;
+
   void SetTheme(FBTheme const& theme);
   FBTheme const& Theme() const { return _theme; }
   juce::Point<int> GetStringSizeCached(std::string const& text) const;

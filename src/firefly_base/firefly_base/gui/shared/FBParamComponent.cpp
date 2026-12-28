@@ -1,4 +1,6 @@
+#include <firefly_base/gui/shared/FBGUI.hpp>
 #include <firefly_base/gui/shared/FBPlugGUI.hpp>
+#include <firefly_base/gui/shared/FBLookAndFeel.hpp>
 #include <firefly_base/gui/shared/FBParamComponent.hpp>
 #include <firefly_base/base/shared/FBHostContext.hpp>
 #include <firefly_base/base/topo/runtime/FBRuntimeParam.hpp>
@@ -10,13 +12,13 @@ _isThemed(isThemed),
 _param(param) {}
 
 FBColorScheme const* 
-FBParamComponent::GetScheme(FBTheme const& theme) const
+FBParamComponent::GetScheme() const
 {  
   if (!_isThemed)
     return nullptr;
   int rtParamIndex = Param()->runtimeParamIndex;
   int rtModuleIndex = Param()->runtimeModuleIndex;
-  return _plugGUI->HostContext()->Topo()->FindSchemeForAudio(theme, rtModuleIndex, rtParamIndex);
+  return FBGetLookAndFeelFor(_plugGUI)->FindSchemeForAudio(rtModuleIndex, rtParamIndex);
 }
 
 FBGUIParamComponent::
@@ -26,13 +28,13 @@ _isThemed(isThemed),
 _param(param) {}
 
 FBColorScheme const*
-FBGUIParamComponent::GetScheme(FBTheme const& theme) const
+FBGUIParamComponent::GetScheme() const
 {
   if (!_isThemed)
     return nullptr;
   int rtParamIndex = Param()->runtimeParamIndex;
   int rtModuleIndex = Param()->runtimeModuleIndex;
-  return _plugGUI->HostContext()->Topo()->FindSchemeForGUI(theme, rtModuleIndex, rtParamIndex);
+  return FBGetLookAndFeelFor(_plugGUI)->FindSchemeForGUI(rtModuleIndex, rtParamIndex);
 }
 
 FBGUIParamControl::

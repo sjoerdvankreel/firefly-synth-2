@@ -34,7 +34,7 @@ FFMakeSettingsGUIMain(FBPlugGUI* plugGUI)
   grid->Add(1, 4, plugGUI->StoreComponent<FBParamLabel>(plugGUI, smooth));
   grid->Add(1, 5, plugGUI->StoreComponent<FBParamSlider>(plugGUI, smooth, Slider::SliderStyle::LinearHorizontal));
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::Settings, 0, card);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::Settings, 0, card);
 }
 
 Component*
@@ -63,5 +63,5 @@ FFMakeSettingsGUITuning(FBPlugGUI* plugGUI)
   grid->Add(2, 4, plugGUI->StoreComponent<FBParamLabel>(plugGUI, tuneVoiceMatrix));
   grid->Add(2, 5, plugGUI->StoreComponent<FBParamToggleButton>(plugGUI, tuneVoiceMatrix));
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI->HostContext()->Topo(), (int)FFModuleType::Settings, 0, card);
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::Settings, 0, card);
 }
