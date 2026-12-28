@@ -2,7 +2,9 @@
 #include <firefly_base/gui/shared/FBPlugGUI.hpp>
 #include <firefly_base/dsp/shared/FBDSPUtility.hpp>
 #include <firefly_base/gui/shared/FBLookAndFeel.hpp>
+#include <firefly_base/base/shared/FBHostContext.hpp>
 #include <firefly_base/base/topo/static/FBStaticTopo.hpp>
+#include <firefly_base/base/topo/runtime/FBRuntimeTopo.hpp>
 #include <firefly_base/gui/components/FBThemingComponent.hpp>
 #include <firefly_base/gui/graph/FBModuleGraphComponentData.hpp>
 #include <firefly_base/gui/graph/FBModuleGraphDisplayComponent.hpp>
@@ -15,6 +17,23 @@ using namespace juce;
 static float constexpr DefaultMarkerSize = 8.0f;
 static float constexpr HalfDefaultMarkerSize = DefaultMarkerSize / 2.0f;
 static float constexpr Padding = HalfDefaultMarkerSize;
+
+FBColorScheme const&
+FBFindModuleGraphColorScheme(
+  FBPlugGUI* plugGUI, Component const& component,
+  FBModuleGraphComponentData const* data, int graphIndex)
+{
+  auto lnf = FBGetLookAndFeelFor(plugGUI);
+  auto const& graphData = data->graphs[graphIndex];
+  if (graphData.moduleIndex != -1)
+  {
+    auto topo = plugGUI->HostContext()->Topo();
+    int rtModuleIndex = topo->moduleTopoToRuntime.at({ graphData.moduleIndex, graphData.moduleSlot });
+    if (auto scheme = lnf->FindSchemeForModule(rtModuleIndex))
+      return *scheme;
+  }
+  return lnf->FindColorSchemeFor(component);
+}
 
 FBModuleGraphDisplayComponent::
 FBModuleGraphDisplayComponent(FBPlugGUI* plugGUI, FBModuleGraphComponentData const* data, int graphIndex):
@@ -79,7 +98,7 @@ FBModuleGraphDisplayComponent::PaintVerticalIndicator(
   bool primarySeries, int secondaryIndex, int point,
   int maxSizeAllSeries, float absMaxValueAllSeries)
 {
-  auto const& scheme = FBGetLookAndFeelFor(_plugGUI)->FindColorSchemeFor(*this);
+  auto const& scheme = FBFindModuleGraphColorScheme(_plugGUI, *this, _data, _graphIndex);
   float dashes[2] = { 4, 2 };
   g.setColour(scheme.text2.withAlpha(0.8f));
   if (!primarySeries)
@@ -103,7 +122,7 @@ FBModuleGraphDisplayComponent::PaintMarker(
   if (points.size() == 0)
     return;
 
-  auto const& scheme = FBGetLookAndFeelFor(_plugGUI)->FindColorSchemeFor(*this);
+  auto const& scheme = FBFindModuleGraphColorScheme(_plugGUI, *this, _data, _graphIndex);
 
   auto color = scheme.text2;
   if (!primarySeries)  
@@ -136,7 +155,7 @@ FBModuleGraphDisplayComponent::PaintSeries(
   if (points.empty())
     return;
 
-  auto const& scheme = FBGetLookAndFeelFor(_plugGUI)->FindColorSchemeFor(*this);
+  auto const& scheme = FBFindModuleGraphColorScheme(_plugGUI, *this, _data, _graphIndex);
 
   Path fillPath;
   Path strokePath;
@@ -183,7 +202,7 @@ FBModuleGraphDisplayComponent::paint(Graphics& g)
   auto& graphData = _data->graphs[_graphIndex];
   auto const& primarySeries = graphData.primarySeries;
   auto const& secondarySeries = graphData.secondarySeries;
-  auto const& scheme = FBGetLookAndFeelFor(_plugGUI)->FindColorSchemeFor(*this);
+  auto const& scheme = FBFindModuleGraphColorScheme(_plugGUI, *this, _data, _graphIndex);
   bool stereo = !primarySeries.r.empty();
   graphData.GetLimits(true, maxSizeAllSeries, absMaxValueAllSeries);
   absMaxValueAllSeries = std::max(1.0f, absMaxValueAllSeries);

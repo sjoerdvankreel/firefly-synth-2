@@ -6,7 +6,14 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 
 class FBPlugGUI;
+struct FBColorScheme;
 struct FBModuleGraphComponentData;
+
+// Follows the scheme of the module being graphed, if any.
+FBColorScheme const&
+FBFindModuleGraphColorScheme(
+  FBPlugGUI* plugGUI, juce::Component const& component,
+  FBModuleGraphComponentData const* data, int graphIndex);
 
 class FBModuleGraphDisplayComponent final:
 public juce::Component
