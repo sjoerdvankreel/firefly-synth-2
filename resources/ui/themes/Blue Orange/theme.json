@@ -9,7 +9,7 @@
     "dimDisabled": 0.25,
     "text": "FFEEEEEE",
     "text2": "FFEEEEEE",
-    "primary": "FF5E9AC7",
+    "primary": "FF71B9EF",
     "background": "FF000000",
     "meterFill": "FFA0A0A0",
     "meterTrack": "FF505050",
@@ -21,70 +21,70 @@
     "paramHighlight": "80FFFFFF",
     "paramBackground": "FF181818",
     "sliderEngineThumb": "80FFFFFF",
-    "alertWindowPrimary": "FF5E9AC7",
-    "fileBrowserPrimary": "FF5E9AC7",
-    "fileBrowserHighlight": "805E9AC7",
-    "buttonBackground": "FF2F4D63",
-    "activeTabBackground": "FF2F4D63"
+    "alertWindowPrimary": "FF71B9EF",
+    "fileBrowserPrimary": "FF71B9EF",
+    "fileBrowserHighlight": "8071B9EF",
+    "buttonBackground": "FF395D78",
+    "activeTabBackground": "FF395D78"
   },
   "colorSchemes_comment": "Define color schemes to be referenced by modules, parameters, and non-module related component colors.",
   "colorSchemes": {
     "Steel": {
       "comment": "Can override other stuff as well.",
-      "primary": "FF5E9AC7",
-      "alertWindowPrimary": "FF5E9AC7",
-      "fileBrowserPrimary": "FF5E9AC7",
-      "fileBrowserHighlight": "805E9AC7",
-      "buttonBackground": "FF2F4D63",
-      "activeTabBackground": "FF2F4D63"
+      "primary": "FF71B9EF",
+      "alertWindowPrimary": "FF71B9EF",
+      "fileBrowserPrimary": "FF71B9EF",
+      "fileBrowserHighlight": "8071B9EF",
+      "buttonBackground": "FF395D78",
+      "activeTabBackground": "FF395D78"
     },
     "Violet": {
-      "primary": "FF7C5EC7",
-      "alertWindowPrimary": "FF7C5EC7",
-      "fileBrowserPrimary": "FF7C5EC7",
-      "fileBrowserHighlight": "807C5EC7",
-      "buttonBackground": "FF3E2F63",
-      "activeTabBackground": "FF3E2F63"
+      "primary": "FF9571EF",
+      "alertWindowPrimary": "FF9571EF",
+      "fileBrowserPrimary": "FF9571EF",
+      "fileBrowserHighlight": "809571EF",
+      "buttonBackground": "FF4B3978",
+      "activeTabBackground": "FF4B3978"
     },
     "Orchid": {
-      "primary": "FFC75EB7",
-      "alertWindowPrimary": "FFC75EB7",
-      "fileBrowserPrimary": "FFC75EB7",
-      "fileBrowserHighlight": "80C75EB7",
-      "buttonBackground": "FF632F5B",
-      "activeTabBackground": "FF632F5B"
+      "primary": "FFEF71DC",
+      "alertWindowPrimary": "FFEF71DC",
+      "fileBrowserPrimary": "FFEF71DC",
+      "fileBrowserHighlight": "80EF71DC",
+      "buttonBackground": "FF78396E",
+      "activeTabBackground": "FF78396E"
     },
     "Red": {
-      "primary": "FFC75E5E",
-      "alertWindowPrimary": "FFC75E5E",
-      "fileBrowserPrimary": "FFC75E5E",
-      "fileBrowserHighlight": "80C75E5E",
-      "buttonBackground": "FF632F2F",
-      "activeTabBackground": "FF632F2F"
+      "primary": "FFEF7171",
+      "alertWindowPrimary": "FFEF7171",
+      "fileBrowserPrimary": "FFEF7171",
+      "fileBrowserHighlight": "80EF7171",
+      "buttonBackground": "FF783939",
+      "activeTabBackground": "FF783939"
     },
     "Mustard": {
-      "primary": "FFC7B75E",
-      "alertWindowPrimary": "FFC7B75E",
-      "fileBrowserPrimary": "FFC7B75E",
-      "fileBrowserHighlight": "80C7B75E",
-      "buttonBackground": "FF635B2F",
-      "activeTabBackground": "FF635B2F"
+      "primary": "FFE1CF6A",
+      "alertWindowPrimary": "FFE1CF6A",
+      "fileBrowserPrimary": "FFE1CF6A",
+      "fileBrowserHighlight": "80E1CF6A",
+      "buttonBackground": "FF716835",
+      "activeTabBackground": "FF716835"
     },
     "Leaf": {
-      "primary": "FF7CC75E",
-      "alertWindowPrimary": "FF7CC75E",
-      "fileBrowserPrimary": "FF7CC75E",
-      "fileBrowserHighlight": "807CC75E",
-      "buttonBackground": "FF3E632F",
-      "activeTabBackground": "FF3E632F"
+      "primary": "FF8CE16A",
+      "alertWindowPrimary": "FF8CE16A",
+      "fileBrowserPrimary": "FF8CE16A",
+      "fileBrowserHighlight": "808CE16A",
+      "buttonBackground": "FF467135",
+      "activeTabBackground": "FF467135"
     },
     "Sea": {
-      "primary": "FF5EC799",
-      "alertWindowPrimary": "FF5EC799",
-      "fileBrowserPrimary": "FF5EC799",
-      "fileBrowserHighlight": "805EC799",
-      "buttonBackground": "FF2F634C",
-      "activeTabBackground": "FF2F634C"
+      "primary": "FF6AE1AD",
+      "alertWindowPrimary": "FF6AE1AD",
+      "fileBrowserPrimary": "FF6AE1AD",
+      "fileBrowserHighlight": "806AE1AD",
+      "buttonBackground": "FF357157",
+      "activeTabBackground": "FF357157"
     }
   },
   "componentColors_comment": "Overrides the default scheme for anything not related to a module.",
