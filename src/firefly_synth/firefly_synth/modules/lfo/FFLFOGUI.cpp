@@ -171,10 +171,10 @@ FFMakeLFOGUI(FBPlugGUI* plugGUI)
   });
   select->AddLabel(0, 0, "Voice");
   for (int i = 0; i < FFLFOCount; i++)
-    select->AddSelector(0, i + 1, { (int)FFModuleType::VLFO, i }, std::to_string(i + 1), MakeLFOTab(plugGUI, FFModuleType::VLFO, i));
+    select->AddSelector(0, i + 1, { (int)FFModuleType::VLFO, i }, std::to_string(i + 1), true, "", MakeLFOTab(plugGUI, FFModuleType::VLFO, i));
   select->AddLabel(1, 0, "Global");
   for (int i = 0; i < FFLFOCount; i++)
-    select->AddSelector(1, i + 1, { (int)FFModuleType::GLFO, i }, std::to_string(i + 1), MakeLFOTab(plugGUI, FFModuleType::GLFO, i));
+    select->AddSelector(1, i + 1, { (int)FFModuleType::GLFO, i }, std::to_string(i + 1), true, "", MakeLFOTab(plugGUI, FFModuleType::GLFO, i));
   return plugGUI->StoreComponent<FBThemedComponent>(plugGUI, (int)FFThemedComponentId::LFOSelector, select);
 }
 

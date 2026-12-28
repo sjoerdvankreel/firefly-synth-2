@@ -625,7 +625,7 @@ FFMakeOsciGUI(FFPlugGUI* plugGUI)
   {
     int r = i / 2;
     int c = i % 2;
-    select->AddSelector(r, c, { (int)FFModuleType::Osci, i }, std::to_string(i + 1), MakeOsciTab(plugGUI, i));
+    select->AddSelector(r, c, { (int)FFModuleType::Osci, i }, std::to_string(i + 1), true, "", MakeOsciTab(plugGUI, i));
   }
   return plugGUI->StoreComponent<FBThemedComponent>(plugGUI, (int)FFThemedComponentId::OscSelector, select);
 }

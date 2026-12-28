@@ -281,10 +281,10 @@ FFMakeEffectGUI(FBPlugGUI* plugGUI)
   });
   select->AddLabel(0, 0, "Voice");
   for (int i = 0; i < FFEffectCount; i++)
-    select->AddSelector(0, i + 1, { (int)FFModuleType::VEffect, i }, std::to_string(i + 1), MakeEffectTab(plugGUI, FFModuleType::VEffect, i));
+    select->AddSelector(0, i + 1, { (int)FFModuleType::VEffect, i }, std::to_string(i + 1), true, "", MakeEffectTab(plugGUI, FFModuleType::VEffect, i));
   select->AddLabel(1, 0, "Global");
   for (int i = 0; i < FFEffectCount; i++)
-    select->AddSelector(1, i + 1, { (int)FFModuleType::GEffect, i }, std::to_string(i + 1), MakeEffectTab(plugGUI, FFModuleType::GEffect, i));
+    select->AddSelector(1, i + 1, { (int)FFModuleType::GEffect, i }, std::to_string(i + 1), true, "", MakeEffectTab(plugGUI, FFModuleType::GEffect, i));
   return plugGUI->StoreComponent<FBThemedComponent>(plugGUI, (int)FFThemedComponentId::EffectSelector, select);
 }
 

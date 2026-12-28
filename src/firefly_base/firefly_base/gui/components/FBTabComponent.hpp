@@ -81,15 +81,17 @@ public FBAutoSizeButton
   bool const _isLeft;
   bool const _isRight;
   std::string const _autoSizeText;
+  bool const _centerText;
 
 public:
-  FBSelectButton(FBPlugGUI* plugGUI, std::string const& text, std::string const& autoSizeText, bool isTop, bool isBottom, bool isLeft, bool isRight);
+  FBSelectButton(FBPlugGUI* plugGUI, std::string const& text, bool centerText, std::string const& autoSizeText, bool isTop, bool isBottom, bool isLeft, bool isRight);
   void mouseUp(const juce::MouseEvent& event) override;
 
   bool IsTop() const { return _isTop; }
   bool IsBottom() const { return _isBottom; }
   bool IsLeft() const { return _isLeft; }
   bool IsRight() const { return _isRight; }
+  bool CenterText() const { return _centerText; }
   int FixedWidth(int height) const override;
 };
 
@@ -148,5 +150,5 @@ public:
   void OnResetRequest() override;
 
   void AddLabel(int row, int col, std::string const& text);
-  void AddSelector(int row, int col, FBTopoIndices const& moduleIndices, std::string const& text, juce::Component* component, std::string autoSizeText = {});
+  void AddSelector(int row, int col, FBTopoIndices const& moduleIndices, std::string const& text, bool centerText, std::string autoSizeText, juce::Component* component);
 };
