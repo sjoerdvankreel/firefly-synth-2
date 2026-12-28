@@ -436,7 +436,7 @@ FFPlugGUI::SetupGUI()
   _voiceMaster = StoreComponent<FBGridComponent>(this, false, -1, -1, std::vector<int> { 1 }, std::vector<int> { { 0, 1 } });
   _voiceMaster->Add(0, 0, FFMakeMasterGUI(this));
   _voiceMaster->Add(0, 1, FFMakeVoiceModuleGUI(this));
-  _main = StoreComponent<FBGridComponent>(this, false, -1, -1, std::vector<int> { 21, 21, 21, 21, 21, 16, 8 }, std::vector<int> { { 21, 10 } });
+  _main = StoreComponent<FBGridComponent>(this, false, -1, -1, std::vector<int> { 21, 21, 21, 21, 21, 21, 8 }, std::vector<int> { { 21, 10 } });
   _main->Add(0, 0, _voiceMaster);
   _main->Add(1, 0, FFMakeMixGUI(this));
   _main->Add(2, 0, FFMakeOsciGUI(this));
@@ -455,7 +455,7 @@ FFPlugGUI::SetupGUI()
   _mainTabChangedListener = std::make_unique<FFMainTabChangedListener>(this);
   _tabs->getTabbedButtonBar().addChangeListener(_mainTabChangedListener.get());
 
-  _container = StoreComponent<FBGridComponent>(this, false, 0, -1, std::vector<int> { { 35, 75, 490 } }, std::vector<int> { { 1 } });
+  _container = StoreComponent<FBGridComponent>(this, false, 0, -1, std::vector<int> { { 35, 75, 508 } }, std::vector<int> { { 1 } });
   _container->Add(0, 0, StoreComponent<FBMarginComponent>(this, false, false, false, true, _outputTweakPatchOther));
   _container->Add(1, 0, StoreComponent<FBMarginComponent>(this, false, true, false, true, _mainGraphs));
   _container->Add(2, 0, StoreComponent<FBThemedComponent>(this, (int)FFThemedComponentId::MainSelector, _tabs));
