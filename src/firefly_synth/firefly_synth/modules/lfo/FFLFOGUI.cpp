@@ -160,7 +160,7 @@ Component*
 FFMakeLFOGUI(FBPlugGUI* plugGUI)
 {
   FB_LOG_ENTRY_EXIT();
-  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "LFO", 3, 14, std::vector<int> { 1, 1 }, std::vector<int> { 1, 0, 0, 0, 0, 0, 0 }, [plugGUI]() {
+  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "LFO", 3, 14, std::vector<int> { 1, 1 }, std::vector<int> { 0, 1, 1, 1, 1, 1, 1 }, [plugGUI]() {
     for (int i = 0; i < FFLFOCount; i++)
       if (plugGUI->HostContext()->GetAudioParamList<FFLFOType>({ { (int)FFModuleType::VLFO, i }, { (int)FFLFOParam::Type, 0 } }) != FFLFOType::Off)
         return i;
