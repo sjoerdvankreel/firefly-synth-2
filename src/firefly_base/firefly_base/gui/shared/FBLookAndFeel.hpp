@@ -39,7 +39,7 @@ public:
     juce::Component const& c) const;
 
   FBColorScheme const* FindSchemeForModule(int runtimeModuleIndex) const;
-  FBColorScheme const* FindSchemeForComponent(std::string const& componentId) const;
+  FBColorScheme const* FindSchemeForComponent(int componentId) const;
   FBColorScheme const* FindSchemeForGUI(int runtimeModuleIndex, int runtimeParamIndex) const;
   FBColorScheme const* FindSchemeForAudio(int runtimeModuleIndex, int runtimeParamIndex) const;
 

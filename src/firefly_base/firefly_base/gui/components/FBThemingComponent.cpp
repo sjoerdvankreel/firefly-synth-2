@@ -2,7 +2,6 @@
 #include <firefly_base/gui/shared/FBPlugGUI.hpp>
 #include <firefly_base/gui/shared/FBLookAndFeel.hpp>
 #include <firefly_base/gui/components/FBThemingComponent.hpp>
-#include <firefly_base/base/topo/static/FBStaticTopo.hpp>
 #include <firefly_base/base/topo/runtime/FBRuntimeTopo.hpp>
 
 using namespace juce;
@@ -25,11 +24,7 @@ FBThemedComponent::paint(Graphics& g)
 FBColorScheme const*
 FBThemedComponent::GetScheme() const
 {
-  auto topo = _plugGUI->HostContext()->Topo();
-  auto componentIter = topo->static_->themedComponents.find(ComponentId());
-  if (componentIter == topo->static_->themedComponents.end())
-    return nullptr;
-  return FBGetLookAndFeelFor(_plugGUI)->FindSchemeForComponent(componentIter->second.id);
+  return FBGetLookAndFeelFor(_plugGUI)->FindSchemeForComponent(ComponentId());
 }
 
 void

@@ -82,6 +82,7 @@ struct FBThemeGlobal
 struct FBTheme
 {
   FBThemeGlobal global = {};
+  std::map<int, std::string> componentColors = {}; // themed component id
   std::map<int, FBModuleColors> moduleColors = {}; // runtime module index
   FB_EXPLICIT_COPY_MOVE_DEFCTOR(FBTheme);
 };

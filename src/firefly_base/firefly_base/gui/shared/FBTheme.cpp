@@ -734,18 +734,19 @@ MakeTheme(
 
   for (auto const& kv : theme.global.componentColors)
   {
-    bool found = false;
-    for (int i = 0; i < topo->static_->themedComponents.size(); i++)
-      if (FBCleanTopoId(topo->static_->themedComponents[i].id) == kv.first)
+    int foundId = -1;
+    for (auto const& tc : topo->static_->themedComponents)
+      if (FBCleanTopoId(tc.second.id) == kv.first)
       {
-        found = true;
+        foundId = tc.first;
         break;
       }
-    if (!found)
+    if (foundId == -1)
     {
       FB_LOG_ERROR("Cannot find themed component '" + kv.first + "'.");
       return false;
     }
+    theme.componentColors[foundId] = kv.second.colorScheme;
   }
       
   for (int i = 0; i < themeJson.moduleColors.size(); i++)

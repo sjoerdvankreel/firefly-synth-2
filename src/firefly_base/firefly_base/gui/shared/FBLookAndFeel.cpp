@@ -123,11 +123,11 @@ FBLookAndFeel::FindColorSchemeFor(
 }
 
 FBColorScheme const*
-FBLookAndFeel::FindSchemeForComponent(std::string const& componentId) const
+FBLookAndFeel::FindSchemeForComponent(int componentId) const
 {
-  auto schemeIter = _theme.global.componentColors.find(FBCleanTopoId(componentId));
-  if (schemeIter != _theme.global.componentColors.end())
-    return &_theme.global.colorSchemes.at(schemeIter->second.colorScheme);
+  auto schemeIter = _theme.componentColors.find(componentId);
+  if (schemeIter != _theme.componentColors.end())
+    return &_theme.global.colorSchemes.at(schemeIter->second);
   return nullptr;
 }
 
