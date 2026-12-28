@@ -786,12 +786,17 @@ FBLookAndFeel::drawButtonText(
   const int fontHeight = roundToInt(font.getHeight() * 0.6f);
   const int leftIndent = jmin(fontHeight, -1 + cornerSize / (button.isConnectedOnLeft() ? 4 : 2));
   const int rightIndent = jmin(fontHeight, 1 + cornerSize / (button.isConnectedOnRight() ? 4 : 2));
-  const int textWidth = selectButton != nullptr? button.getWidth(): button.getWidth() - leftIndent - rightIndent;
+  const bool selectCentered = selectButton != nullptr && selectButton->CenterText();
+  const bool selectLeft = selectButton != nullptr && !selectButton->CenterText();
+  const int textX = selectCentered ? 0 : selectLeft ? 6 : leftIndent;
+  const int textWidth = selectCentered ? button.getWidth()
+    : selectLeft ? button.getWidth() - 6
+    : button.getWidth() - leftIndent - rightIndent;
 
   if (textWidth > 0)
     g.drawText(button.getButtonText(),
-      selectButton != nullptr? 6: leftIndent, yIndent, textWidth, button.getHeight() - yIndent * 2,
-      selectButton != nullptr && !selectButton->CenterText() ? Justification::left : Justification::centred, false);
+      textX, yIndent, textWidth, button.getHeight() - yIndent * 2,
+      selectLeft ? Justification::left : Justification::centred, false);
 }
 
 void
