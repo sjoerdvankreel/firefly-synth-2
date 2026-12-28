@@ -19,7 +19,7 @@ Component*
 FFMakeMixGUI(FBPlugGUI* plugGUI)
 {
   FB_LOG_ENTRY_EXIT();
-  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "MIX", 0, 1, std::vector<int> { 1, 1 }, std::vector<int> { 1 }, [plugGUI]() {
+  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "MIX", 1, 12, std::vector<int> { 1, 1 }, std::vector<int> { 1 }, [plugGUI]() {
     return plugGUI->HostContext()->Topo()->static_->meta.isFx ? 1 : 0;
   });
   select->AddSelector(0, 0, { (int)FFModuleType::VMix, 0 }, "Voice", FFMakeVMixGUITab(plugGUI));

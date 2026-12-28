@@ -615,7 +615,7 @@ Component*
 FFMakeOsciGUI(FFPlugGUI* plugGUI)
 {
   FB_LOG_ENTRY_EXIT();
-  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "OSC", 0, 1, std::vector<int> { 1, 1 }, std::vector<int> { 0, 0 }, [plugGUI]() {
+  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "OSC", 1, 12, std::vector<int> { 1, 1 }, std::vector<int> { 0, 0 }, [plugGUI]() {
     for (int i = 0; i < FFOsciCount; i++)
       if (plugGUI->HostContext()->GetAudioParamList<FFOsciType>({ { (int)FFModuleType::Osci, i }, { (int)FFOsciParam::Type, 0 } }) != FFOsciType::Off)
         return i + 1;
