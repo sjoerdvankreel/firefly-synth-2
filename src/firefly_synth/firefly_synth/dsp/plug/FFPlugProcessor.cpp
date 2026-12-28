@@ -280,7 +280,7 @@ FFPlugProcessor::ProcessPostVoice(
         int source = FFMixFXToFXGetSourceSlot(r);
         auto const& gfxToGFXNorm = gMix.acc.GFXToGFX[r].Global().CV();
         globalDSP.gEffect[i].input.AddMul(globalDSP.gEffect[source].output, gfxToGFXNorm);
-      }
+      } 
     
     if(gEchoTarget == FFGEchoTarget::FX1In && i == 0 ||
       gEchoTarget == FFGEchoTarget::FX2In && i == 1 ||
