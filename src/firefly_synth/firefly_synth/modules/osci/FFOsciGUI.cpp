@@ -615,18 +615,16 @@ Component*
 FFMakeOsciGUI(FFPlugGUI* plugGUI)
 {
   FB_LOG_ENTRY_EXIT();
-  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "OSC", std::vector<int> { 1, 1 }, std::vector<int> { 1, 0, 0 }, [plugGUI]() {
+  auto select = plugGUI->StoreComponent<FBSelectComponent>(plugGUI, "OSC", std::vector<int> { 1, 1 }, std::vector<int> { 0, 0 }, [plugGUI]() {
     for (int i = 0; i < FFOsciCount; i++)
       if (plugGUI->HostContext()->GetAudioParamList<FFOsciType>({ { (int)FFModuleType::Osci, i }, { (int)FFOsciParam::Type, 0 } }) != FFOsciType::Off)
         return i + 1;
     return 1; 
   });
-  select->AddLabel(0, 0, "OSC");
-  select->AddSelector(1, 0, { (int)FFModuleType::OsciMod, 0 }, "Mod", FFMakeOsciModTab(plugGUI));
   for (int i = 0; i < FFOsciCount; i++)
   {
     int r = i / 2;
-    int c = 1 + i % 2;
+    int c = i % 2;
     select->AddSelector(r, c, { (int)FFModuleType::Osci, i }, std::to_string(i + 1), MakeOsciTab(plugGUI, i));
   }
   return plugGUI->StoreComponent<FBThemedComponent>(plugGUI, (int)FFThemedComponentId::OscSelector, select);

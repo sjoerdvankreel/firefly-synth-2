@@ -29,7 +29,7 @@ FFMakeOsciModGUISectionMain(FBPlugGUI* plugGUI)
   grid->Add(1, 0, plugGUI->StoreComponent<FBParamLabel>(plugGUI, expoFM));
   grid->Add(1, 1, plugGUI->StoreComponent<FBParamToggleButton>(plugGUI, expoFM));
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MOD", card);
 }
 
 static Component*
@@ -66,7 +66,7 @@ FFMakeOsciModGUISectionMod(FBPlugGUI* plugGUI, int block, int slotStart, std::st
 }
 
 Component*
-FFMakeOsciModTab(FBPlugGUI* plugGUI)
+FFMakeOsciModGUI(FBPlugGUI* plugGUI)
 {
   FB_LOG_ENTRY_EXIT();
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 1 }, std::vector<int> { 1, 0, 0, 0 });

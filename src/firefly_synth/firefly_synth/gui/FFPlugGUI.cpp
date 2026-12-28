@@ -6,6 +6,7 @@
 #include <firefly_synth/modules/lfo/FFLFOGUI.hpp>
 #include <firefly_synth/modules/mix/FFMixGUI.hpp>
 #include <firefly_synth/modules/osci/FFOsciGUI.hpp>
+#include <firefly_synth/modules/osci_mod/FFOsciModGUI.hpp>
 #include <firefly_synth/modules/osci/FFOsciTopo.hpp>
 #include <firefly_synth/modules/echo/FFEchoGUI.hpp>
 #include <firefly_synth/modules/echo/FFEchoTopo.hpp>
@@ -436,17 +437,18 @@ FFPlugGUI::SetupGUI()
   _voiceMaster = StoreComponent<FBGridComponent>(this, false, -1, -1, std::vector<int> { 1 }, std::vector<int> { { 0, 1 } });
   _voiceMaster->Add(0, 0, FFMakeMasterGUI(this));
   _voiceMaster->Add(0, 1, FFMakeVoiceModuleGUI(this));
-  _main = StoreComponent<FBGridComponent>(this, false, -1, -1, std::vector<int> { 5, 5, 5, 5, 5, 5, 3 }, std::vector<int> { { 21, 10 } });
+  _main = StoreComponent<FBGridComponent>(this, false, -1, -1, std::vector<int> { 5, 5, 5, 5, 5, 5, 5, 3 }, std::vector<int> { { 21, 10 } });
   _main->Add(0, 0, _voiceMaster);
   _main->Add(1, 0, FFMakeMixGUI(this));
   _main->Add(2, 0, FFMakeOsciGUI(this));
-  _main->Add(3, 0, FFMakeEffectGUI(this));
-  _main->Add(4, 0, FFMakeEchoGUI(this));
-  _main->Add(5, 0, FFMakeLFOGUI(this));
-  _main->Add(6, 0, FFMakeEnvGUI(this, _msegEditors));
+  _main->Add(3, 0, FFMakeOsciModGUI(this));
+  _main->Add(4, 0, FFMakeEffectGUI(this));
+  _main->Add(5, 0, FFMakeEchoGUI(this));
+  _main->Add(6, 0, FFMakeLFOGUI(this));
+  _main->Add(7, 0, FFMakeEnvGUI(this, _msegEditors));
   _main->Add(0, 1, 3, 1, StoreComponent<FBMarginComponent>(this, true, true, false, true, 
       StoreComponent<FBThemedComponent>(this, (int)FFThemedComponentId::DetailGraphs, _detailsGraph)));
-  _main->Add(3, 1, 4, 1, _detailContent);
+  _main->Add(3, 1, 5, 1, _detailContent);
 
   _tabs = StoreComponent<FBAutoSizeTabComponent>(this, true);
   _tabs->addTab("MAIN", Colours::black, StoreComponent<FBMarginComponent>(this, false, false, true, false, _main), false);
@@ -455,7 +457,7 @@ FFPlugGUI::SetupGUI()
   _mainTabChangedListener = std::make_unique<FFMainTabChangedListener>(this);
   _tabs->getTabbedButtonBar().addChangeListener(_mainTabChangedListener.get());
 
-  _container = StoreComponent<FBGridComponent>(this, false, 0, -1, std::vector<int> { { 35, 75, 501 } }, std::vector<int> { { 1 } });
+  _container = StoreComponent<FBGridComponent>(this, false, 0, -1, std::vector<int> { { 35, 75, 573 } }, std::vector<int> { { 1 } });
   _container->Add(0, 0, StoreComponent<FBMarginComponent>(this, false, false, false, true, _outputTweakPatchOther));
   _container->Add(1, 0, StoreComponent<FBMarginComponent>(this, false, true, false, true, _mainGraphs));
   _container->Add(2, 0, StoreComponent<FBThemedComponent>(this, (int)FFThemedComponentId::MainSelector, _tabs));
