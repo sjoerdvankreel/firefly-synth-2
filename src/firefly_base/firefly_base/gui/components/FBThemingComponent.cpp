@@ -22,6 +22,13 @@ FBThemedComponent::paint(Graphics& g)
   g.fillAll(FBGetLookAndFeelFor(_plugGUI)->FindColorSchemeFor(*this).background);
 }
 
+FBColorScheme const*
+FBThemedComponent::GetScheme(FBTheme const& theme) const
+{
+  auto topo = _plugGUI->HostContext()->Topo();
+  return topo->FindSchemeForComponent(theme, ComponentId());
+}
+
 void
 FBThemedComponent::resized()
 {
@@ -41,20 +48,6 @@ FBThemedComponent::FixedWidth(int height) const
 {
   auto sizingChild = dynamic_cast<IFBHorizontalAutoSize*>(getChildComponent(0));
   return sizingChild != nullptr ? sizingChild->FixedWidth(height): 0;
-}
-
-FBColorScheme const*
-FBThemedComponent::GetScheme(FBTheme const& theme) const
-{
-  auto topo = _plugGUI->HostContext()->Topo();
-  auto componentIter = topo->static_->themedComponents.find(ComponentId());
-  if (componentIter != topo->static_->themedComponents.end())
-  {
-    auto schemeIter = theme.global.componentColors.find(FBCleanTopoId(componentIter->second.id));
-    if (schemeIter != theme.global.componentColors.end())
-      return &theme.global.colorSchemes.at(schemeIter->second.colorScheme);
-  }
-  return nullptr;
 }
 
 FBModuleComponent::
@@ -103,6 +96,13 @@ FBModuleComponent::SetModuleContent(int moduleIndex, int moduleSlot, Component* 
   repaint();
 }
 
+FBColorScheme const*
+FBModuleComponent::GetScheme(FBTheme const& theme) const
+{
+  int rtModuleIndex = _topo->moduleTopoToRuntime.at({ ModuleIndex(), ModuleSlot() });
+  return _topo->FindSchemeForAudio(theme, rtModuleIndex);
+}
+
 int
 FBModuleComponent::FixedHeight() const
 {
@@ -119,14 +119,4 @@ FBModuleComponent::FixedWidth(int height) const
     return 0;
   auto sizingChild = dynamic_cast<IFBHorizontalAutoSize*>(getChildComponent(0));
   return sizingChild != nullptr ? sizingChild->FixedWidth(height) : 0;
-}
-
-FBColorScheme const*
-FBModuleComponent::GetScheme(FBTheme const& theme) const
-{
-  int rtModuleIndex = _topo->moduleTopoToRuntime.at({ ModuleIndex(), ModuleSlot() });
-  auto moduleIter = theme.moduleColors.find(rtModuleIndex);
-  if (moduleIter != theme.moduleColors.end())
-    return &theme.global.colorSchemes.at(moduleIter->second.colorScheme);
-  return nullptr;
 }

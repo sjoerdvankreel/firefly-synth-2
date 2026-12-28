@@ -7,6 +7,7 @@
 #include <firefly_base/base/state/main/FBGUIStateContainer.hpp>
 #include <firefly_base/base/state/proc/FBProcStateContainer.hpp>
 #include <firefly_base/base/state/main/FBScalarStateContainer.hpp>
+#include <firefly_base/gui/shared/FBTheme.hpp>
 
 #include <juce_core/juce_core.h>
 #include <sstream>
@@ -112,6 +113,47 @@ FBRuntimeTopo::PrintParamList() const
     result << "\tId: " << param.id << "\n";
   }
   return result.str();
+}
+
+FBColorScheme const*
+FBRuntimeTopo::FindSchemeForComponent(FBTheme const& theme, int componentId) const
+{
+  auto componentIter = static_->themedComponents.find(componentId);
+  if (componentIter != static_->themedComponents.end())
+  {
+    auto schemeIter = theme.global.componentColors.find(FBCleanTopoId(componentIter->second.id));
+    if (schemeIter != theme.global.componentColors.end())
+      return &theme.global.colorSchemes.at(schemeIter->second.colorScheme);
+  }
+  return nullptr;
+}
+
+FBColorScheme const* 
+FBRuntimeTopo::FindSchemeForGUI(FBTheme const& theme, int runtimeModuleIndex, int runtimeParamIndex) const
+{
+  auto moduleIter = theme.moduleColors.find(runtimeModuleIndex);
+  if (moduleIter != theme.moduleColors.end())
+  {
+    auto paramIter = moduleIter->second.guiParamColorSchemes.find(runtimeParamIndex);
+    if (paramIter == moduleIter->second.guiParamColorSchemes.end())
+      return &theme.global.colorSchemes.at(moduleIter->second.colorScheme);
+    return &theme.global.colorSchemes.at(paramIter->second);
+  }
+  return nullptr;
+}
+
+FBColorScheme const* 
+FBRuntimeTopo::FindSchemeForAudio(FBTheme const& theme, int runtimeModuleIndex, int runtimeParamIndex) const
+{
+  auto moduleIter = theme.moduleColors.find(runtimeModuleIndex);
+  if (moduleIter != theme.moduleColors.end())
+  {
+    auto paramIter = moduleIter->second.audioParamColorSchemes.find(runtimeParamIndex);
+    if (paramIter == moduleIter->second.audioParamColorSchemes.end())
+      return &theme.global.colorSchemes.at(moduleIter->second.colorScheme);
+    return &theme.global.colorSchemes.at(paramIter->second);
+  }
+  return nullptr;
 }
 
 std::vector<std::uint8_t> 

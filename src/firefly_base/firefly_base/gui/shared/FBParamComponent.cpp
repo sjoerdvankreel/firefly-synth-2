@@ -14,17 +14,9 @@ FBParamComponent::GetScheme(FBTheme const& theme) const
 {  
   if (!_isThemed)
     return nullptr;
+  int rtParamIndex = Param()->runtimeParamIndex;
   int rtModuleIndex = Param()->runtimeModuleIndex;
-  auto moduleIter = theme.moduleColors.find(rtModuleIndex);
-  if (moduleIter != theme.moduleColors.end())
-  {
-    int rtParamIndex = Param()->runtimeParamIndex;
-    auto paramIter = moduleIter->second.audioParamColorSchemes.find(rtParamIndex);
-    if (paramIter == moduleIter->second.audioParamColorSchemes.end())
-      return &theme.global.colorSchemes.at(moduleIter->second.colorScheme);
-    return &theme.global.colorSchemes.at(paramIter->second);
-  }
-  return nullptr;
+  return _plugGUI->HostContext()->Topo()->FindSchemeForAudio(theme, rtModuleIndex, rtParamIndex);
 }
 
 FBGUIParamComponent::
@@ -38,17 +30,9 @@ FBGUIParamComponent::GetScheme(FBTheme const& theme) const
 {
   if (!_isThemed)
     return nullptr;
+  int rtParamIndex = Param()->runtimeParamIndex;
   int rtModuleIndex = Param()->runtimeModuleIndex;
-  auto moduleIter = theme.moduleColors.find(rtModuleIndex);
-  if (moduleIter != theme.moduleColors.end())
-  {
-    int rtParamIndex = Param()->runtimeParamIndex;
-    auto paramIter = moduleIter->second.guiParamColorSchemes.find(rtParamIndex);
-    if (paramIter == moduleIter->second.guiParamColorSchemes.end())
-      return &theme.global.colorSchemes.at(moduleIter->second.colorScheme);
-    return &theme.global.colorSchemes.at(paramIter->second);
-  }
-  return nullptr;
+  return _plugGUI->HostContext()->Topo()->FindSchemeForGUI(theme, rtModuleIndex, rtParamIndex);
 }
 
 FBGUIParamControl::

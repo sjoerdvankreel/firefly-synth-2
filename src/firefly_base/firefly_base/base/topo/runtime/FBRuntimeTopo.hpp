@@ -10,8 +10,10 @@
 #include <vector>
 #include <memory>
 
+struct FBTheme;
 struct FBStaticTopo;
 struct FBPlugVersion;
+struct FBColorScheme;
 
 class FBHostContext;
 class FBGUIStateContainer;
@@ -49,6 +51,9 @@ public:
 
   std::string PrintParamList() const;
   FBRuntimeModule const* ModuleAtTopo(FBTopoIndices const& topoIndices) const;
+  FBColorScheme const* FindSchemeForComponent(FBTheme const& theme, int componentId) const;
+  FBColorScheme const* FindSchemeForGUI(FBTheme const& theme, int runtimeModuleIndex, int runtimeParamIndex = -1) const;
+  FBColorScheme const* FindSchemeForAudio(FBTheme const& theme, int runtimeModuleIndex, int runtimeParamIndex = -1) const;
   std::vector<std::uint8_t> SaveStateToBytes(FBHostContext const& hostContext, FBScalarStateContainer const& audioParams, bool patchOnly) const;
 
   bool LoadVST3PreFormat2GUIFromBytes(std::vector<std::uint8_t> const& bytes, FBHostContext& hostContext) const;
