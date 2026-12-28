@@ -100,7 +100,7 @@ FBColorScheme const*
 FBModuleComponent::GetScheme(FBTheme const& theme) const
 {
   int rtModuleIndex = _topo->moduleTopoToRuntime.at({ ModuleIndex(), ModuleSlot() });
-  return _topo->FindSchemeForAudio(theme, rtModuleIndex);
+  return _topo->FindSchemeForModule(theme, rtModuleIndex);
 }
 
 int

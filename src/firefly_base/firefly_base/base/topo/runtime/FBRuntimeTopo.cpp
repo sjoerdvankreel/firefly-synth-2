@@ -129,6 +129,15 @@ FBRuntimeTopo::FindSchemeForComponent(FBTheme const& theme, int componentId) con
 }
 
 FBColorScheme const* 
+FBRuntimeTopo::FindSchemeForModule(FBTheme const& theme, int runtimeModuleIndex) const
+{
+  auto moduleIter = theme.moduleColors.find(runtimeModuleIndex);
+  if (moduleIter != theme.moduleColors.end())
+    return &theme.global.colorSchemes.at(moduleIter->second.colorScheme);
+  return nullptr;
+}
+
+FBColorScheme const* 
 FBRuntimeTopo::FindSchemeForGUI(FBTheme const& theme, int runtimeModuleIndex, int runtimeParamIndex) const
 {
   auto moduleIter = theme.moduleColors.find(runtimeModuleIndex);

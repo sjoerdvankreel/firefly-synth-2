@@ -52,8 +52,9 @@ public:
   std::string PrintParamList() const;
   FBRuntimeModule const* ModuleAtTopo(FBTopoIndices const& topoIndices) const;
   FBColorScheme const* FindSchemeForComponent(FBTheme const& theme, int componentId) const;
-  FBColorScheme const* FindSchemeForGUI(FBTheme const& theme, int runtimeModuleIndex, int runtimeParamIndex = -1) const;
-  FBColorScheme const* FindSchemeForAudio(FBTheme const& theme, int runtimeModuleIndex, int runtimeParamIndex = -1) const;
+  FBColorScheme const* FindSchemeForModule(FBTheme const& theme, int runtimeModuleIndex) const;
+  FBColorScheme const* FindSchemeForGUI(FBTheme const& theme, int runtimeModuleIndex, int runtimeParamIndex) const;
+  FBColorScheme const* FindSchemeForAudio(FBTheme const& theme, int runtimeModuleIndex, int runtimeParamIndex) const;
   std::vector<std::uint8_t> SaveStateToBytes(FBHostContext const& hostContext, FBScalarStateContainer const& audioParams, bool patchOnly) const;
 
   bool LoadVST3PreFormat2GUIFromBytes(std::vector<std::uint8_t> const& bytes, FBHostContext& hostContext) const;
