@@ -246,6 +246,7 @@ void
 FBLookAndFeel::SetTheme(FBTheme const& theme) 
 { 
   _stringSizeCache = {};
+  _headerStringWidthCache = {};
   _theme = FBTheme(theme);
   auto fontPath = FBGetThemesFolderPath() / theme.global.resources.folderName / theme.global.resources.fontFileName;
   auto fontBytes = FBReadFile(fontPath);
@@ -270,6 +271,18 @@ FBLookAndFeel::GetStringSizeCached(std::string const& text) const
     static_cast<int>(std::ceil(bounds.getWidth())),
     static_cast<int>(std::ceil(bounds.getHeight())));
   _stringSizeCache[text] = result;
+  return result;
+}
+
+int
+FBLookAndFeel::GetHeaderStringWidthCached(std::string const& text) const
+{
+  auto iter = _headerStringWidthCache.find(text);
+  if (iter != _headerStringWidthCache.end())
+    return iter->second;
+  auto bounds = TextLayout::getStringBounds(_headerFont, text);
+  auto result = static_cast<int>(std::ceil(bounds.getWidth()));
+  _headerStringWidthCache[text] = result;
   return result;
 }
     
@@ -543,7 +556,7 @@ FBLookAndFeel::drawLabel(
   else if (autoSizeLabel2 && autoSizeLabel2->IsPrimary())
     colorText = scheme->primary;
 
-  g.setFont(getLabelFont(label));
+  g.setFont(isSelect? GetHeaderFont(): getLabelFont(label));
   g.setColour(colorText);
   auto textArea = getLabelBorderSize(label).subtractedFrom(label.getLocalBounds());
   if (isSelect)
@@ -813,14 +826,14 @@ FBLookAndFeel::drawButtonText(
   bool /*shouldDrawButtonAsHighlighted*/, bool /*shouldDrawButtonAsDown*/)
 {
   auto const& scheme = FindColorSchemeFor(button);
-  Font font(getTextButtonFont(button, button.getHeight()));
+  auto selectButton = dynamic_cast<FBSelectButton*>(&button);
+  Font font(selectButton != nullptr? GetHeaderFont(): getTextButtonFont(button, button.getHeight()));
   g.setFont(font);
   g.setColour(scheme.text2);
 
   const int yIndent = jmin(4, button.proportionOfHeight(0.3f));
   const int cornerSize = jmin(jmin(button.getHeight(), FBPrimaryHeight), button.getWidth()) / 2;
 
-  auto selectButton = dynamic_cast<FBSelectButton*>(&button);
   const int fontHeight = roundToInt(font.getHeight() * 0.6f);
   const int leftIndent = jmin(fontHeight, -1 + cornerSize / (button.isConnectedOnLeft() ? 4 : 2));
   const int rightIndent = jmin(fontHeight, 1 + cornerSize / (button.isConnectedOnRight() ? 4 : 2));

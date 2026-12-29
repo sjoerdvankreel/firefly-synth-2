@@ -297,7 +297,7 @@ FFMakeEnvGUI(FBPlugGUI* plugGUI, std::vector<FBMSEGEditor*>& msegEditors)
         return i;
     return 0;
   });
-  select->AddSelector(0, 0, { (int)FFModuleType::Env, 0 }, "Amp", false, "Global", MakeEnvTab(plugGUI, FFAmpEnvSlot, &msegEditor));
+  select->AddSelector(0, 0, { (int)FFModuleType::Env, 0 }, "AMP", false, "GLOBAL", MakeEnvTab(plugGUI, FFAmpEnvSlot, &msegEditor));
   msegEditors.push_back(msegEditor);
   for (int i = FFEnvSlotOffset; i < FFEnvCount; i++)
   {

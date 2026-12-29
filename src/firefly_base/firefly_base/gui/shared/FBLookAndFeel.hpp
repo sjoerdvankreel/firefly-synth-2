@@ -14,7 +14,9 @@ public juce::LookAndFeel_V4
   FBTheme _theme = {};
   juce::Typeface::Ptr _typeface = {};
   juce::Font _font = juce::Font(juce::FontOptions());
+  juce::Font _headerFont = juce::Font(juce::FontOptions()).boldened().withHeight(juce::FontOptions().getHeight() - 2.0f);
   mutable std::unordered_map<std::string, juce::Point<int>> _stringSizeCache = {};
+  mutable std::unordered_map<std::string, int> _headerStringWidthCache = {};
 
   void DrawLinearSliderExchangeThumb(
     juce::Graphics& g, FBParamSlider& slider, FBColorScheme const& scheme,
@@ -51,6 +53,8 @@ public:
   int GetFontHeight() const { return Theme().global.fontSize; }
   int GetStandardPopupMenuItemHeight() const { return GetFontHeight() + 10; }
   int GetStringWidthCached(std::string const& text) const { return GetStringSizeCached(text).x; }
+  juce::Font const& GetHeaderFont() const { return _headerFont; }
+  int GetHeaderStringWidthCached(std::string const& text) const;
 
   juce::Font getPopupMenuFont() override { return GetFont(); }
   juce::Font getLabelFont(juce::Label&) override { return GetFont(); }

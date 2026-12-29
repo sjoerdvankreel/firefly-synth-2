@@ -141,7 +141,7 @@ _autoSizeText(autoSizeText), _centerText(centerText) {}
 int
 FBSelectButton::FixedWidth(int /*height*/) const
 {
-  return FBGetLookAndFeelFor(_plugGUI)->GetStringWidthCached(_autoSizeText.size()? _autoSizeText: _text) + 11;
+  return FBGetLookAndFeelFor(_plugGUI)->GetHeaderStringWidthCached(_autoSizeText.size()? _autoSizeText: _text) + 11;
 }
 
 FBSelectLabel::
@@ -155,7 +155,7 @@ _isTop(isTop), _isBottom(isBottom), _isLeft(isLeft), _isRight(isRight)
 int
 FBSelectLabel::FixedWidth(int /*height*/) const
 {
-  return FBGetLookAndFeelFor(_plugGUI)->GetStringWidthCached(_text) + 9;
+  return FBGetLookAndFeelFor(_plugGUI)->GetHeaderStringWidthCached(_text) + 9;
 }
 
 void
