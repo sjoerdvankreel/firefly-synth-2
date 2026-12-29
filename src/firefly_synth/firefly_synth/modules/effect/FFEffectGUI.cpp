@@ -201,6 +201,7 @@ MakeEffectDetail(FBPlugGUI* plugGUI, bool global, int moduleSlot)
   auto topo = plugGUI->HostContext()->Topo();
   auto moduleType = global ? FFModuleType::GEffect : FFModuleType::VEffect;
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 0, 0, 0, 0, 0 }, std::vector<int> { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 });
+  grid->SetFixedRowHeight(FBDetailRowHeight);
 
   auto lastKeySmoothTime = topo->audio.ParamAtTopo({ { (int)moduleType, moduleSlot }, { (int)FFEffectParam::LastKeySmoothTime, 0 } });
   grid->Add(0, 2, plugGUI->StoreComponent<FBParamLabel>(plugGUI, lastKeySmoothTime));

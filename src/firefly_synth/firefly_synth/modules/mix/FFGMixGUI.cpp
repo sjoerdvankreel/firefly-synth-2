@@ -129,6 +129,7 @@ MakeGMixDetail(FBPlugGUI* plugGUI)
 {
   auto topo = plugGUI->HostContext()->Topo();
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, -1, -1, std::vector<int> { 0, 0, 0, 0, 0, 0, 0 }, std::vector<int> { 0, 1, 1, 1, 1 });
+  grid->SetFixedRowHeight(FBDetailRowHeight);
   for (int s = 0; s < FFMixFXToFXCount; s++)
   {
     int row = s / 2;

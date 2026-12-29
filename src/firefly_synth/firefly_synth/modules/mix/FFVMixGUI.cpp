@@ -155,6 +155,7 @@ MakeVMixDetail(FBPlugGUI* plugGUI)
 {
   auto topo = plugGUI->HostContext()->Topo();
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, -1, -1, std::vector<int> { 0, 0, 0, 0, 0, 0, 0 }, std::vector<int> { 1, 1, 1, 1, 1 });
+  grid->SetFixedRowHeight(FBDetailRowHeight);
   for (int o = 0; o < FFOsciCount; o++)
   {
     std::string name = "Osc " + std::to_string(o + 1) + "\U00002192VFX";

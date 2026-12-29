@@ -279,7 +279,8 @@ MakeEchoDetail(FBPlugGUI* plugGUI, bool global)
   auto topo = plugGUI->HostContext()->Topo();
   auto moduleType = global ? FFModuleType::GEcho : FFModuleType::VEcho;
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 0, 0, 0, 0, 0, 0, 0 }, std::vector<int> { 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0 });
-  
+  grid->SetFixedRowHeight(FBDetailRowHeight);
+
   grid->Add(0, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, "Feedback"));
   auto feedbackModRate = topo->audio.ParamAtTopo({ { (int)moduleType, 0 }, { (int)FFEchoParam::FeedbackModRate, 0 } });
   grid->Add(0, 1, plugGUI->StoreComponent<FBParamLabel>(plugGUI, feedbackModRate));

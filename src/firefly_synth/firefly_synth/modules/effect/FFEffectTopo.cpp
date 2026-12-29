@@ -329,7 +329,7 @@ FFMakeEffectTopo(bool global)
   stVarKeyTrk.mode = FBParamMode::Accurate;
   stVarKeyTrk.defaultText = "0";
   stVarKeyTrk.name = "SVF KeyTrk";
-  stVarKeyTrk.display = "KeyTrk";
+  stVarKeyTrk.display = "KTrk";
   stVarKeyTrk.slotCount = FFEffectBlockCount;
   stVarKeyTrk.slotFormatter = FFFormatBlockSlot;
   stVarKeyTrk.unit = "%";
@@ -447,7 +447,7 @@ FFMakeEffectTopo(bool global)
   combKeyTrk.mode = FBParamMode::Accurate;
   combKeyTrk.defaultText = "0";
   combKeyTrk.name = "Comb KeyTrk";
-  combKeyTrk.display = "KeyTrk";
+  combKeyTrk.display = "KTrk";
   combKeyTrk.slotCount = FFEffectBlockCount;
   combKeyTrk.slotFormatter = FFFormatBlockSlot;
   combKeyTrk.unit = "%";

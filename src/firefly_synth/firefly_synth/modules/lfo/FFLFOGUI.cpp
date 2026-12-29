@@ -115,6 +115,7 @@ MakeLFODetail(FBPlugGUI* plugGUI, bool global, int moduleSlot)
   auto topo = plugGUI->HostContext()->Topo();
   auto moduleType = global ? FFModuleType::GLFO : FFModuleType::VLFO;
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 0, 0, 0, 0, 0, 0, 0 }, std::vector<int> { 0, 0, 1, 0, 0, 0, 1, 0, 0 });
+  grid->SetFixedRowHeight(FBDetailRowHeight);
 
   grid->Add(0, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, std::string(1, static_cast<char>('A'))));
   auto skewAXMode = topo->audio.ParamAtTopo({ { (int)moduleType, moduleSlot }, { (int)FFLFOParam::SkewAXMode, 0 } });
