@@ -30,7 +30,8 @@ FBAutoSizeLabel::FixedHeight() const
 int 
 FBAutoSizeLabel::FixedWidth(int /*height*/) const
 {
-  return getBorderSize().getLeftAndRight() + FBGetLookAndFeelFor(_plugGUI)->GetStringWidthCached(_text);
+  int padding = _colors == FBLabelColors::PrimaryForegroundAlternateBackground ? 2 * AlternateBackgroundPadding : 0;
+  return getBorderSize().getLeftAndRight() + padding + FBGetLookAndFeelFor(_plugGUI)->GetStringWidthCached(_text);
 }
 
 FBAutoSizeLabel2::

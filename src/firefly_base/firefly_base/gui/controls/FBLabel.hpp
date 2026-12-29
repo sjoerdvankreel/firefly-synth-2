@@ -20,7 +20,8 @@ enum class FBLabelAlign
 enum class FBLabelColors
 {
   Regular,
-  PrimaryForeground
+  PrimaryForeground,
+  PrimaryForegroundAlternateBackground
 };
 
 class FBAutoSizeLabel:
@@ -33,6 +34,7 @@ protected:
   std::string const _text;
   FBLabelColors const _colors;
 public:
+  static inline int const AlternateBackgroundPadding = 3;
   int FixedHeight() const override;
   int FixedWidth(int height) const override;
   FBLabelColors Colors() const { return _colors; }

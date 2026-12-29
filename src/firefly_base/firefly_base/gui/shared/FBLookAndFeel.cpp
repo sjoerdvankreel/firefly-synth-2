@@ -516,6 +516,7 @@ FBLookAndFeel::drawLabel(
   ComboBox* cb = nullptr;
   bool hasBackground = false;
   bool hasBackground2 = false;
+  bool hasAlternateBackground = false;
   auto const* scheme = &FindColorSchemeFor(label);
   if ((cb = label.findParentComponentOfClass<ComboBox>()) != nullptr)
   {
@@ -559,6 +560,15 @@ FBLookAndFeel::drawLabel(
     {
       colorText = scheme->primary;
     }
+    else if (autoSizeLabel && autoSizeLabel->Colors() == FBLabelColors::PrimaryForegroundAlternateBackground)
+    {
+      hasAlternateBackground = true;
+      colorText = scheme->primary;
+      auto bounds = label.getLocalBounds();
+      bounds = bounds.withSizeKeepingCentre(bounds.getWidth(), jmin(bounds.getHeight(), FBPrimaryHeight));
+      g.setColour(Colours::white.withAlpha(0.1f));
+      g.fillRoundedRectangle(bounds.toFloat(), 3.0f);
+    }
   }
    
   if (isSelect || isCombo)
@@ -575,6 +585,8 @@ FBLookAndFeel::drawLabel(
     textArea.removeFromLeft(3);
   else if (hasBackground)
     textArea = textArea.reduced(5);
+  else if (hasAlternateBackground)
+    textArea = textArea.reduced(FBAutoSizeLabel::AlternateBackgroundPadding, 0);
   else if (hasBackground2)
   {
     textArea = Rectangle<int>(
