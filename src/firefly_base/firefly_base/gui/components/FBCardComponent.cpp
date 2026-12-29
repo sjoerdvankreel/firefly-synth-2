@@ -71,15 +71,16 @@ FBHeaderCardComponent::paint(Graphics& g)
     (float)getLocalBounds().getY(),
     (float)getLocalBounds().getWidth(),
     (float)HeaderHeight);
-  auto headerColor = scheme.primary.darker(0.25f);
-  g.setGradientFill(ColourGradient(
-    headerColor, headerBounds.getX(), 0.0f,
-    headerColor.withMultipliedAlpha(0.5f), headerBounds.getRight(), 0.0f, false));
+  
   Path headerPath;
   headerPath.addRoundedRectangle(
     headerBounds.getX(), headerBounds.getY(),
     headerBounds.getWidth(), headerBounds.getHeight(),
     3.0f, 3.0f, true, true, false, false);
+  auto headerColor = scheme.primary.darker(0.25f);
+  g.setGradientFill(ColourGradient(
+    headerColor, headerBounds.getX(), 0.0f,
+    headerColor.withMultipliedAlpha(0.5f), headerBounds.getRight(), 0.0f, false));
   g.fillPath(headerPath);
   g.setColour(Colours::white);
   g.setFont(g.getCurrentFont().boldened().withHeight(g.getCurrentFont().getHeight() - 2.0f));
