@@ -513,8 +513,7 @@ FBLookAndFeel::drawLabel(
     int w = cell.getWidth();
     int h = cell.getHeight();
     g.setColour(scheme->paramBackground);
-    if (!selectLabel->IsTop())
-      g.fillRect(0, 0, w, 1);
+    g.fillRect(0, 0, w, 1);
     if (!selectLabel->IsLeft())
       g.fillRect(0, 0, 1, h);
   }
@@ -759,7 +758,7 @@ FBLookAndFeel::drawButtonBackground(
     shouldDrawButtonAsDown |= button.getToggleState();
     auto background = scheme.primary.darker(0.25f);
     if (shouldDrawButtonAsDown)
-      g.setColour(scheme.primary.withMultipliedAlpha(0.5f));
+      g.setColour(background.darker());
     else if (shouldDrawButtonAsHighlighted)
       g.setColour(scheme.primary.withMultipliedAlpha(0.25f));
     else if (!button.isEnabled())
@@ -772,8 +771,7 @@ FBLookAndFeel::drawButtonBackground(
     int w = cell.getWidth();
     int h = cell.getHeight();
     g.setColour(scheme.paramBackground);
-    if (!selectButton->IsTop())
-      g.fillRect(0, 0, w, 1);
+    g.fillRect(0, 0, w, 1);
     if (!selectButton->IsLeft())
       g.fillRect(0, 0, 1, h);
     return;
