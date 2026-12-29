@@ -31,8 +31,8 @@ FBCardComponent::paint(Graphics& g)
   auto color = scheme.sectionBackground;
   ColourGradient gradient(
     color, 0.0f, bounds.getY(),
-    color.withAlpha(0.5f), 0.0f, bounds.getBottom(), false);
-  gradient.addColour(0.9, color);
+    color.withAlpha(0.33f), 0.0f, bounds.getBottom(), false);
+  gradient.addColour(0.85f, color);
   g.setGradientFill(gradient);
   g.fillRect(bounds);
 }
