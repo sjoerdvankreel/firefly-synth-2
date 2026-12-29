@@ -118,7 +118,7 @@ MakeEffectSectionMain(FBPlugGUI* plugGUI, FFModuleType moduleType, int moduleSlo
   grid->Add(1, 1, plugGUI->StoreComponent<FBParamToggleButton>(plugGUI, oversample));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", true, card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, std::string(moduleType == FFModuleType::VEffect? "VOICE FX ": "GLOBAL FX ") + std::to_string(moduleSlot + 1), true, card);
 }
 
 static Component*

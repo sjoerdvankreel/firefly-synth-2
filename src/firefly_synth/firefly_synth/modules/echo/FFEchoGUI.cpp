@@ -173,7 +173,7 @@ MakeEchoSectionMain(
   grid->Add(1, 3, plugGUI->StoreComponent<FBParamSlider>(plugGUI, gain, Slider::SliderStyle::RotaryVerticalDrag));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", true, card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, global? "GLOBAL ECHO": "VOICE ECHO", true, card);
 }
 
 static Component*

@@ -72,7 +72,7 @@ MakeLFOSectionMain(FBPlugGUI* plugGUI, FFModuleType moduleType, int moduleSlot)
   grid->Add(1, 3, plugGUI->StoreComponent<FBParamToggleButton>(plugGUI, sync));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", true, card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, std::string(moduleType == FFModuleType::VLFO ? "VOICE LFO " : "GLOBAL LFO ") + std::to_string(moduleSlot + 1), true, card);
 }
 
 static Component*

@@ -237,7 +237,8 @@ MakeEnvSectionMain(FBPlugGUI* plugGUI, int moduleSlot, FBMSEGEditor** msegEditor
 
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", true, card);
+  std::string header = moduleSlot == FFAmpEnvSlot? std::string("AMP ENV"): std::string("ENV ") + std::to_string(moduleSlot);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, header, true, card);
 }
 
 static Component*

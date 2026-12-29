@@ -29,7 +29,7 @@ FFMakeOsciModGUISectionMain(FBPlugGUI* plugGUI)
   grid->Add(1, 0, plugGUI->StoreComponent<FBParamLabel>(plugGUI, expoFM));
   grid->Add(1, 1, plugGUI->StoreComponent<FBParamToggleButton>(plugGUI, expoFM));
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MOD", false, card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "OSC MOD", false, card);
 }
 
 static Component*
