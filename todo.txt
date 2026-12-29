@@ -9,6 +9,9 @@ bigger font
 not center all checkbox
 hunt all unused scheme colors
 fix all the popup menus etc - should match their module (tooltips etc)
+center some combos but not all
+more space for detail graphs + vertical all
+all env graphs at once
 
 
 [ ] want 6 fx sections

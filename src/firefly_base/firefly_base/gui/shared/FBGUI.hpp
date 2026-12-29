@@ -7,6 +7,7 @@
 
 inline int constexpr FBGUIFPS = 30;
 inline int constexpr FBPrimaryHeight = 20;
+inline int constexpr FBDetailRowHeight = FBPrimaryHeight + 8;
 
 class FBPlugGUI;
 class FBLookAndFeel;

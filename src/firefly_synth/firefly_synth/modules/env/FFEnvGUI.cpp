@@ -253,6 +253,7 @@ MakeEnvDetail(FBPlugGUI* plugGUI, int moduleSlot)
 {
   auto topo = plugGUI->HostContext()->Topo();
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, -1, -1, std::vector<int>(6, 0), std::vector<int> { 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 });
+  grid->SetFixedRowHeight(FBDetailRowHeight);
   grid->Add(0, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, "Length"));
   grid->Add(1, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, "Level"));
   grid->Add(2, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, "Slope"));
