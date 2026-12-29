@@ -795,7 +795,7 @@ FBLookAndFeel::drawButtonBackground(
     isTop && isLeft, isTop && isRight, isBottom && isLeft, isBottom && isRight);
 
   auto const& scheme = FindColorSchemeFor(button);
-  auto background = isSelect ? scheme.sectionBackground : scheme.buttonBackground;
+  auto background = isSelect ? scheme.primary.darker(0.25f) : scheme.buttonBackground;
   if (isSelect && shouldDrawButtonAsDown)
     g.setColour(scheme.primary.withMultipliedAlpha(0.5f));
   else if (isSelect && shouldDrawButtonAsHighlighted)
@@ -805,8 +805,8 @@ FBLookAndFeel::drawButtonBackground(
   else
     g.setColour(background.brighter(shouldDrawButtonAsDown ? 0.4f : 0.0f));
   g.fillPath(p);
-  g.setColour(scheme.primary.withMultipliedAlpha(isSelect ? 0.67f: 1.0f));
-  g.strokePath(p, PathStrokeType(isSelect? 2.0f: 1.0f));
+  g.setColour(isSelect? scheme.paramBackground: scheme.primary);
+  g.strokePath(p, PathStrokeType(1.0f));
 
   if (!isSelect && (shouldDrawButtonAsDown || shouldDrawButtonAsHighlighted))
   {
