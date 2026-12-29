@@ -826,7 +826,7 @@ FBLookAndFeel::drawButtonText(
   g.setColour(scheme.text2);
 
   const int yIndent = jmin(4, button.proportionOfHeight(0.3f));
-  const int cornerSize = jmin(button.getHeight(), button.getWidth()) / 2;
+  const int cornerSize = jmin(jmin(button.getHeight(), FBPrimaryHeight), button.getWidth()) / 2;
 
   auto selectButton = dynamic_cast<FBSelectButton*>(&button);
   const int fontHeight = roundToInt(font.getHeight() * 0.6f);
