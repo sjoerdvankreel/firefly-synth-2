@@ -780,6 +780,13 @@ FBLookAndFeel::drawButtonBackground(
   auto bounds = button.getLocalBounds().toFloat().reduced(1.0f, isSelect? 0.0f: 3.0f);
   if (!isSelect && bounds.getHeight() > FBPrimaryHeight)
     bounds = Rectangle<float>(bounds.getX(), bounds.getY() + (bounds.getHeight() - FBPrimaryHeight) * 0.5f, bounds.getWidth(), FBPrimaryHeight);
+  if (!isSelect)
+  {
+    // Snap to whole pixels and keep the 1px outline inside the box.
+    bounds = Rectangle<float>(
+      std::round(bounds.getX()), std::round(bounds.getY()),
+      std::round(bounds.getWidth()), std::round(bounds.getHeight())).reduced(0.5f);
+  }
   p.addRoundedRectangle(
     bounds.getX(), bounds.getY(), 
     bounds.getWidth() + (isRight? 0.0f: 1.0f), 
