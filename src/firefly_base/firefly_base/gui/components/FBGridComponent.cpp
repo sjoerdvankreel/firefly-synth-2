@@ -188,6 +188,14 @@ FBGridComponent::FixedColWidth(int col, int height) const
       if(sizingChild != nullptr)
         fixedCellWidth = std::max(fixedCellWidth, sizingChild->FixedWidth(rowHeight));
     }
+    int spanCols = iter->second.span.col;
+    if (spanCols > 1)
+    {
+      int otherSpannedWidth = static_cast<int>(std::ceil((spanCols - 1) * _grid.columnGap.pixels));
+      for (int c = col + 1; c < col + spanCols; c++)
+        otherSpannedWidth += FixedColWidth(c, height);
+      fixedCellWidth = std::max(0, fixedCellWidth - otherSpannedWidth);
+    }
     result = std::max(result, fixedCellWidth);
   }
   return result;

@@ -879,7 +879,7 @@ FFMakeEffectTopo(bool global)
   auto& compAttack = result->params[(int)FFEffectParam::CompAttack];
   compAttack.mode = FBParamMode::Block;
   compAttack.defaultText = "3";
-  compAttack.display = "Attack";
+  compAttack.display = "Att";
   compAttack.name = "Comp Attack";
   compAttack.slotCount = FFEffectBlockCount;
   compAttack.unit = "Ms";
@@ -904,7 +904,7 @@ FFMakeEffectTopo(bool global)
   auto& compRelease = result->params[(int)FFEffectParam::CompRelease];
   compRelease.mode = FBParamMode::Block;
   compRelease.defaultText = "100";
-  compRelease.display = "Release";
+  compRelease.display = "Rel";
   compRelease.name = "Comp Release";
   compRelease.slotCount = FFEffectBlockCount;
   compRelease.unit = "Ms";
