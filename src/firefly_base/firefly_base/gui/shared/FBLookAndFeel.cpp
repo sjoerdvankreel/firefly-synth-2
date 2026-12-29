@@ -759,14 +759,17 @@ FBLookAndFeel::drawButtonBackground(
     auto background = scheme.primary.darker(0.25f);
     if (shouldDrawButtonAsDown)
       g.setColour(background.darker());
-    else if (shouldDrawButtonAsHighlighted)
-      g.setColour(scheme.primary.withMultipliedAlpha(0.25f));
     else if (!button.isEnabled())
       g.setColour(background.darker());
     else
       g.setColour(background);
     auto cell = button.getLocalBounds();
     g.fillRect(cell);
+    if (shouldDrawButtonAsHighlighted)
+    {
+      g.setColour(scheme.paramHighlight);
+      g.fillRect(cell);
+    }
 
     int w = cell.getWidth();
     int h = cell.getHeight();
