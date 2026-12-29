@@ -46,6 +46,18 @@ FBComboBoxLabel::getTooltip()
   return Label::getTooltip();
 }
 
+static Path
+MakeSelectCellPath(Rectangle<int> const& cell, bool isBottom, bool isLeft, bool isRight)
+{
+  Path p;
+  auto bounds = cell.toFloat();
+  p.addRoundedRectangle(
+    bounds.getX(), bounds.getY(),
+    bounds.getWidth(), bounds.getHeight(),
+    3.0f, 3.0f, false, false, isBottom && isLeft, isBottom && isRight);
+  return p;
+}
+
 static double
 ConvertValueFromSkewed(FBStaticParamBase const& param, double normalized)
 {
@@ -521,7 +533,7 @@ FBLookAndFeel::drawLabel(
     isSelect = true;
     auto cell = label.getLocalBounds();
     g.setColour(scheme->sectionBackground.brighter(0.1f));
-    g.fillRect(cell);
+    g.fillPath(MakeSelectCellPath(cell, selectLabel->IsBottom(), selectLabel->IsLeft(), selectLabel->IsRight()));
 
     int w = cell.getWidth();
     int h = cell.getHeight();
@@ -777,11 +789,12 @@ FBLookAndFeel::drawButtonBackground(
     else
       g.setColour(background);
     auto cell = button.getLocalBounds();
-    g.fillRect(cell);
+    auto cellPath = MakeSelectCellPath(cell, selectButton->IsBottom(), selectButton->IsLeft(), selectButton->IsRight());
+    g.fillPath(cellPath);
     if (shouldDrawButtonAsHighlighted)
     {
       g.setColour(scheme.paramHighlight);
-      g.fillRect(cell);
+      g.fillPath(cellPath);
     }
 
     int w = cell.getWidth();
