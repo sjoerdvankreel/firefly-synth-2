@@ -27,8 +27,14 @@ FBCardComponent::paint(Graphics& g)
 {
   auto lnf = FBGetLookAndFeelFor(_plugGUI);
   auto const& scheme = lnf->FindColorSchemeFor(*this);
-  g.setColour(scheme.sectionBackground);
-  g.fillRect(getLocalBounds().toFloat());
+  auto bounds = getLocalBounds().toFloat();
+  auto color = scheme.sectionBackground;
+  ColourGradient gradient(
+    color, 0.0f, bounds.getY(),
+    color.withAlpha(0.5f), 0.0f, bounds.getBottom(), false);
+  gradient.addColour(0.9, color);
+  g.setGradientFill(gradient);
+  g.fillRect(bounds);
 }
 
 int 
