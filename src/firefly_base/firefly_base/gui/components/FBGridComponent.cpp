@@ -124,6 +124,9 @@ FBGridComponent::Add(int row, int col, int rowSpan, int colSpan, Component* chil
 int 
 FBGridComponent::FixedRowHeight(int row) const
 {
+  if (_fixedRowHeight > 0 && _rows[row] == 0)
+    return _fixedRowHeight;
+
   int result = 0;
   for (int c = 0; c < _cols.size(); c++)
   {
