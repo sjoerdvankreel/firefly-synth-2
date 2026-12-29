@@ -549,7 +549,9 @@ FBLookAndFeel::drawLabel(
     {
       hasBackground = true;
       g.setColour(scheme->paramBackground);
-      g.fillRoundedRectangle(label.getLocalBounds().toFloat().reduced(5.0f), 5.0f);
+      auto bounds = label.getLocalBounds().reduced(5, 0);
+      bounds = bounds.withSizeKeepingCentre(bounds.getWidth(), jmin(bounds.getHeight(), FBPrimaryHeight));
+      g.fillRoundedRectangle(bounds.toFloat(), 5.0f);
     }
     colorText = scheme->text2;
   }
@@ -584,7 +586,7 @@ FBLookAndFeel::drawLabel(
   if (isSelect)
     textArea.removeFromLeft(3);
   else if (hasBackground)
-    textArea = textArea.reduced(5);
+    textArea = textArea.reduced(5, 0);
   else if (hasAlternateBackground)
     textArea = textArea.reduced(FBAutoSizeLabel::AlternateBackgroundPadding, 0);
   else if (hasBackground2)

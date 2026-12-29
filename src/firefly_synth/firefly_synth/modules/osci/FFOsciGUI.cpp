@@ -516,6 +516,7 @@ MakeOsciSectionSample(FFPlugGUI* plugGUI, int moduleSlot)
   upperGrid->Add(0, 1, clear);
 
   auto nameGrid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 0 }, std::vector<int> { 0, 1 });
+  nameGrid->SetFixedRowHeight(FBDetailRowHeight);
   auto nameLabel = plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, "Name");
   nameGrid->Add(0, 0, nameLabel);
   auto name = plugGUI->StoreComponent<FBAutoSizeLabel2>(true, false, false, 150);
@@ -523,6 +524,7 @@ MakeOsciSectionSample(FFPlugGUI* plugGUI, int moduleSlot)
   upperGrid->Add(1, 0, 1, 2, nameGrid);
 
   auto rateGrid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 0 }, std::vector<int> { 0, 1 });
+  rateGrid->SetFixedRowHeight(FBDetailRowHeight);
   auto rateLabel = plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, "Sample Rate");
   rateGrid->Add(0, 0, rateLabel);
   auto rate = plugGUI->StoreComponent<FBAutoSizeLabel2>(true, false, false, 150);
