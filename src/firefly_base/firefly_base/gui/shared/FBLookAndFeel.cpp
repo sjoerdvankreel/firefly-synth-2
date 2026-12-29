@@ -505,25 +505,20 @@ FBLookAndFeel::drawLabel(
   auto autoSizeLabel2 = dynamic_cast<FBAutoSizeLabel2*>(&label);
   if (selectLabel)
   {
-    Path p;
     isSelect = true;
-    auto cornerSize = 3.0f;
-    bool isTop = selectLabel->IsTop();
-    bool isBottom = selectLabel->IsBottom();
-    bool isLeft = selectLabel->IsLeft();
-    bool isRight = selectLabel->IsRight();
-    auto bounds = label.getLocalBounds().toFloat();
-    p.addRoundedRectangle(
-      bounds.getX(), bounds.getY(),
-      bounds.getWidth() + (isRight ? 0.0f : 1.0f),
-      bounds.getHeight() + (isBottom ? 0.0f : 1.0f),
-      cornerSize, cornerSize,
-      isTop && isLeft, isTop && isRight, isBottom && isLeft, isBottom && isRight);
-
+    auto cell = label.getLocalBounds();
     g.setColour(scheme->sectionBackground);
-    g.fillPath(p);
-    g.setColour(scheme->primary.withMultipliedAlpha(0.67f));
-    g.strokePath(p, PathStrokeType(2.0f));
+    g.fillRect(cell);
+
+    int w = cell.getWidth();
+    int h = cell.getHeight();
+    g.setColour(scheme->paramBackground);
+    g.fillRect(0, 0, w, 1);
+    g.fillRect(0, 0, 1, h);
+    if (selectLabel->IsRight())
+      g.fillRect(w - 1, 0, 1, h);
+    if (selectLabel->IsBottom())
+      g.fillRect(0, h - 1, w, 1);
   }
   else if (tweakLabel || autoSizeLabel2)
   {
