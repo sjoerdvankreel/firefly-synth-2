@@ -490,6 +490,7 @@ static Component*
 MakeOsciSectionSample(FFPlugGUI* plugGUI, int moduleSlot)
 {
   auto upperGrid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 0, 0, 0 }, std::vector<int> { 1, 1 });
+  upperGrid->SetFixedRowHeight(FBDetailRowHeight);
   auto load = plugGUI->StoreComponent<FBAutoSizeButton>(plugGUI, "Load");
   load->setTooltip("Load Sample");
   load->onClick = [plugGUI, moduleSlot]() {
@@ -556,6 +557,7 @@ MakeOsciSectionSample(FFPlugGUI* plugGUI, int moduleSlot)
   auto topo = plugGUI->HostContext()->Topo();
   std::vector<int> columnSizes = { 0, 1, 0, 0, 0, 0 };
   auto lowerGrid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 0, 0, 0 }, columnSizes);
+  lowerGrid->SetFixedRowHeight(FBDetailRowHeight);
 
   auto inputGain = topo->audio.ParamAtTopo({ { (int)FFModuleType::Osci, moduleSlot }, { (int)FFOsciParam::SampleGain, 0 } });
   lowerGrid->Add(0, 0, plugGUI->StoreComponent<FBParamLabel>(plugGUI, inputGain));
