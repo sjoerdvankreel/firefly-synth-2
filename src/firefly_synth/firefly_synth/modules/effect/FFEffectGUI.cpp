@@ -116,7 +116,7 @@ MakeEffectSectionMain(FBPlugGUI* plugGUI, FFModuleType moduleType, int moduleSlo
   auto oversample = topo->audio.ParamAtTopo({ { (int)moduleType, moduleSlot }, { (int)FFEffectParam::Oversample, 0 } });
   grid->Add(1, 0, plugGUI->StoreComponent<FBParamLabel>(plugGUI, oversample));
   grid->Add(1, 1, plugGUI->StoreComponent<FBParamToggleButton>(plugGUI, oversample));
-  grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
+  grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::AlternateBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
   return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, std::string(moduleType == FFModuleType::VEffect? "VOICE FX ": "GLOBAL FX ") + std::to_string(moduleSlot + 1), true, card);
 }
@@ -177,7 +177,7 @@ MakeEffectSectionBlock(FBPlugGUI* plugGUI, FFModuleType moduleType, int moduleSl
   grid->Add(1, 2, plugGUI->StoreComponent<FBParamLabel>(plugGUI, compRatio));
   grid->Add(1, 3, plugGUI->StoreComponent<FBParamSlider>(plugGUI, compRatio, style));
 
-  grid->MarkSection({ { 0, 0 }, { 2, 1 } }, FBGridSectionMark::DefaultBackground);
+  grid->MarkSection({ { 0, 0 }, { 2, 1 } }, FBGridSectionMark::AlternateBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
   return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, std::string(1, (char)('A' + block)), true, card);
 }
