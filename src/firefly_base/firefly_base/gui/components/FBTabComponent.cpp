@@ -189,7 +189,7 @@ _resetToIndex(resetToIndex)
   _mainGrid = std::make_unique<FBGridComponent>(plugGUI, true, -1, -1, std::vector<int> { 1 }, std::vector<int> { headerWidthRelative, contentWidthRelative });
   _selectGrid = std::make_unique<FBGridComponent>(plugGUI, false, rows, cols);
   _card = std::make_unique<FBCardComponent>(plugGUI, _selectGrid.get(), false);
-  _header = std::make_unique<FBHeaderCardComponent>(plugGUI, header, _card.get());
+  _header = std::make_unique<FBHeaderCardComponent>(plugGUI, header, false, _card.get());
   _marginSelect = std::make_unique<FBMarginComponent>(plugGUI, false, false, false, true, _header.get());
   _marginContent = std::make_unique<FBMarginComponent>(plugGUI, false, false, false, true, _content.get());
   _mainGrid->Add(0, 0, _marginSelect.get());

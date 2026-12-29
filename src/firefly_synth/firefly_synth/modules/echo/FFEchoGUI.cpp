@@ -173,7 +173,7 @@ MakeEchoSectionMain(
   grid->Add(1, 3, plugGUI->StoreComponent<FBParamSlider>(plugGUI, gain, Slider::SliderStyle::RotaryVerticalDrag));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", true, card);
 }
 
 static Component*
@@ -211,7 +211,7 @@ MakeEchoSectionTaps(
   grid->Add(1, 1, plugGUI->StoreComponent<FBParamLabel>(plugGUI, mix));
 
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MULTITAP", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MULTITAP", true, card);
 }
 
 static Component*
@@ -237,7 +237,7 @@ MakeEchoSectionFeedback(FBPlugGUI* plugGUI, bool global)
   grid->Add(1, 3, plugGUI->StoreComponent<FBParamSlider>(plugGUI, amount, Slider::SliderStyle::LinearHorizontal));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "FEEDBACK", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "FEEDBACK", true, card);
 }
 
 static Component*
@@ -260,7 +260,7 @@ MakeEchoSectionReverb(FBPlugGUI* plugGUI, bool global)
   grid->Add(1, 3, plugGUI->StoreComponent<FBParamSlider>(plugGUI, damp, Slider::SliderStyle::LinearHorizontal));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "REVERB", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "REVERB", true, card);
 }
 
 static Component*

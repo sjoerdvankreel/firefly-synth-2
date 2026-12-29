@@ -94,7 +94,7 @@ MakeVMixSectionOsciAndVFXToOut(FBPlugGUI* plugGUI)
     grid->Add(1, 1 + e, plugGUI->StoreComponent<FBParamSlider>(plugGUI, mix, Slider::SliderStyle::RotaryVerticalDrag));
   }
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "OUT", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "OUT", true, card);
 }
 
 static Component*
@@ -120,7 +120,7 @@ MakeVMixSectionOsciToOsciMixAndOsciMixToVFX(FBPlugGUI* plugGUI)
     grid->Add(1, 1 + e, plugGUI->StoreComponent<FBParamSlider>(plugGUI, mix, Slider::SliderStyle::RotaryVerticalDrag));
   }
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "ROUTE", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "ROUTE", true, card);
 }
 
 static Component*
@@ -148,7 +148,7 @@ MakeVMixGUISectionAmpBalAndOsciMixToOut(FBPlugGUI* plugGUI)
   grid->Add(1, 4, plugGUI->StoreComponent<FBParamLabel>(plugGUI, lfo6ToBal));
   grid->Add(1, 5, plugGUI->StoreComponent<FBParamSlider>(plugGUI, lfo6ToBal, Slider::SliderStyle::RotaryVerticalDrag));
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", true, card);
 }
 
 static Component*

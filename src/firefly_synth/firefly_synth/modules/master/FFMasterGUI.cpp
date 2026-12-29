@@ -37,7 +37,7 @@ MakeMasterSectionMain(FBPlugGUI* plugGUI)
   grid->Add(1, 2, plugGUI->StoreComponent<FBParamLabel>(plugGUI, bendTarget));
   grid->Add(1, 3, plugGUI->StoreComponent<FBParamComboBox>(plugGUI, bendTarget, std::string(), true, true));
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  auto header = plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MASTER", card);
+  auto header = plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MASTER", true, card);
   return plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, false, false, true, header);
 }
 
@@ -60,7 +60,7 @@ MakeMasterSectionAux(FBPlugGUI* plugGUI)
     grid->Add(row, col + 1, plugGUI->StoreComponent<FBParamSlider>(plugGUI, aux, Slider::SliderStyle::RotaryVerticalDrag));
   }
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  auto header = plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "AUX", card);
+  auto header = plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "AUX", true, card);
   return plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, true, false, true, header);
 }
 

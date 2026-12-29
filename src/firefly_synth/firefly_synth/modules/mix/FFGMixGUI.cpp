@@ -85,7 +85,7 @@ MakeGMixSectionGFXToOut(FBPlugGUI* plugGUI)
     grid->Add(r, c * 2 + 1, plugGUI->StoreComponent<FBParamSlider>(plugGUI, gfxToOut, Slider::SliderStyle::LinearHorizontal));
   }
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "OUT", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "OUT", true, card);
 }
 
 static Component*
@@ -101,7 +101,7 @@ MakeGMixGUISectionVoiceAndSidechainToOut(FBPlugGUI* plugGUI)
   grid->Add(1, 1, plugGUI->StoreComponent<FBParamSlider>(plugGUI, sidechainToOut, Slider::SliderStyle::LinearHorizontal));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "ROUTE", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "ROUTE", true, card);
 }
 
 static Component*
@@ -123,7 +123,7 @@ MakeGMixGUISectionAmpBal(FBPlugGUI* plugGUI)
   grid->Add(1, 3, plugGUI->StoreComponent<FBParamSlider>(plugGUI, lfo6ToBal, Slider::SliderStyle::LinearHorizontal));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", true, card);
 }
 
 static Component*

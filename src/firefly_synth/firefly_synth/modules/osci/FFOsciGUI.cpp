@@ -112,7 +112,7 @@ MakeOsciSectionMain(FBPlugGUI* plugGUI, int moduleSlot)
   grid->Add(1, 8, plugGUI->StoreComponent<FBParamToggleButton>(plugGUI, keyTrack));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "MAIN", true, card);
 }
 
 static Component*
@@ -140,7 +140,7 @@ MakeOsciSectionUni(FBPlugGUI* plugGUI, int moduleSlot)
   grid->Add(1, 5, plugGUI->StoreComponent<FBParamSlider>(plugGUI, random, Slider::SliderStyle::RotaryVerticalDrag));
   grid->MarkSection({ { 0, 0 }, { 1, 1 } }, FBGridSectionMark::DefaultBackground);
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "UNISON", card);
+  return plugGUI->StoreComponent<FBHeaderCardComponent>(plugGUI, "UNISON", true, card);
 }
 
 static Component*

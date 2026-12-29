@@ -31,10 +31,11 @@ public IFBVerticalAutoSize
 {
   FBPlugGUI* const _plugGUI;
   std::string const _header;
+  bool const _gradient;
   FBCardComponent* const _content;
 
 public: 
-  FBHeaderCardComponent(FBPlugGUI* plugGUI, std::string const& header, FBCardComponent* content);
+  FBHeaderCardComponent(FBPlugGUI* plugGUI, std::string const& header, bool gradient, FBCardComponent* content);
   
   void resized() override;
   void paint(juce::Graphics& g) override;

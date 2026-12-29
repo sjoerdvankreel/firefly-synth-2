@@ -48,8 +48,8 @@ FBCardComponent::FixedWidth(int height) const
 }
 
 FBHeaderCardComponent::
-FBHeaderCardComponent(FBPlugGUI* plugGUI, std::string const& header, FBCardComponent* content) :
-_plugGUI(plugGUI), _header(header), _content(content)
+FBHeaderCardComponent(FBPlugGUI* plugGUI, std::string const& header, bool gradient, FBCardComponent* content) :
+_plugGUI(plugGUI), _header(header), _gradient(gradient), _content(content)
 {
   addAndMakeVisible(content);
 }
@@ -78,9 +78,12 @@ FBHeaderCardComponent::paint(Graphics& g)
     headerBounds.getWidth(), headerBounds.getHeight(),
     3.0f, 3.0f, true, true, false, false);
   auto headerColor = scheme.primary.darker(0.25f);
-  g.setGradientFill(ColourGradient(
-    headerColor, headerBounds.getX(), 0.0f,
-    headerColor.withMultipliedAlpha(0.5f), headerBounds.getRight(), 0.0f, false));
+  if (_gradient)
+    g.setGradientFill(ColourGradient(
+      headerColor, headerBounds.getX(), 0.0f,
+      headerColor.withMultipliedAlpha(0.5f), headerBounds.getRight(), 0.0f, false));
+  else
+    g.setColour(headerColor);
   g.fillPath(headerPath);
   g.setColour(Colours::white);
   g.setFont(g.getCurrentFont().boldened().withHeight(g.getCurrentFont().getHeight() - 2.0f));
