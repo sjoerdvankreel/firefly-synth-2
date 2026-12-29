@@ -520,7 +520,7 @@ FBLookAndFeel::drawLabel(
   {
     isSelect = true;
     auto cell = label.getLocalBounds();
-    g.setColour(scheme->sectionBackground);
+    g.setColour(scheme->sectionBackground.brighter(0.1f));
     g.fillRect(cell);
 
     int w = cell.getWidth();
