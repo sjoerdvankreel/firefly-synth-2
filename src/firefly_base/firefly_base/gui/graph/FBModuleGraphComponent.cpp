@@ -41,6 +41,10 @@ FBModuleGraphComponent::resized()
 {
   if (_grid)
   {
+    // juce grid rounds the half pixel up for the first row, which makes the
+    // 2nd row of the detail graphs 1px lower than the left column cards
+    int firstRowHeight = (getHeight() - FBGridComponent::RowColGap) / 2;
+    _grid->SetRowPixelHeight(0, _rowCount == 2 ? firstRowHeight : 0);
     _grid->setBounds(getLocalBounds());
     _grid->resized();
   }
@@ -121,6 +125,7 @@ FBModuleGraphComponent::RequestRerender(int moduleIndex)
       FB_ASSERT(false);
 
     _columnCount = cols;
+    _rowCount = rows;
     removeChildComponent(_grid.get());
     _grid = std::make_unique<FBGridComponent>(_plugGUI, true, rows, cols);
     _cards.clear();
@@ -160,7 +165,7 @@ FBModuleGraphComponent::RequestRerender(int moduleIndex)
         _lowerTexts.emplace_back(std::move(text));
       }
 
-      auto card = std::make_unique<FBCardComponent>(_plugGUI, displayAndTextGrid.get());
+      auto card = std::make_unique<FBCardComponent>(_plugGUI, displayAndTextGrid.get(), !detailGraphUpperLowerText);
       _grid->Add(r, c, _fixedToRuntimeModuleIndex != -1? (Component*)displayAndTextGrid.get(): card.get());
       _cards.emplace_back(std::move(card));
       _displays.emplace_back(std::move(display));

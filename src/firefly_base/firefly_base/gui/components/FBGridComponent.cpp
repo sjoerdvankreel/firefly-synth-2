@@ -211,8 +211,8 @@ FBGridComponent::resized()
 
   if (_rowColGap)
   {
-    _grid.rowGap = Grid::Px(2);
-    _grid.columnGap = Grid::Px(2);
+    _grid.rowGap = Grid::Px(RowColGap);
+    _grid.columnGap = Grid::Px(RowColGap);
   }
 
   for (auto const& e : _cells)
@@ -227,7 +227,9 @@ FBGridComponent::resized()
     }
 
   for (int i = 0; i < _rows.size(); i++)
-    if (_rows[i] != 0)
+    if (_rowPixelHeights.contains(i))
+      _grid.templateRows.add(Grid::TrackInfo(Grid::Px(_rowPixelHeights.at(i))));
+    else if (_rows[i] != 0)
       _grid.templateRows.add(Grid::TrackInfo(Grid::Fr(_rows[i])));
     else
       _grid.templateRows.add(Grid::TrackInfo(Grid::Px(FixedRowHeight(i))));
@@ -238,6 +240,16 @@ FBGridComponent::resized()
       _grid.templateColumns.add(Grid::TrackInfo(Grid::Px(FixedColWidth(i, getHeight()))));
 
   _grid.performLayout(getLocalBounds());
+}
+
+void
+FBGridComponent::SetRowPixelHeight(int row, int height)
+{
+  FB_ASSERT(0 <= row && row < _rows.size());
+  if (height > 0)
+    _rowPixelHeights[row] = height;
+  else
+    _rowPixelHeights.erase(row);
 }
 
 void

@@ -62,11 +62,14 @@ public IFBHorizontalAutoSize
   std::map<FBGridCell, FBGridChildrenAndSpan> _cells = {};
   std::vector<FBGridSectionAndMark> _sectionsAndMarks = {};
   int _fixedRowHeight = 0;
+  std::map<int, int> _rowPixelHeights = {};
 
   int FixedRowHeight(int row) const;
   int FixedColWidth(int col, int height) const;
 
 public:
+  static inline int const RowColGap = 2;
+
   void resized() override;
   void paint(juce::Graphics& g) override;
 
@@ -78,6 +81,7 @@ public:
   void Add(int row, int col, int rowSpan, int colSpan, juce::Component* child);
   void MarkSection(FBGridSection const& section, FBGridSectionMark mark);
   void SetFixedRowHeight(int height) { _fixedRowHeight = height; }
+  void SetRowPixelHeight(int row, int height);
 
   FBGridComponent() = delete;
   FBGridComponent(FBPlugGUI* plugGUI, bool rowColGap, int rows, int cols);
