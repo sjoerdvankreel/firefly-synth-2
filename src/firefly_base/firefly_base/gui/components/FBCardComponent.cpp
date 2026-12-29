@@ -6,7 +6,6 @@
 using namespace juce;
 
 static int const Margin = 1;
-static int const HeaderHeight = 16;
 
 FBCardComponent::
 FBCardComponent(FBPlugGUI* plugGUI, juce::Component* content, bool margin):
@@ -68,6 +67,30 @@ FBHeaderCardComponent::resized()
 }
 
 void
+FBHeaderCardComponent::PaintHeader(
+  Graphics& g, FBPlugGUI* plugGUI, Colour const& primary,
+  Rectangle<float> const& bounds, std::string const& text, bool gradient)
+{
+  auto lnf = FBGetLookAndFeelFor(plugGUI);
+  Path headerPath;
+  headerPath.addRoundedRectangle(
+    bounds.getX(), bounds.getY(),
+    bounds.getWidth(), bounds.getHeight(),
+    3.0f, 3.0f, true, true, false, false);
+  auto headerColor = primary.darker(0.25f);
+  if (gradient)
+    g.setGradientFill(ColourGradient(
+      headerColor, bounds.getX(), 0.0f,
+      headerColor.withMultipliedAlpha(0.5f), bounds.getRight(), 0.0f, false));
+  else
+    g.setColour(headerColor);
+  g.fillPath(headerPath);
+  g.setColour(Colours::white);
+  g.setFont(lnf->GetHeaderFont());
+  g.drawText(text, bounds.withTrimmedLeft(2.0f), Justification::centredLeft, false);
+}
+
+void
 FBHeaderCardComponent::paint(Graphics& g)
 {
   auto lnf = FBGetLookAndFeelFor(_plugGUI);
@@ -77,23 +100,7 @@ FBHeaderCardComponent::paint(Graphics& g)
     (float)getLocalBounds().getY(),
     (float)getLocalBounds().getWidth(),
     (float)HeaderHeight);
-  
-  Path headerPath;
-  headerPath.addRoundedRectangle(
-    headerBounds.getX(), headerBounds.getY(),
-    headerBounds.getWidth(), headerBounds.getHeight(),
-    3.0f, 3.0f, true, true, false, false);
-  auto headerColor = scheme.primary.darker(0.25f);
-  if (_gradient)
-    g.setGradientFill(ColourGradient(
-      headerColor, headerBounds.getX(), 0.0f,
-      headerColor.withMultipliedAlpha(0.5f), headerBounds.getRight(), 0.0f, false));
-  else
-    g.setColour(headerColor);
-  g.fillPath(headerPath);
-  g.setColour(Colours::white);
-  g.setFont(lnf->GetHeaderFont());
-  g.drawText(_header, headerBounds.withTrimmedLeft(2.0f), Justification::centredLeft, false);
+  PaintHeader(g, _plugGUI, scheme.primary, headerBounds, _header, _gradient);
 }
 
 int

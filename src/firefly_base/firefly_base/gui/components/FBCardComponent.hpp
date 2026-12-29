@@ -35,6 +35,11 @@ public IFBVerticalAutoSize
   FBCardComponent* const _content;
 
 public: 
+  static inline int const HeaderHeight = 16;
+  static void PaintHeader(
+    juce::Graphics& g, FBPlugGUI* plugGUI, juce::Colour const& primary,
+    juce::Rectangle<float> const& bounds, std::string const& text, bool gradient);
+
   FBHeaderCardComponent(FBPlugGUI* plugGUI, std::string const& header, bool gradient, FBCardComponent* content);
   
   void resized() override;

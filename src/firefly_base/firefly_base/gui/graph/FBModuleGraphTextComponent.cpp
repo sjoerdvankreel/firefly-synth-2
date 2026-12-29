@@ -1,4 +1,5 @@
 #include <firefly_base/gui/shared/FBLookAndFeel.hpp>
+#include <firefly_base/gui/components/FBCardComponent.hpp>
 #include <firefly_base/gui/graph/FBModuleGraphComponentData.hpp>
 #include <firefly_base/gui/graph/FBModuleGraphTextComponent.hpp>
 #include <firefly_base/gui/graph/FBModuleGraphDisplayComponent.hpp>
@@ -19,6 +20,8 @@ _graphIndex(graphIndex), _textType(textType) {}
 int 
 FBModuleGraphTextComponent::FixedHeight() const
 {
+  if (_textType == FBModuleGraphTextType::TitleGain)
+    return FBHeaderCardComponent::HeaderHeight;
   auto lnf = FBGetLookAndFeelFor(_plugGUI);
   return lnf->GetFontHeight() + 4;
 }
@@ -69,9 +72,17 @@ FBModuleGraphTextComponent::paint(Graphics& g)
 
   auto lnf = FBGetLookAndFeelFor(_plugGUI);
   auto const& scheme = FBFindModuleGraphColorScheme(_plugGUI, *this, _data, _graphIndex);
+  if (_textType == FBModuleGraphTextType::TitleGain)
+  {
+    FBHeaderCardComponent::PaintHeader(
+      g, _plugGUI, scheme.primary, getLocalBounds().toFloat(), 
+      FBAsciiToUpper(_titleAndGainText), true);
+    return;
+  }
+
   g.setColour(scheme.text);
   g.setFont(lnf->GetFont());
-  if(_textType == FBModuleGraphTextType::TitleGain || _textType == FBModuleGraphTextType::Both)
+  if(_textType == FBModuleGraphTextType::Both)
     g.drawText(_titleAndGainText, getLocalBounds(), Justification::centredLeft, false);
   if (_textType == FBModuleGraphTextType::Main || _textType == FBModuleGraphTextType::Both)
     g.drawText(_mainText, getLocalBounds(), Justification::centredRight, false);
