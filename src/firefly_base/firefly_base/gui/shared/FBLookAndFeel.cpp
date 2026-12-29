@@ -760,63 +760,56 @@ FBLookAndFeel::drawButtonBackground(
   const juce::Colour& /*backgroundColour*/,
   bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown)
 {
-  bool isTop = true;
-  bool isBottom = true;
-  bool isLeft = true;
-  bool isRight = true;
-  bool isSelect = false;
+  auto const& scheme = FindColorSchemeFor(button);
   if (auto selectButton = dynamic_cast<FBSelectButton*>(&button))
   {
-    isSelect = true;
-    isTop = selectButton->IsTop();
-    isBottom = selectButton->IsBottom();
-    isLeft = selectButton->IsLeft();
-    isRight = selectButton->IsRight();
     shouldDrawButtonAsDown |= button.getToggleState();
+    auto background = scheme.primary.darker(0.25f);
+    if (shouldDrawButtonAsDown)
+      g.setColour(scheme.primary.withMultipliedAlpha(0.5f));
+    else if (shouldDrawButtonAsHighlighted)
+      g.setColour(scheme.primary.withMultipliedAlpha(0.25f));
+    else if (!button.isEnabled())
+      g.setColour(background.darker());
+    else
+      g.setColour(background);
+    auto cell = button.getLocalBounds();
+    g.fillRect(cell);
+
+    int w = cell.getWidth();
+    int h = cell.getHeight();
+    g.setColour(scheme.paramBackground);
+    g.fillRect(0, 0, w, 1);
+    g.fillRect(0, 0, 1, h);
+    if (selectButton->IsRight())
+      g.fillRect(w - 1, 0, 1, h);
+    if (selectButton->IsBottom())
+      g.fillRect(0, h - 1, w, 1);
+    return;
   }
 
   Path p;
-  auto cornerSize = isSelect? 0.0f: 3.0f;
-  auto bounds = button.getLocalBounds().toFloat().reduced(1.0f, isSelect? 0.0f: 3.0f);
-  if (!isSelect && bounds.getHeight() > FBPrimaryHeight)
+  auto cornerSize = 3.0f;
+  auto bounds = button.getLocalBounds().toFloat().reduced(1.0f, 3.0f);
+  if (bounds.getHeight() > FBPrimaryHeight)
     bounds = Rectangle<float>(bounds.getX(), bounds.getY() + (bounds.getHeight() - FBPrimaryHeight) * 0.5f, bounds.getWidth(), FBPrimaryHeight);
-  if (!isSelect)
-  {
-    // Snap to whole pixels and keep the 1px outline inside the box.
-    bounds = Rectangle<float>(
-      std::round(bounds.getX()), std::round(bounds.getY()),
-      std::round(bounds.getWidth()), std::round(bounds.getHeight())).reduced(0.5f);
-  }
-  p.addRoundedRectangle(
-    bounds.getX(), bounds.getY(), 
-    bounds.getWidth() + (isRight? 0.0f: 1.0f), 
-    bounds.getHeight() + (isBottom? 0.0f: 1.0f), 
-    cornerSize, cornerSize,
-    isTop && isLeft, isTop && isRight, isBottom && isLeft, isBottom && isRight);
 
-  auto const& scheme = FindColorSchemeFor(button);
-  auto background = isSelect ? scheme.primary.darker(0.25f) : scheme.buttonBackground;
-  if (isSelect && shouldDrawButtonAsDown)
-    g.setColour(scheme.primary.withMultipliedAlpha(0.5f));
-  else if (isSelect && shouldDrawButtonAsHighlighted)
-    g.setColour(scheme.primary.withMultipliedAlpha(0.25f));
-  else if(!button.isEnabled())
+  bounds = Rectangle<float>(
+    std::round(bounds.getX()), std::round(bounds.getY()),
+    std::round(bounds.getWidth()), std::round(bounds.getHeight())).reduced(0.5f);
+  p.addRoundedRectangle(bounds, cornerSize);
+
+  auto background = scheme.buttonBackground;
+  if(!button.isEnabled())
     g.setColour(background.darker());
   else
     g.setColour(background.brighter(shouldDrawButtonAsDown ? 0.4f : 0.0f));
   g.fillPath(p);
-  g.setColour(isSelect? scheme.paramBackground: scheme.primary);
+  g.setColour(scheme.primary);
   g.strokePath(p, PathStrokeType(1.0f));
 
-  if (!isSelect && (shouldDrawButtonAsDown || shouldDrawButtonAsHighlighted))
+  if (shouldDrawButtonAsDown || shouldDrawButtonAsHighlighted)
   {
-    p = {};
-    p.addRoundedRectangle(
-      bounds.getX(), bounds.getY(),
-      bounds.getWidth(),
-      bounds.getHeight(), 
-      cornerSize, cornerSize,
-      isTop && isLeft, isTop && isRight, isBottom && isLeft, isBottom && isRight);
     g.setColour(scheme.paramHighlight);
     g.strokePath(p, PathStrokeType(1.0f));
   }
