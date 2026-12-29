@@ -70,5 +70,5 @@ FFMakeMasterGUI(FBPlugGUI* plugGUI)
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 1 }, std::vector<int> { 1, 0 });
   grid->Add(0, 0, MakeMasterSectionMain(plugGUI));
   grid->Add(0, 1, MakeMasterSectionAux(plugGUI));
-  return grid;
+  return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::Master, 0, grid);
 }

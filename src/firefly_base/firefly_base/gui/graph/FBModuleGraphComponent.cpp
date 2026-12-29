@@ -44,7 +44,7 @@ FBModuleGraphComponent::resized()
     _grid->setBounds(getLocalBounds());
     _grid->resized();
   }
-}
+}     
 
 FBTopoIndices const&
 FBModuleGraphComponent::TopoIndicesFor(int moduleIndex) const

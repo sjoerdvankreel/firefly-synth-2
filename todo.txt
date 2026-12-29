@@ -8,7 +8,8 @@ settings screen to topbar
 bigger font
 not center all checkbox
 hunt all unused scheme colors
-fix all the popup menus etc
+fix all the popup menus etc - should match their module (tooltips etc)
+
 
 [ ] want 6 fx sections
 [ ] add flstudio Linux to the test set
