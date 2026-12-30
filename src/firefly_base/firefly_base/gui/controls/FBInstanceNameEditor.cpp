@@ -36,9 +36,12 @@ FBInstanceNameEditor::FixedWidth(int /*height*/) const
 void 
 FBInstanceNameEditor::paint(Graphics& g)
 {
-  auto const& scheme = FBGetLookAndFeelFor(_plugGUI)->FindColorSchemeFor(*this);
-  setColour(TextEditor::textColourId, scheme.primary);
-  applyFontToAllText(getFont());
+  auto lnf = FBGetLookAndFeelFor(_plugGUI);
+  auto const& scheme = lnf->FindColorSchemeFor(*this);
+  if (getFont() != lnf->GetFont())
+    applyFontToAllText(lnf->GetFont());
+  if (findColour(TextEditor::textColourId) != scheme.primary)
+    applyColourToAllText(scheme.primary, true);
   TextEditor::paint(g);
 }
 
