@@ -24,7 +24,7 @@ FBPlugFormatToString(FBPlugFormat format)
   default: FB_ASSERT(false); return {};
   }
 }
-
+ 
 std::string
 FBPlugVersion::ToString() const
 {
