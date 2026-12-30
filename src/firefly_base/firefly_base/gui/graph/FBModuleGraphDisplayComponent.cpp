@@ -86,7 +86,10 @@ FBModuleGraphDisplayComponent::PointYLocation(
   if (_data->graphs[_graphIndex].GetPoints(primarySeries, secondaryIndex).bipolar)
     pointValue = FBToUnipolar(pointValue);
   if (stereo)
+  {
+    pointValue = 0.05f + pointValue * 0.9f;
     pointValue = left ? 0.5f + pointValue * 0.5f: pointValue * 0.5f;
+  }
   if(withPadding)
     return Padding + (1.0f - pointValue) * (getHeight() - 2.0f * Padding);
   return (1.0f - pointValue) * getHeight();
