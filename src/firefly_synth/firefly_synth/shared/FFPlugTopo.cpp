@@ -60,7 +60,7 @@ FFMakeTopo(FBPlugFormat format, bool isFX)
   result->guiAspectRatioHeight = 759;
   result->patchExtension = "ff2preset";    
   result->patchFilterName = "FF2 Presets";                            
-  result->defaultThemeName = "Blue Orange";                         
+  result->defaultThemeName = "Default7";                         
   result->guiUserScaleModule = (int)FFModuleType::GUISettings;
   result->guiUserScaleParam = (int)FFGUISettingsGUIParam::UserScale;
   result->guiFactory = [](FBHostContext* hostContext) {
