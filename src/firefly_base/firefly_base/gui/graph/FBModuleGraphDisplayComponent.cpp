@@ -229,6 +229,12 @@ FBModuleGraphDisplayComponent::paint(Graphics& g)
   auto graphBounds = Rectangle<int>(x0, bounds.getY(), x1 - x0, bounds.getHeight());
   g.setColour(scheme.graphBackground);
   g.fillRoundedRectangle(graphBounds.toFloat(), 5.0f);
+  if (stereo)
+  {
+    g.setColour(scheme.paramSecondary);
+    auto separator = graphBounds.toFloat().reduced(2.0f, 0.0f);
+    g.fillRect(separator.withY(separator.getCentreY() - 0.5f).withHeight(1.0f));
+  }
 
   if (maxSizeAllSeries == 0)
   {
