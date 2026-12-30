@@ -28,27 +28,6 @@ public:
   void SetValueNormalizedFromHost(double normalized) override;
 };
 
-class FBMultiParamDisplayLabel final:
-public juce::Label,
-public IFBParamListener
-{
-  FBPlugGUI* const _plugGUI;
-  std::vector<FBRuntimeParam const*> _params;
-  std::function<std::string(std::vector<double> const&)> _normalizedToText;
-  std::vector<double> _normalized = {};
-
-  void UpdateText();
-
-public:
-  ~FBMultiParamDisplayLabel();
-  FBMultiParamDisplayLabel(
-    FBPlugGUI* plugGUI,
-    std::vector<FBRuntimeParam const*> const& params,
-    std::function<std::string(std::vector<double> const&)> normalizedToText);
-  
-  void AudioParamChanged(int index, double normalized, bool changedFromUI) override;
-};
-
 class FBParamDisplayMeter final:
 public juce::Component,
 public FBParamControl

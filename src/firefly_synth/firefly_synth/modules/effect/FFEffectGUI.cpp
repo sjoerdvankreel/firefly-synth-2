@@ -298,13 +298,9 @@ FFMakeEffectDetailGUI(FBPlugGUI* plugGUI, bool global, int moduleSlot)
   auto name = topo->modules[index].name;
   for (int i = 0; i < FFEffectBlockCount; i++)
     params.push_back(topo->audio.ParamAtTopo({ { (int)moduleType, moduleSlot }, { (int)FFEffectParam::Kind, i } }));
-  auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 0, 1 }, std::vector<int> { 1, 1 });
-  grid->Add(0, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, FBAsciiToUpper(name), FBLabelAlign::Right, FBLabelColors::PrimaryForeground));
-  grid->Add(0, 1, plugGUI->StoreComponent<FBMultiParamDisplayLabel>(plugGUI, params,
-    [topo, global](std::vector<double> const& normalized) { return MakeEffectDetailLabel(topo, global, normalized); }));
-  grid->Add(1, 0, 1, 2, MakeEffectDetail(plugGUI, global, moduleSlot));
-  grid->MarkSection({ { 0, 0 }, { 1, 2 } }, FBGridSectionMark::DefaultBackground);
-  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, card);
+  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, MakeEffectDetail(plugGUI, global, moduleSlot));
+  auto header = plugGUI->StoreComponent<FBParamHeaderCardComponent>(plugGUI, name, true, params,
+    [topo, global](std::vector<double> const& normalized) { return MakeEffectDetailLabel(topo, global, normalized); }, card);
+  auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, header);
   return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)moduleType, 0, margin);
 }

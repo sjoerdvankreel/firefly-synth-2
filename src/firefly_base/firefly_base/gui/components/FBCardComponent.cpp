@@ -1,7 +1,11 @@
 #include <firefly_base/gui/shared/FBGUI.hpp>
 #include <firefly_base/gui/shared/FBTheme.hpp>
+#include <firefly_base/gui/shared/FBPlugGUI.hpp>
 #include <firefly_base/gui/shared/FBLookAndFeel.hpp>
 #include <firefly_base/gui/components/FBCardComponent.hpp>
+#include <firefly_base/base/shared/FBUtility.hpp>
+#include <firefly_base/base/shared/FBHostContext.hpp>
+#include <firefly_base/base/topo/runtime/FBRuntimeParam.hpp>
 
 using namespace juce;
 
@@ -113,4 +117,63 @@ int
 FBHeaderCardComponent::FixedWidth(int height) const
 {
   return _content->FixedWidth(height - HeaderHeight);
+}
+
+void
+FBHeaderCardComponent::SetHeader(std::string const& header)
+{
+  if (_header == header)
+    return;
+  _header = header;
+  repaint(getLocalBounds().withHeight(HeaderHeight));
+}
+
+FBParamHeaderCardComponent::
+~FBParamHeaderCardComponent()
+{
+  _plugGUI->RemoveParamListener(this);
+}
+
+FBParamHeaderCardComponent::
+FBParamHeaderCardComponent(
+  FBPlugGUI* plugGUI, std::string const& name, bool gradient,
+  FBRuntimeParam const* param, FBCardComponent* content):
+FBParamHeaderCardComponent(plugGUI, name, gradient, { param }, 
+  [param](std::vector<double> const& normalized) { return param->NormalizedToTextWithUnit(false, normalized[0]); }, 
+  content) {}
+
+FBParamHeaderCardComponent::
+FBParamHeaderCardComponent(
+  FBPlugGUI* plugGUI, std::string const& name, bool gradient,
+  std::vector<FBRuntimeParam const*> const& params,
+  std::function<std::string(std::vector<double> const&)> normalizedToText,
+  FBCardComponent* content):
+FBHeaderCardComponent(plugGUI, name, gradient, content),
+_plugGUI(plugGUI),
+_name(name),
+_params(params),
+_normalizedToText(normalizedToText)
+{
+  UpdateHeader();
+  plugGUI->AddParamListener(this);
+}
+
+void
+FBParamHeaderCardComponent::AudioParamChanged(int index, double /*normalized*/, bool /*changedFromUI*/)
+{
+  for (int i = 0; i < _params.size(); i++)
+    if (_params[i]->runtimeParamIndex == index)
+    {
+      UpdateHeader();
+      break;
+    }
+}
+
+void
+FBParamHeaderCardComponent::UpdateHeader()
+{
+  std::vector<double> normalized = {};
+  for (int i = 0; i < _params.size(); i++)
+    normalized.push_back(_plugGUI->HostContext()->GetAudioParamNormalized(_params[i]->runtimeParamIndex));
+  SetHeader(FBAsciiToUpper(_name + ": " + _normalizedToText(normalized)));
 }

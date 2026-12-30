@@ -199,12 +199,8 @@ FFMakeVMixDetailGUI(FBPlugGUI* plugGUI)
   int index = topo->moduleTopoToRuntime.at({ (int)FFModuleType::VMix, 0 });
   auto name = topo->modules[index].name;
   auto target = topo->audio.ParamAtTopo({ { (int)FFModuleType::VMix, 0 }, { (int)FFVMixParam::AmpEnvTarget, 0 } });
-  auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 0, 1 }, std::vector<int> { 1, 1 });
-  grid->Add(0, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, FBAsciiToUpper(name), FBLabelAlign::Right, FBLabelColors::PrimaryForeground));
-  grid->Add(0, 1, plugGUI->StoreComponent<FBParamDisplayLabel>(plugGUI, target));
-  grid->Add(1, 0, 1, 2, MakeVMixDetail(plugGUI));
-  grid->MarkSection({ { 0, 0 }, { 1, 2 } }, FBGridSectionMark::DefaultBackground);
-  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, card);
+  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, MakeVMixDetail(plugGUI));
+  auto header = plugGUI->StoreComponent<FBParamHeaderCardComponent>(plugGUI, name, true, target, card);
+  auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, header);
   return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::VMix, 0, margin);
 }

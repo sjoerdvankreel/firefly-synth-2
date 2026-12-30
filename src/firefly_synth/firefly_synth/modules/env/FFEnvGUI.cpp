@@ -356,12 +356,8 @@ FFMakeEnvDetailGUI(FBPlugGUI* plugGUI, int moduleSlot)
   int index = topo->moduleTopoToRuntime.at({ (int)FFModuleType::Env, moduleSlot });
   auto name = topo->modules[index].name;
   auto type = topo->audio.ParamAtTopo({ { (int)FFModuleType::Env, moduleSlot }, { (int)FFEnvParam::Type, 0 } });
-  auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 0, 1 }, std::vector<int> { 1, 1 });
-  grid->Add(0, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, FBAsciiToUpper(name), FBLabelAlign::Right, FBLabelColors::PrimaryForeground));
-  grid->Add(0, 1, plugGUI->StoreComponent<FBParamDisplayLabel>(plugGUI, type));
-  grid->Add(1, 0, 1, 2, MakeEnvDetail(plugGUI, moduleSlot));
-  grid->MarkSection({ { 0, 0 }, { 1, 2 } }, FBGridSectionMark::DefaultBackground);
-  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, card);
+  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, MakeEnvDetail(plugGUI, moduleSlot));
+  auto header = plugGUI->StoreComponent<FBParamHeaderCardComponent>(plugGUI, name, true, type, card);
+  auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, header);
   return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)FFModuleType::Env, moduleSlot, margin);
 }

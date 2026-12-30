@@ -390,14 +390,10 @@ FFMakeEchoDetailGUI(FBPlugGUI* plugGUI, bool global)
   auto tapsOn = topo->audio.ParamAtTopo({ { (int)moduleType, 0 }, { (int)FFEchoParam::TapsOn, 0 } });
   auto reverbOn = topo->audio.ParamAtTopo({ { (int)moduleType, 0 }, { (int)FFEchoParam::ReverbOn, 0 } });
   auto feedbackOn = topo->audio.ParamAtTopo({ { (int)moduleType, 0 }, { (int)FFEchoParam::FeedbackOn, 0 } });
-  auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, std::vector<int> { 0, 1 }, std::vector<int> { 1, 1 });
-  grid->Add(0, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, FBAsciiToUpper(name), FBLabelAlign::Right, FBLabelColors::PrimaryForeground));
-  grid->Add(0, 1, plugGUI->StoreComponent<FBMultiParamDisplayLabel>(plugGUI,
+  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, MakeEchoDetail(plugGUI, global));
+  auto header = plugGUI->StoreComponent<FBParamHeaderCardComponent>(plugGUI, name, true,
     std::vector<FBRuntimeParam const*> { order, tapsOn, feedbackOn, reverbOn },
-    [order](std::vector<double> const& normalized) { return MakeEchoDetailLabel(order, normalized); }));
-  grid->Add(1, 0, 1, 2, MakeEchoDetail(plugGUI, global));
-  grid->MarkSection({ { 0, 0 }, { 1, 2 } }, FBGridSectionMark::DefaultBackground);
-  auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
-  auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, card);
+    [order](std::vector<double> const& normalized) { return MakeEchoDetailLabel(order, normalized); }, card);
+  auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, true, header);
   return plugGUI->StoreComponent<FBModuleComponent>(plugGUI, (int)moduleType, 0, margin);
 }

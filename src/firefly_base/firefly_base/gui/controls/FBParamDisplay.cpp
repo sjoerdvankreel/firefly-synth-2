@@ -69,45 +69,6 @@ FBParamDisplayLabel::SetValueNormalizedFromHost(double normalized)
   setText(_param->NormalizedToTextWithUnit(false, normalized), dontSendNotification);
 }
 
-FBMultiParamDisplayLabel::
-~FBMultiParamDisplayLabel()
-{
-  _plugGUI->RemoveParamListener(this);
-}
-
-FBMultiParamDisplayLabel::
-FBMultiParamDisplayLabel(
-  FBPlugGUI* plugGUI,
-  std::vector<FBRuntimeParam const*> const& params,
-  std::function<std::string(std::vector<double> const&)> normalizedToText):
-_plugGUI(plugGUI),
-_params(params),
-_normalizedToText(normalizedToText)
-{
-  UpdateText();
-  plugGUI->AddParamListener(this);
-}
-
-void 
-FBMultiParamDisplayLabel::AudioParamChanged(int index, double /*normalized*/, bool /*changedFromUI*/)
-{
-  for (int i = 0; i < _params.size(); i++)
-    if (_params[i]->runtimeParamIndex == index)
-    {
-      UpdateText();
-      break;
-    }
-}
-
-void 
-FBMultiParamDisplayLabel::UpdateText()
-{
-  _normalized.clear();
-  for (int i = 0; i < _params.size(); i++)
-    _normalized.push_back(_plugGUI->HostContext()->GetAudioParamNormalized(_params[i]->runtimeParamIndex));
-  setText(_normalizedToText(_normalized), dontSendNotification);
-}
-
 FBParamDisplayMeter::
 FBParamDisplayMeter(
   FBPlugGUI* plugGUI, 
