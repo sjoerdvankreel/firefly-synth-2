@@ -13,7 +13,7 @@ FBStaticTopoMeta::NameVersionAndFormat() const
 {
   return name + " " + version.ToString() + " " + FBPlugFormatToString(format);
 }
-
+  
 std::string 
 FBPlugFormatToString(FBPlugFormat format)
 {
