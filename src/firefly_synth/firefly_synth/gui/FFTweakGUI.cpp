@@ -19,7 +19,7 @@ FFMakeTweakGUI(FBPlugGUI* plugGUI)
   grid->Add(0, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, "Tweak"));
   grid->Add(0, 1, plugGUI->StoreComponent<FBLastTweakedLabel>(plugGUI, 80));
   auto box = plugGUI->StoreComponent<FBLastTweakedTextBox>(plugGUI, 60);
-  grid->Add(0, 2, plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, true, true, box));
+  grid->Add(0, 2, plugGUI->StoreComponent<FBMarginComponent>(plugGUI, true, true, false, false, box));
   auto card = plugGUI->StoreComponent<FBCardComponent>(plugGUI, grid);
   auto margin = plugGUI->StoreComponent<FBMarginComponent>(plugGUI, false, true, false, false, card);
   return plugGUI->StoreComponent<FBThemedComponent>(plugGUI, (int)FFThemedComponentId::LastTweaked, margin);

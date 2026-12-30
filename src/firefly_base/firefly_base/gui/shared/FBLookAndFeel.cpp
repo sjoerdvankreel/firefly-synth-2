@@ -821,9 +821,9 @@ FBLookAndFeel::drawButtonBackground(
 
   Path p;
   auto cornerSize = 3.0f;
-  auto bounds = button.getLocalBounds().toFloat().reduced(1.0f, 3.0f);
-  if (bounds.getHeight() > FBPrimaryHeight)
-    bounds = Rectangle<float>(bounds.getX(), bounds.getY() + (bounds.getHeight() - FBPrimaryHeight) * 0.5f, bounds.getWidth(), FBPrimaryHeight);
+  auto bounds = button.getLocalBounds().toFloat().reduced(1.0f, 0.0f);
+  float insetY = bounds.getHeight() >= FBPrimaryHeight + 2.0f ? (bounds.getHeight() - FBPrimaryHeight) * 0.5f : 3.0f;
+  bounds = bounds.reduced(0.0f, insetY);
 
   bounds = Rectangle<float>(
     std::round(bounds.getX()), std::round(bounds.getY()),
