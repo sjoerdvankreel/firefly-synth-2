@@ -20,7 +20,7 @@ struct FBColorScheme;
 struct FBRuntimeGUIParam;
 
 inline int constexpr FBTabBarDepth = 20;
-inline int constexpr FBTabBarDepthBig = 26;
+inline int constexpr FBTabBarDepthBig = 22;
 
 class FBModuleSelector
 {
