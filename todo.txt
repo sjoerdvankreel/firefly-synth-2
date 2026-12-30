@@ -15,6 +15,7 @@ all env graphs at once
 top text for all detail graphs
 add 1 envelope
 osc1 vs osc 1
+cleanup themes for unused stuff
 
 
 [ ] want 6 fx sections
