@@ -188,7 +188,22 @@ FBModuleGraphDisplayComponent::PaintSeries(
     strokePath = strokePath.createPathWithRoundedCorners(10.0f);
   }
   auto graphColor = scheme.primary;
-  g.setColour(graphColor.withMultipliedAlpha(primarySeries? 0.4f: 0.1f));
+  auto fillColor = graphColor.withMultipliedAlpha(primarySeries ? 0.67f : 0.33f);
+  float height = (float)getHeight();
+  float top = 0.0f;
+  float bottom = height;
+  if (stereo)
+  {
+    top = left ? 0.0f : height * 0.5f;
+    bottom = left ? height * 0.5f : height;
+  }
+  ColourGradient fillGradient(fillColor, 0.0f, top, fillColor.withAlpha(0.0f), 0.0f, bottom, false);
+  if (_data->graphs[_graphIndex].GetPoints(primarySeries, secondaryIndex).bipolar)
+  {
+    fillGradient = ColourGradient(fillColor, 0.0f, top, fillColor, 0.0f, bottom, false);
+    fillGradient.addColour(0.5, fillColor.withAlpha(0.0f));
+  }
+  g.setGradientFill(fillGradient);
   g.fillPath(fillPath);
   g.setColour(graphColor.withMultipliedAlpha(primarySeries? 1.0f: 0.4f));
   g.strokePath(strokePath, PathStrokeType(1.0f));
