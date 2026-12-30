@@ -271,6 +271,7 @@ FFEchoRenderGraph(FBModuleGraphComponentData* graphData, bool detailGraphs)
   }
 
   int tapCount = 0;
+  std::string prefix = Global ? "GLOBAL " : "VOICE ";
   for (int i = 0; i < FFEchoTapCount; i++)
   {
     paramIndices = { modIndices, { (int)FFEchoParam::TapOn, i } };
@@ -284,7 +285,7 @@ FFEchoRenderGraph(FBModuleGraphComponentData* graphData, bool detailGraphs)
   graphData->graphs[tapsOrder].moduleSlot = 0;
   graphData->graphs[tapsOrder].moduleIndex = (int)moduleType;
   graphData->graphs[tapsOrder].displayGainAsDb = true;
-  graphData->graphs[tapsOrder].title = "Multi Tap: ";
+  graphData->graphs[tapsOrder].title = prefix + "Multi Tap: ";
   graphData->graphs[tapsOrder].title += tapsOn ? "On" : "Off";
   if (tapsOn)
     graphData->graphs[tapsOrder].title += ", " + std::to_string(tapCount) + " Taps";
@@ -307,7 +308,7 @@ FFEchoRenderGraph(FBModuleGraphComponentData* graphData, bool detailGraphs)
   graphData->graphs[feedbackOrder].moduleSlot = 0;
   graphData->graphs[feedbackOrder].moduleIndex = (int)moduleType;
   graphData->graphs[feedbackOrder].displayGainAsDb = true;
-  graphData->graphs[feedbackOrder].title = "Feedback: ";
+  graphData->graphs[feedbackOrder].title = prefix + "Feedback: ";
   graphData->graphs[feedbackOrder].title += feedbackOn ? "On" : "Off";
   if (feedbackOn && feedbackLPOn)
     graphData->graphs[feedbackOrder].title += ", LPF";
@@ -330,7 +331,7 @@ FFEchoRenderGraph(FBModuleGraphComponentData* graphData, bool detailGraphs)
   graphData->graphs[reverbOrder].moduleSlot = 0;
   graphData->graphs[reverbOrder].moduleIndex = (int)moduleType;
   graphData->graphs[reverbOrder].displayGainAsDb = true;
-  graphData->graphs[reverbOrder].title = "Reverb: ";
+  graphData->graphs[reverbOrder].title = prefix + "Reverb: ";
   graphData->graphs[reverbOrder].title += reverbOn ? "On" : "Off";
   if (reverbOn && reverbLPOn)
     graphData->graphs[reverbOrder].title += ", LPF";

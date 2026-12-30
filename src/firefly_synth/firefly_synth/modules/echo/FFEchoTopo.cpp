@@ -91,6 +91,7 @@ FFMakeEchoTopo(bool global, bool isFx)
   result->voice = !global;
   result->name = global? "GEcho": "VEcho";
   result->slotCount = 1;
+  result->detailGraphUpperLowerText = true;
   result->detailGraphCount = (int)FFEchoModule::Count;
   result->detailGraphLayout = FBModuleGraphLayout::TopToBottom;
   result->graphRenderer = global ? FFEchoRenderGraph<true>: FFEchoRenderGraph<false>;
