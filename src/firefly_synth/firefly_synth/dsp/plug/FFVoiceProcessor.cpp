@@ -145,6 +145,18 @@ FFVoiceProcessor::Process(FBModuleProcState state, int releaseAt)
     procState->dsp.voice[voice].vMatrix.processor->ApplyModulation(state);
   }
 
+  // Envs that are not interleaved with an lfo. Must match FFPlugTopo moduleProcessOrder.
+  for (int i = FFLFOCount + FFEnvSlotOffset; i < FFEnvCount; i++)
+  {
+    state.moduleSlot = i;
+    if (_firstRoundThisVoice)
+      voiceDSP.env[i].processor->BeginVoice(state, nullptr, false, false, 0);
+    voiceDSP.env[i].processor->Process(state, nullptr, false, releaseAt);
+    state.moduleSlot = 0;
+    procState->dsp.voice[voice].vMatrix.processor->ModSourceCleared(state, { (int)FFModuleType::Env, i });
+    procState->dsp.voice[voice].vMatrix.processor->ApplyModulation(state);
+  }
+
   // Per-voice amp signal modulated by amp envelope.
   // User selects where to apply it.
   // NOTE TO SELF: this needs to be AFTER the lfo's.

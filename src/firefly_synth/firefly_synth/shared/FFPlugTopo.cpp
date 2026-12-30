@@ -161,6 +161,8 @@ FFMakeTopo(FBPlugFormat format, bool isFX)
     result->moduleProcessOrder.push_back({ (int)FFModuleType::Env, s + FFEnvSlotOffset });
     result->moduleProcessOrder.push_back({ (int)FFModuleType::VLFO, s });
   }
+  for (int s = FFLFOCount + FFEnvSlotOffset; s < FFEnvCount; s++)
+    result->moduleProcessOrder.push_back({ (int)FFModuleType::Env, s });
   result->moduleProcessOrder.push_back({ (int)FFModuleType::VoiceModule, 0 });
   result->moduleProcessOrder.push_back({ (int)FFModuleType::OsciMod, 0 });
   for (int s = 0; s < result->modules[(int)FFModuleType::Osci].slotCount; s++)
