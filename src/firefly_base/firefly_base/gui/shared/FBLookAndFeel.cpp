@@ -547,7 +547,7 @@ FBLookAndFeel::drawLabel(
     if (tweakLabel || autoSizeLabel2 && autoSizeLabel2->HasBackground())
     {
       hasBackground = true;
-      g.setColour(scheme->paramBackground);
+      g.setColour(scheme->background);
       auto bounds = label.getLocalBounds().reduced(5, 0);
       bounds = bounds.withSizeKeepingCentre(bounds.getWidth(), jmin(bounds.getHeight(), FBPrimaryHeight));
       g.fillRoundedRectangle(bounds.toFloat(), 5.0f);
