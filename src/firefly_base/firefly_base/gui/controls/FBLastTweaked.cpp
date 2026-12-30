@@ -94,7 +94,8 @@ _fixedWidth(fixedWidth), _plugGUI(plugGUI)
   plugGUI->AddParamListener(this);
   addListener(this);
   setFont(lnf->GetFont());
-  setIndents(3, 6);
+  setIndents(3, 0);
+  setJustification(Justification::centredLeft);
   setPopupMenuEnabled(false);
 }
 

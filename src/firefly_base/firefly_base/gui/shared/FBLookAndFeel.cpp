@@ -346,19 +346,18 @@ FBLookAndFeel::positionComboBoxText(
 
 void
 FBLookAndFeel::fillTextEditorBackground(
-  Graphics& g, int width, int /*height*/, TextEditor& te)
+  Graphics& g, int width, int height, TextEditor& te)
 { 
-  bool isInstance = dynamic_cast<FBInstanceNameEditor*>(&te) != nullptr;
   FBColorScheme const& scheme = FindColorSchemeFor(te);
   Colour primary = scheme.primary;
   if (te.findParentComponentOfClass<FBFileBrowserComponent>())
     primary = scheme.fileBrowserPrimary;
   g.setColour(scheme.paramBackground);
-  float y = isInstance ? 4.0f : 2.0f;
-  auto bounds = te.getBounds().toFloat().withX(2.0).withY(y).withHeight(24.0f).withWidth(width - 6.0f);
-  g.fillRoundedRectangle(bounds, 5.0f);
+  float boxHeight = std::min((float)FBPrimaryHeight, height - 2.0f);
+  auto bounds = Rectangle<float>(2.0f, std::round((height - boxHeight) * 0.5f), width - 6.0f, boxHeight).reduced(0.5f);
+  g.fillRoundedRectangle(bounds, 3.0f);
   g.setColour(primary);
-  g.drawRoundedRectangle(bounds, 5.0f, 1.0f);
+  g.drawRoundedRectangle(bounds, 3.0f, 1.0f);
 }
 
 void 
