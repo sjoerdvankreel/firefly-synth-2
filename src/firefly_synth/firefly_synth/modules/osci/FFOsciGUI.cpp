@@ -85,7 +85,7 @@ MakeOsciSectionMain(FBPlugGUI* plugGUI, int moduleSlot)
   auto grid = plugGUI->StoreComponent<FBGridComponent>(plugGUI, true, -1, -1, std::vector<int> { 1, 1 }, std::vector<int> { 0, 0, 1, 0, 1, 0, 0, 0, 0 });
   auto type = topo->audio.ParamAtTopo({ { (int)FFModuleType::Osci, moduleSlot }, { (int)FFOsciParam::Type, 0 } });
   grid->Add(0, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, "Type", FBLabelAlign::Left, FBLabelColors::PrimaryForegroundAlternateBackground));
-  grid->Add(1, 0, plugGUI->StoreComponent<FBParamComboBox>(plugGUI, type));
+  grid->Add(1, 0, plugGUI->StoreComponent<FBParamComboBox>(plugGUI, type, std::string(), true, true));
   auto pan = topo->audio.ParamAtTopo({ { (int)FFModuleType::Osci, moduleSlot }, { (int)FFOsciParam::Pan, 0 } });
   grid->Add(0, 1, plugGUI->StoreComponent<FBParamLabel>(plugGUI, pan));
   grid->Add(0, 2, plugGUI->StoreComponent<FBParamSlider>(plugGUI, pan, Slider::SliderStyle::LinearHorizontal));
