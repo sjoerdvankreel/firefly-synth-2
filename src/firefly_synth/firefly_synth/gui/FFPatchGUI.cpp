@@ -23,11 +23,12 @@ FFMakePatchGUI(FFPlugGUI* plugGUI)
   grid->Add(0, 0, plugGUI->StoreComponent<FBAutoSizeLabel>(plugGUI, "Patch"));
   
   auto name = plugGUI->StoreComponent<FBAutoSizeLabel2>(true, false, false, 100);
-  name->setText(context->PatchName(), dontSendNotification);
+  auto displayName = [](std::string const& patchName) { return patchName.empty() ? std::string("Init Patch") : patchName; };
+  name->setText(displayName(context->PatchName()), dontSendNotification);
   grid->Add(0, 1, name);
 
-  plugGUI->onPatchNameChanged = [name](auto const& newName) {
-    name->setText(newName, dontSendNotification); 
+  plugGUI->onPatchNameChanged = [name, displayName](auto const& newName) {
+    name->setText(displayName(newName), dontSendNotification); 
   };
 
   auto load = plugGUI->StoreComponent<FBAutoSizeButton>(plugGUI, "Load");

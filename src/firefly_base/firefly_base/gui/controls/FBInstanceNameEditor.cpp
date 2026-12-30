@@ -42,6 +42,7 @@ FBInstanceNameEditor::paint(Graphics& g)
     applyFontToAllText(lnf->GetFont());
   if (findColour(TextEditor::textColourId) != scheme.primary)
     applyColourToAllText(scheme.primary, true);
+  setTextToShowWhenEmpty("New Session", scheme.primary);
   TextEditor::paint(g);
 }
 
