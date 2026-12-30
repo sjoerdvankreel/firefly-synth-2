@@ -57,7 +57,7 @@ FFMakeTopo(FBPlugFormat format, bool isFX)
   result->maxUndoSize = 15;
   result->guiWidth = 1300;
   result->guiAspectRatioWidth = 1300;
-  result->guiAspectRatioHeight = 743;
+  result->guiAspectRatioHeight = 759;
   result->patchExtension = "ff2preset";    
   result->patchFilterName = "FF2 Presets";                            
   result->defaultThemeName = "Blue Orange";                         

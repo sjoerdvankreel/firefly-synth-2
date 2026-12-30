@@ -91,7 +91,7 @@ FBModuleGraphComponent::RequestRerender(int moduleIndex)
 
   auto const& staticTopo = StaticModuleFor(moduleIndex);
   int graphCount = _detailGraphs ? staticTopo.detailGraphCount : 1;
-  bool detailGraphUpperLowerText = _detailGraphs ? staticTopo.detailGraphUpperLowerText : false;
+  bool detailGraphUpperLowerText = _detailGraphs ? staticTopo.detailGraphUpperLowerText : true;
   FBModuleGraphLayout layout = _detailGraphs ? staticTopo.detailGraphLayout : FBModuleGraphLayout::LeftToRight;
   int gridColumnCount = _detailGraphs ? staticTopo.detailGraphColumnCount : 0;
   if (_graphCount != graphCount || _layout != layout || _gridColumnCount != gridColumnCount || _detailGraphUpperLowerText != detailGraphUpperLowerText)
