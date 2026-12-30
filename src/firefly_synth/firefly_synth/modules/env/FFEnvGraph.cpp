@@ -250,34 +250,41 @@ FFEnvRenderGraph(FBModuleGraphComponentData* graphData, bool detailGraphs)
   graphData->skipDrawOnEqualsPrimary = false; // porta subsections
   graphData->drawMarkersSelector = [](int) { return true; };
 
-  EnvDetails details = {};
-  GetEnvelopeDetails(graphData->renderState, false, -1, details);
-
-  FBParamTopoIndices paramIndices;
   int moduleSlot = graphData->renderState->ModuleProcState()->moduleSlot;
-
-  FBRenderModuleGraph(&processor, false, false, detailGraphs, 0);
-  FBTopoIndices modIndices = { (int)FFModuleType::Env, moduleSlot };
-  graphData->graphs[0].moduleSlot = moduleSlot;
-  graphData->graphs[0].moduleIndex = (int)FFModuleType::Env;
-
-  float maxVal = 0.0f;
-  for (int j = 0; j < graphData->graphs[0].primarySeries.l.size(); j++)
-    maxVal = std::max(maxVal, graphData->graphs[0].primarySeries.l[j]);
-  graphData->graphs[0].gridSizeY = detailGraphs? 16: -1;
-  graphData->graphs[0].displayGainAsDb = false;
-  graphData->graphs[0].hasDefaultGainValue = true;
-  graphData->graphs[0].defaultGainValue = maxVal;
-
-  paramIndices = { { modIndices.index, modIndices.slot }, { (int)FFEnvParam::Type, 0 } };
-  auto type = graphData->renderState->AudioParamList<FFEnvType>(paramIndices, false, -1);
-  graphData->graphs[0].title = graphData->renderState->ModuleProcState()->topo->ModuleAtTopo(modIndices)->name;
-  graphData->graphs[0].title += ": " + FFEnvTypeToString(type);
-  graphData->graphs[0].defaultMainText = FBToStringSeconds(details.stagesLengthSeconds + details.smoothLengthSeconds, 3);
-  if (type != FFEnvType::Off)
+  int graphCount = detailGraphs ? FFEnvCount : 1;
+  for (int i = 0; i < graphCount; i++)
   {
-    paramIndices = { { modIndices.index, modIndices.slot }, { (int)FFEnvParam::Sync, 0 } };
-    bool sync = graphData->renderState->AudioParamBool(paramIndices, false, -1);
-    graphData->graphs[0].title += std::string(", ") + (sync ? "BPM" : "Time");
+    int graphModuleSlot = detailGraphs ? i : moduleSlot;
+    graphData->renderState->ModuleProcState()->moduleSlot = graphModuleSlot;
+
+    EnvDetails details = {};
+    GetEnvelopeDetails(graphData->renderState, false, -1, details);
+
+    FBParamTopoIndices paramIndices;
+    FBRenderModuleGraph(&processor, false, false, detailGraphs, i);
+    FBTopoIndices modIndices = { (int)FFModuleType::Env, graphModuleSlot };
+    graphData->graphs[i].moduleSlot = graphModuleSlot;
+    graphData->graphs[i].moduleIndex = (int)FFModuleType::Env;
+
+    float maxVal = 0.0f;
+    for (int j = 0; j < graphData->graphs[i].primarySeries.l.size(); j++)
+      maxVal = std::max(maxVal, graphData->graphs[i].primarySeries.l[j]);
+    graphData->graphs[i].gridSizeY = detailGraphs ? 16 : -1;
+    graphData->graphs[i].displayGainAsDb = false;
+    graphData->graphs[i].hasDefaultGainValue = true;
+    graphData->graphs[i].defaultGainValue = maxVal;
+
+    paramIndices = { { modIndices.index, modIndices.slot }, { (int)FFEnvParam::Type, 0 } };
+    auto type = graphData->renderState->AudioParamList<FFEnvType>(paramIndices, false, -1);
+    graphData->graphs[i].title = graphData->renderState->ModuleProcState()->topo->ModuleAtTopo(modIndices)->name;
+    graphData->graphs[i].title += ": " + FFEnvTypeToString(type);
+    graphData->graphs[i].defaultMainText = FBToStringSeconds(details.stagesLengthSeconds + details.smoothLengthSeconds, 3);
+    if (type != FFEnvType::Off)
+    {
+      paramIndices = { { modIndices.index, modIndices.slot }, { (int)FFEnvParam::Sync, 0 } };
+      bool sync = graphData->renderState->AudioParamBool(paramIndices, false, -1);
+      graphData->graphs[i].title += std::string(", ") + (sync ? "BPM" : "Time");
+    }
   }
+  graphData->renderState->ModuleProcState()->moduleSlot = moduleSlot;
 }

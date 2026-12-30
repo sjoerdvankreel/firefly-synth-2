@@ -33,6 +33,7 @@ public juce::Component
   int _graphCount = -1;
   int _rowCount = -1;
   int _columnCount = -1;
+  int _gridColumnCount = -1;
   int _tweakedModuleByUI = -1;
   FBModuleGraphLayout _layout = {};
   bool _detailGraphUpperLowerText = false;

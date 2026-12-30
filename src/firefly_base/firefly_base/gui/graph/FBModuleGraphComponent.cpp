@@ -93,10 +93,12 @@ FBModuleGraphComponent::RequestRerender(int moduleIndex)
   int graphCount = _detailGraphs ? staticTopo.detailGraphCount : 1;
   bool detailGraphUpperLowerText = _detailGraphs ? staticTopo.detailGraphUpperLowerText : false;
   FBModuleGraphLayout layout = _detailGraphs ? staticTopo.detailGraphLayout : FBModuleGraphLayout::LeftToRight;
-  if (_graphCount != graphCount || _layout != layout || _detailGraphUpperLowerText != detailGraphUpperLowerText)
+  int gridColumnCount = _detailGraphs ? staticTopo.detailGraphColumnCount : 0;
+  if (_graphCount != graphCount || _layout != layout || _gridColumnCount != gridColumnCount || _detailGraphUpperLowerText != detailGraphUpperLowerText)
   {
     _layout = layout;
     _graphCount = graphCount;
+    _gridColumnCount = gridColumnCount;
     _detailGraphUpperLowerText = detailGraphUpperLowerText;
 
     int rows = 0;
@@ -115,6 +117,11 @@ FBModuleGraphComponent::RequestRerender(int moduleIndex)
     {
       cols = 1;
       rows = graphCount;
+    }
+    else if (_layout == FBModuleGraphLayout::Grid && _gridColumnCount > 0)
+    {
+      cols = _gridColumnCount;
+      rows = (int)std::ceil(graphCount / (float)cols);
     }
     else if (_layout == FBModuleGraphLayout::Grid)
     {

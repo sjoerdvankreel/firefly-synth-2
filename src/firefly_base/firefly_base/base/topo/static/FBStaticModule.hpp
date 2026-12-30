@@ -37,6 +37,7 @@ struct FBStaticModule final
   std::string name = {};
   std::string matrixName = {};
   int detailGraphCount = 0;
+  int detailGraphColumnCount = 0; // grid layout only, 0 = auto
   bool slotFormatterOverrides = {};
   bool graphParticipatesInMain = true;
   bool detailGraphUpperLowerText = false;

@@ -92,8 +92,10 @@ FFMakeEnvTopo()
   result->voice = true;
   result->name = "Env";
   result->slotCount = FFEnvCount;
-  result->detailGraphCount = 1;
+  result->detailGraphCount = FFEnvCount;
+  result->detailGraphColumnCount = 2;
   result->detailGraphUpperLowerText = true;
+  result->detailGraphLayout = FBModuleGraphLayout::Grid;
   result->slotFormatterOverrides = true; 
   result->graphRenderer = FFEnvRenderGraph;
   result->id = "{FC1DC75A-200C-4465-8CBE-0100E2C8FAF2}";
