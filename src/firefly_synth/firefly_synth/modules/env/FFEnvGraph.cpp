@@ -269,7 +269,6 @@ FFEnvRenderGraph(FBModuleGraphComponentData* graphData, bool detailGraphs)
     float maxVal = 0.0f;
     for (int j = 0; j < graphData->graphs[i].primarySeries.l.size(); j++)
       maxVal = std::max(maxVal, graphData->graphs[i].primarySeries.l[j]);
-    graphData->graphs[i].gridSizeY = detailGraphs ? 16 : -1;
     graphData->graphs[i].displayGainAsDb = false;
     graphData->graphs[i].hasDefaultGainValue = true;
     graphData->graphs[i].defaultGainValue = maxVal;
