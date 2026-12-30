@@ -51,6 +51,7 @@ FFMakeLFOTopo(bool global)
   result->voice = !global;
   result->name = global ? "GLFO" : "VLFO";
   result->slotCount = FFLFOCount;
+  result->detailGraphUpperLowerText = true;
   result->detailGraphCount = FFLFOBlockCount;
   result->detailGraphLayout = FBModuleGraphLayout::TopToBottom;
   result->graphRenderer = global ? FFLFORenderGraph<true> : FFLFORenderGraph<false>;

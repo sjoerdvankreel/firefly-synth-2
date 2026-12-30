@@ -292,11 +292,13 @@ FFEffectRenderGraph(FBModuleGraphComponentData* graphData, bool detailGraphs)
 
     if (detailGraphs)
     {
+      std::string prefix = Global ? "GLOBAL FX " : "VOICE FX ";
+      prefix += std::to_string(moduleSlot + 1);
       indices = { { (int)moduleType, moduleSlot }, { (int)FFEffectParam::FilterMode, i } };
       auto filterMode = renderState->AudioParamList<FFEffectFilterMode>(indices, false, -1);
       indices = { { (int)moduleType, moduleSlot }, { (int)FFEffectParam::DistDrive, i } };
       auto distDrive = renderState->AudioParamLinear(indices, false, -1);
-      graphData->graphs[i].title = std::string(1, static_cast<char>('A' + i));
+      graphData->graphs[i].title = prefix + std::string(1, static_cast<char>('A' + i));
       graphData->graphs[i].title += ": " + FFEffectKindToString(kind);
 
       if (FFEffectKindIsSVF(kind))

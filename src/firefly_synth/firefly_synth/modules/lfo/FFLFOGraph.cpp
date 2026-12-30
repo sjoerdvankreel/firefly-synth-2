@@ -206,6 +206,8 @@ FFLFORenderGraph(FBModuleGraphComponentData* graphData, bool detailGraphs)
     graphData->graphs[i].moduleIndex = (int)moduleType;
     if (detailGraphs)
     {
+      std::string prefix = Global ? "GLOBAL LFO " : "VOICE LFO ";
+      prefix += std::to_string(moduleSlot + 1);
       paramIndices = { { (int)moduleType, moduleSlot }, { (int)FFLFOParam::OpType, i } };
       auto opType = renderState->AudioParamList<FFModulationOpType>(paramIndices, false, -1);
       paramIndices = { { (int)moduleType, moduleSlot }, { (int)FFLFOParam::WaveMode, i } };
@@ -218,7 +220,7 @@ FFLFORenderGraph(FBModuleGraphComponentData* graphData, bool detailGraphs)
       float minVal = renderState->AudioParamIdentity(paramIndices, false, -1);
       paramIndices = { { (int)moduleType, moduleSlot }, { (int)FFLFOParam::Max, i } };
       float maxVal = renderState->AudioParamIdentity(paramIndices, false, -1);
-      graphData->graphs[i].title = std::string(1, static_cast<char>('A' + i));
+      graphData->graphs[i].title = prefix + std::string(1, static_cast<char>('A' + i));
       graphData->graphs[i].title += ": " + FFModulationOpTypeToString(opType);
       if(opType != FFModulationOpType::Off)
         graphData->graphs[i].title += ", " + FFLFOWaveModeToString(waveMode);
