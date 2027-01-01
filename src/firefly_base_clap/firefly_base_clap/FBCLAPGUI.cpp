@@ -87,11 +87,16 @@ FBCLAPPlugin::guiSetParent(const clap_window* window) noexcept
   {
     if (!_gui)
       return false;
-    _gui->AddToDesktop(window->ptr);
+    bool sizeChanged = _gui->AddToDesktop(window->ptr);
 #if (defined __linux__) || (defined  __FreeBSD__)
     for (int fd : LinuxEventLoopInternal::getRegisteredFds())
       _host.posixFdSupportRegister(fd, CLAP_POSIX_FD_READ);
 #endif
+    if (sizeChanged)
+    {
+      auto hostSize = _gui->GetHostSize();
+      _host.guiRequestResize(hostSize.first, hostSize.second);
+    }
     return true;
   });
 }

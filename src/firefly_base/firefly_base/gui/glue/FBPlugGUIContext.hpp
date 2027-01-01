@@ -8,6 +8,7 @@ struct FBStaticGUIParam;
 class FBPlugGUIContext
 {
   double _systemScale = 1.0;
+  bool _hostProvidedSystemScale = false;
   FBHostContext* const _hostContext;
   double CombinedScale() const;
 
@@ -15,6 +16,7 @@ protected:
   FB_NOCOPY_NOMOVE_NODEFCTOR(FBPlugGUIContext);
   FBPlugGUIContext(FBHostContext* const hostContext);
   virtual void RequestRescale(double combinedScale) = 0;
+  bool SetFallbackSystemScale(double scale);
 
 public:
   virtual void RequestRepaint() = 0;
@@ -30,7 +32,8 @@ public:
   virtual void RemoveFromDesktop() = 0;
   virtual void UpdateExchangeState() = 0;
   virtual void SetVisible(bool visible) = 0;
-  virtual void AddToDesktop(void* parent) = 0;
+  // Returns true if the host size changed as a result.
+  virtual bool AddToDesktop(void* parent) = 0;
   virtual void SetGUIParamNormalizedFromHost(int index, double normalized) = 0;
   virtual void SetAudioParamNormalizedFromHost(int index, double normalized) = 0;
 };

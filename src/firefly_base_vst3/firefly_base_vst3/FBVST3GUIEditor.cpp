@@ -152,8 +152,15 @@ FBVST3GUIEditor::attached(void* parent, FIDString type)
     for (int fd : LinuxEventLoopInternal::getRegisteredFds())
       loop->registerEventHandler(this, fd);
 #endif
-    _gui->AddToDesktop(parent);
-    return EditorView::attached(parent, type);
+    bool sizeChanged = _gui->AddToDesktop(parent);
+    auto result = EditorView::attached(parent, type);
+    if (sizeChanged && plugFrame)
+    {
+      ViewRect newSize;
+      getSize(&newSize);
+      plugFrame->resizeView(this, &newSize);
+    }
+    return result;
   });
 }
 

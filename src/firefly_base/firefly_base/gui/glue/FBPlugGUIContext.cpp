@@ -18,7 +18,18 @@ void
 FBPlugGUIContext::SetSystemScale(double scale)
 {
   _systemScale = scale;
+  _hostProvidedSystemScale = true;
   RequestRescale(CombinedScale());
+}
+
+bool
+FBPlugGUIContext::SetFallbackSystemScale(double scale)
+{
+  if (_hostProvidedSystemScale || scale <= 0.0 || scale == _systemScale)
+    return false;
+  _systemScale = scale;
+  RequestRescale(CombinedScale());
+  return true;
 }
 
 int

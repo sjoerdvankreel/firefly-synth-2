@@ -69,10 +69,26 @@ FBPlugGUIContainer::SetVisible(bool visible)
   setVisible(visible);
 }
 
-void
+bool
 FBPlugGUIContainer::AddToDesktop(void* parent)
 {
   addToDesktop(0, parent);
+#if JUCE_WINDOWS
+  // JUCE would otherwise apply the parent window's DPI scale on top of
+  // our own (host-provided) scale, leading to double scaling. We do all
+  // scaling ourselves, so JUCE coordinates must equal physical pixels.
+  // If the host never tells us the scale, fall back to the parent DPI.
+  auto* peer = getPeer();
+  if (peer == nullptr)
+    return false;
+  double parentScale = peer->getPlatformScaleFactor();
+  peer->setCustomPlatformScaleFactor(1.0);
+  bool sizeChanged = SetFallbackSystemScale(parentScale);
+  peer->updateBounds();
+  return sizeChanged;
+#else
+  return false;
+#endif
 }
 
 void
