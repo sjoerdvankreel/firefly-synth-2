@@ -2,6 +2,7 @@ Allow user to limit voice count
 Do some templates with predefined routing
 Add Bezier envelope (or quadratic)
 drop the osci oversample in pad02
+midi sustain support
 
 [ ] add flstudio Linux to the test set
 [ ] show loaded session/patch + fileformatversion and all that in the aboutbox
