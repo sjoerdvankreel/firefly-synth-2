@@ -1,5 +1,6 @@
 Allow user to limit voice count
 Do some templates with predefined routing
+Add Bezier envelope
 
 [ ] add flstudio Linux to the test set
 [ ] show loaded session/patch + fileformatversion and all that in the aboutbox
